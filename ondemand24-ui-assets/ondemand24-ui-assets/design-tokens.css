@@ -1,0 +1,31 @@
+/* OnDemand24 visual tokens — derived from the supplied UI reference.
+   Adapt variable names to the project's existing CSS/theme system. */
+:root {
+  --od24-purple-950: #21064f;
+  --od24-purple-900: #2b075f;
+  --od24-purple-700: #5b18b8;
+  --od24-purple-600: #741be0;
+  --od24-pink-500: #f044b8;
+  --od24-pink-300: #f6a7dc;
+  --od24-lavender-100: #f3effb;
+  --od24-lavender-50: #faf8ff;
+  --od24-navy-900: #11102e;
+  --od24-text-muted: #77748d;
+  --od24-border: #e7e2f0;
+  --od24-surface: #ffffff;
+  --od24-rating: #ff9b18;
+
+  --od24-radius-sm: 10px;
+  --od24-radius-md: 14px;
+  --od24-radius-lg: 20px;
+  --od24-radius-xl: 26px;
+  --od24-card-shadow: 0 4px 14px rgba(35, 15, 76, 0.10);
+  --od24-panel-shadow: 0 8px 24px rgba(35, 15, 76, 0.14);
+
+  --od24-space-1: 4px;
+  --od24-space-2: 8px;
+  --od24-space-3: 12px;
+  --od24-space-4: 16px;
+  --od24-space-5: 20px;
+  --od24-space-6: 24px;
+}

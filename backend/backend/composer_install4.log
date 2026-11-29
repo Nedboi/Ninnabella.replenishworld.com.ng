@@ -1,0 +1,265 @@
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Warning: The lock file is not up to date with the latest changes in composer.json. You may be getting outdated dependencies. It is recommended that you run `composer update` or `composer update <package name>`.
+Package operations: 225 installs, 0 updates, 0 removals
+  - Installing composer/package-versions-deprecated (1.11.99.5): Extracting archive
+The "composer/package-versions-deprecated" plugin was not loaded as plugins are disabled.
+  - Installing aws/aws-crt-php (v1.2.4): Extracting archive
+  - Installing symfony/polyfill-php80 (v1.29.0): Extracting archive
+  - Installing symfony/deprecation-contracts (v3.0.2): Extracting archive
+  - Installing symfony/finder (v5.4.35): Extracting archive
+  - Installing symfony/polyfill-mbstring (v1.29.0): Extracting archive
+  - Installing symfony/var-dumper (v5.4.36): Extracting archive
+  - Installing psr/log (2.0.0): Extracting archive
+  - Installing maximebf/debugbar (v1.21.0): Extracting archive
+  - Installing voku/portable-ascii (1.6.1): Extracting archive
+  - Installing symfony/polyfill-ctype (v1.29.0): Extracting archive
+  - Installing phpoption/phpoption (1.9.2): Extracting archive
+  - Installing graham-campbell/result-type (v1.1.2): Extracting archive
+  - Installing vlucas/phpdotenv (v5.6.0): Extracting archive
+  - Installing symfony/css-selector (v6.0.19): Extracting archive
+  - Installing tijsverkoyen/css-to-inline-styles (v2.2.7): Extracting archive
+  - Installing symfony/routing (v5.4.37): Extracting archive
+  - Installing symfony/process (v5.4.36): Extracting archive
+  - Installing symfony/polyfill-php72 (v1.29.0): Extracting archive
+  - Installing symfony/polyfill-intl-normalizer (v1.29.0): Extracting archive
+  - Installing symfony/polyfill-intl-idn (v1.29.0): Extracting archive
+  - Installing symfony/mime (v5.4.35): Extracting archive
+  - Installing symfony/polyfill-php73 (v1.29.0): Extracting archive
+  - Installing symfony/http-foundation (v5.4.35): Extracting archive
+  - Installing psr/event-dispatcher (1.0.0): Extracting archive
+  - Installing symfony/event-dispatcher-contracts (v3.0.2): Extracting archive
+  - Installing symfony/event-dispatcher (v6.0.19): Extracting archive
+  - Installing symfony/error-handler (v5.4.36): Extracting archive
+  - Installing symfony/http-kernel (v5.4.37): Extracting archive
+  - Installing symfony/polyfill-intl-grapheme (v1.29.0): Extracting archive
+  - Installing symfony/string (v6.0.19): Extracting archive
+  - Installing psr/container (1.1.2): Extracting archive
+  - Installing symfony/service-contracts (v2.5.2): Extracting archive
+  - Installing symfony/console (v5.4.36): Extracting archive
+  - Installing symfony/polyfill-iconv (v1.29.0): Extracting archive
+  - Installing doctrine/lexer (1.2.3): Extracting archive
+  - Installing egulias/email-validator (2.1.25): Extracting archive
+  - Installing swiftmailer/swiftmailer (v6.3.0): Extracting archive
+  - Installing symfony/polyfill-php81 (v1.29.0): Extracting archive
+  - Installing ramsey/collection (1.3.0): Extracting archive
+  - Installing brick/math (0.11.0): Extracting archive
+  - Installing ramsey/uuid (4.7.5): Extracting archive
+  - Installing psr/simple-cache (1.0.1): Extracting archive
+  - Installing opis/closure (3.6.3): Extracting archive
+  - Installing symfony/translation-contracts (v3.0.2): Extracting archive
+  - Installing symfony/translation (v6.0.19): Extracting archive
+  - Installing psr/clock (1.0.0): Extracting archive
+  - Installing carbonphp/carbon-doctrine-types (2.1.0): Extracting archive
+  - Installing nesbot/carbon (2.72.3): Extracting archive
+  - Installing monolog/monolog (2.9.2): Extracting archive
+  - Installing league/mime-type-detection (1.15.0): Extracting archive
+  - Installing league/flysystem (1.1.10): Extracting archive
+  - Installing nette/utils (v4.0.4): Extracting archive
+  - Installing nette/schema (v1.2.5): Extracting archive
+  - Installing dflydev/dot-access-data (v3.0.2): Extracting archive
+  - Installing league/config (v1.2.0): Extracting archive
+  - Installing league/commonmark (2.4.2): Extracting archive
+  - Installing laravel/serializable-closure (v1.3.3): Extracting archive
+  - Installing webmozart/assert (1.11.0): Extracting archive
+  - Installing dragonmantank/cron-expression (v3.3.3): Extracting archive
+  - Installing doctrine/inflector (2.0.10): Extracting archive
+  - Installing laravel/framework (v8.83.27): Extracting archive
+  - Installing barryvdh/laravel-debugbar (v3.7.0): Extracting archive
+  - Installing sabberworm/php-css-parser (v8.5.1): Extracting archive
+  - Installing phenx/php-svg-lib (0.5.2): Extracting archive
+  - Installing phenx/php-font-lib (0.5.6): Extracting archive
+  - Installing masterminds/html5 (2.8.1): Extracting archive
+  - Installing dompdf/dompdf (v2.0.4): Extracting archive
+  - Installing barryvdh/laravel-dompdf (dev-master c8b8a84): Extracting archive
+  - Installing phpstan/phpdoc-parser (1.26.0): Extracting archive
+  - Installing phpdocumentor/reflection-common (2.2.0): Extracting archive
+  - Installing doctrine/deprecations (1.1.3): Extracting archive
+  - Installing phpdocumentor/type-resolver (1.8.2): Extracting archive
+  - Installing nikic/php-parser (v5.0.2): Extracting archive
+  - Installing psr/cache (2.0.0): Extracting archive
+  - Installing doctrine/event-manager (1.2.0): Extracting archive
+  - Installing doctrine/cache (2.2.0): Extracting archive
+  - Installing doctrine/dbal (3.8.3): Extracting archive
+  - Installing composer/pcre (3.1.1): Extracting archive
+  - Installing composer/class-map-generator (1.1.0): Extracting archive
+  - Installing barryvdh/reflection-docblock (v2.1.1): Extracting archive
+  - Installing barryvdh/laravel-ide-helper (v2.14.0): Extracting archive
+  - Installing knplabs/knp-snappy (v1.4.4): Extracting archive
+  - Installing barryvdh/laravel-snappy (v1.0.0): Extracting archive
+  - Installing beste/json (1.0.0): Extracting archive
+  - Installing psr/http-message (1.1): Extracting archive
+  - Installing symfony/psr-http-message-bridge (v2.3.1): Extracting archive
+  - Installing ringcentral/psr7 (1.3.0): Extracting archive
+  - Installing react/event-loop (v1.5.0): Extracting archive
+  - Installing evenement/evenement (v3.0.2): Extracting archive
+  - Installing react/stream (v1.3.0): Extracting archive
+  - Installing react/promise (v3.1.0): Extracting archive
+  - Installing react/cache (v1.2.0): Extracting archive
+  - Installing react/dns (v1.12.0): Extracting archive
+  - Installing react/socket (v1.15.0): Extracting archive
+  - Installing fig/http-message-util (1.1.5): Extracting archive
+  - Installing react/http (v1.9.0): Extracting archive
+  - Installing paragonie/random_compat (v9.99.100): Extracting archive
+  - Installing paragonie/sodium_compat (v1.20.0): Extracting archive
+  - Installing psr/http-client (1.0.3): Extracting archive
+  - Installing ralouphie/getallheaders (3.0.3): Extracting archive
+  - Installing psr/http-factory (1.0.2): Extracting archive
+  - Installing guzzlehttp/psr7 (2.6.2): Extracting archive
+  - Installing guzzlehttp/promises (2.0.2): Extracting archive
+  - Installing guzzlehttp/guzzle (7.8.1): Extracting archive
+  - Installing pusher/pusher-php-server (7.2.4): Extracting archive
+  - Installing facade/ignition-contracts (1.0.2): Extracting archive
+  - Installing ratchet/rfc6455 (v0.3.1): Extracting archive
+  - Installing cboden/ratchet (v0.4.4): Extracting archive
+  - Installing beyondcode/laravel-websockets (1.14.1): Extracting archive
+  - Installing doctrine/persistence (3.3.1): Extracting archive
+  - Installing facade/flare-client-php (1.10.0): Extracting archive
+  - Installing facade/ignition (2.17.7): Extracting archive
+  - Installing fakerphp/faker (v1.23.1): Extracting archive
+  - Installing fomvasss/laravel-meta-tags (3.5.2): Extracting archive
+  - Installing asm89/stack-cors (v2.2.0): Extracting archive
+  - Installing fruitcake/laravel-cors (v2.2.0): Extracting archive
+  - Installing paragonie/constant_time_encoding (v3.0.0): Extracting archive
+  - Installing phpseclib/phpseclib (3.0.38): Extracting archive
+  - Installing firebase/php-jwt (v6.10.0): Extracting archive
+  - Installing google/auth (v1.37.0): Extracting archive
+  - Installing google/apiclient-services (v0.360.0): Extracting archive
+  - Installing google/apiclient (v2.15.1): Extracting archive
+  - Installing rize/uri-template (0.3.5): Extracting archive
+  - Installing grpc/grpc (1.57.0): Extracting archive
+  - Installing google/protobuf (v3.25.3): Extracting archive
+  - Installing google/longrunning (0.3.1): Extracting archive
+  - Installing google/grpc-gcp (v0.3.0): Extracting archive
+  - Installing google/common-protos (v4.5.0): Extracting archive
+  - Installing google/gax (v1.30.0): Extracting archive
+  - Installing google/cloud-core (v1.56.1): Extracting archive
+  - Installing google/cloud-storage (v1.39.1): Extracting archive
+  - Installing intervention/image (2.7.2): Extracting archive
+  - Installing iyzico/iyzipay-php (v2.0.54): Extracting archive
+  - Installing mobiledetect/mobiledetectlib (2.8.45): Extracting archive
+  - Installing jaybizzle/crawler-detect (v1.2.116): Extracting archive
+  - Installing jenssegers/agent (v2.6.4): Extracting archive
+  - Installing stella-maris/clock (0.1.7): Extracting archive
+  - Installing lcobucci/clock (2.2.0): Extracting archive
+  - Installing lcobucci/jwt (4.3.0): Extracting archive
+  - Installing beste/clock (2.3.1): Extracting archive
+  - Installing kreait/firebase-tokens (3.0.3): Extracting archive
+  - Installing symfony/var-exporter (v6.0.19): Extracting archive
+  - Installing symfony/cache-contracts (v2.5.2): Extracting archive
+  - Installing symfony/cache (v5.4.36): Extracting archive
+  - Installing riverline/multipart-parser (2.1.1): Extracting archive
+  - Installing mtdowling/jmespath.php (2.7.0): Extracting archive
+  - Installing kreait/firebase-php (6.9.6): Extracting archive
+  - Installing kreait/laravel-firebase (4.2.0): Extracting archive
+  - Installing laravel/sanctum (v2.15.1): Extracting archive
+  - Installing league/oauth1-client (v1.10.1): Extracting archive
+  - Installing laravel/socialite (v5.12.1): Extracting archive
+  - Installing laravel/telescope (v4.17.6): Extracting archive
+  - Installing psy/psysh (v0.12.0): Extracting archive
+  - Installing laravel/tinker (v2.9.0): Extracting archive
+  - Installing laravel/ui (v3.4.6): Extracting archive
+  - Installing aws/aws-sdk-php (3.300.12): Extracting archive
+  - Installing league/flysystem-aws-s3-v3 (1.0.30): Extracting archive
+  - Installing markbaker/matrix (3.0.1): Extracting archive
+  - Installing markbaker/complex (3.0.2): Extracting archive
+  - Installing myclabs/php-enum (1.8.4): Extracting archive
+  - Installing maennchen/zipstream-php (2.4.0): Extracting archive
+  - Installing ezyang/htmlpurifier (v4.17.0): Extracting archive
+  - Installing phpoffice/phpspreadsheet (1.29.0): Extracting archive
+  - Installing composer/semver (3.4.0): Extracting archive
+  - Installing maatwebsite/excel (3.1.55): Extracting archive
+  - Installing nategood/httpful (0.3.2): Extracting archive
+  - Installing maksekeskus/maksekeskus-php (v1.4.4): Extracting archive
+  - Installing matscode/paystack (v1.9.1): Extracting archive
+  - Installing doctrine/common (3.4.3): Extracting archive
+  - Installing doctrine/annotations (1.14.3): Extracting archive
+  - Installing mercadopago/dx-php (2.6.2): Extracting archive
+  - Installing hamcrest/hamcrest-php (v2.0.1): Extracting archive
+  - Installing mockery/mockery (1.6.7): Extracting archive
+  - Installing staudenmeir/eloquent-eager-limit (v1.6.1): Extracting archive
+  - Installing awobaz/compoships (2.3.0): Extracting archive
+  - Installing mpyw/compoships-eager-limit (v1.1): Extracting archive
+  - Installing filp/whoops (2.15.4): Extracting archive
+  - Installing nunomaduro/collision (v5.11.0): Extracting archive
+  - Installing phpmailer/phpmailer (v6.9.1): Extracting archive
+  - Installing phpstan/phpstan (1.10.59): Extracting archive
+  - Installing sebastian/version (3.0.2): Extracting archive
+  - Installing sebastian/type (3.2.1): Extracting archive
+  - Installing sebastian/resource-operations (3.0.3): Extracting archive
+  - Installing sebastian/recursion-context (4.0.5): Extracting archive
+  - Installing sebastian/object-reflector (2.0.4): Extracting archive
+  - Installing sebastian/object-enumerator (4.0.4): Extracting archive
+  - Installing sebastian/global-state (5.0.7): Extracting archive
+  - Installing sebastian/exporter (4.0.6): Extracting archive
+  - Installing sebastian/environment (5.1.5): Extracting archive
+  - Installing sebastian/diff (4.0.6): Extracting archive
+  - Installing sebastian/comparator (4.0.8): Extracting archive
+  - Installing sebastian/code-unit (1.0.8): Extracting archive
+  - Installing sebastian/cli-parser (1.0.2): Extracting archive
+  - Installing phpunit/php-timer (5.0.3): Extracting archive
+  - Installing phpunit/php-text-template (2.0.4): Extracting archive
+  - Installing phpunit/php-invoker (3.1.1): Extracting archive
+  - Installing phpunit/php-file-iterator (3.0.6): Extracting archive
+  - Installing theseer/tokenizer (1.2.3): Extracting archive
+  - Installing sebastian/lines-of-code (1.0.4): Extracting archive
+  - Installing sebastian/complexity (2.0.3): Extracting archive
+  - Installing sebastian/code-unit-reverse-lookup (2.0.3): Extracting archive
+  - Installing phpunit/php-code-coverage (9.2.31): Extracting archive
+  - Installing phar-io/version (3.2.1): Extracting archive
+  - Installing phar-io/manifest (2.0.4): Extracting archive
+  - Installing myclabs/deep-copy (1.11.1): Extracting archive
+  - Installing doctrine/instantiator (1.5.0): Extracting archive
+  - Installing phpunit/phpunit (9.6.17): Extracting archive
+  - Installing predis/predis (v2.2.2): Extracting archive
+  - Installing rmccue/requests (v2.0.10): Extracting archive
+  - Installing razorpay/razorpay (2.9.0): Extracting archive
+  - Installing starkbank/ecdsa (0.0.5): Extracting archive
+  - Installing sendgrid/php-http-client (4.1.0): Extracting archive
+  - Installing sendgrid/sendgrid (8.1.1): Extracting archive
+  - Installing spatie/temporary-directory (1.3.0): Extracting archive
+  - Installing spatie/db-dumper (2.21.1): Extracting archive
+  - Installing spatie/laravel-backup (6.16.5): Extracting archive
+  - Installing spatie/laravel-permission (5.11.1): Extracting archive
+  - Installing srmklive/paypal (3.0.30): Extracting archive
+  - Installing stripe/stripe-php (v10.21.0): Extracting archive
+  - Installing twilio/sdk (6.44.4): Extracting archive
+  - Installing vonage/nexmo-bridge (0.1.2): Extracting archive
+  - Installing laminas/laminas-diactoros (2.26.0): Extracting archive
+  - Installing vonage/client-core (3.1.6): Extracting archive
+  - Installing vonage/client (3.0.0): Extracting archive
+    Failed to extract google/apiclient-services: (9) C:\ProgramData\chocolatey\bin\unzip.EXE -qq C:\xampp\htdocs\nin\backend\backend\vendor\composer\tmp-62e6b95f41ff883d3b12ec0ae9e9f0ac.zip -d C:\xampp\htdocs\nin\backend\backend\vendor\composer\0d916f0d
+
+[C:/xampp/htdocs/nin/backend/backend/vendor/composer/tmp-62e6b95f41ff883d3b12ec0ae9e9f0ac.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in C:/xampp/htdocs/nin/backend/backend/vendor/composer/tmp-62e6b95f41ff883d3b12ec0ae9e9f0ac.zip,
+        and cannot find C:/xampp/htdocs/nin/backend/backend/vendor/composer/tmp-62e6b95f41ff883d3b12ec0ae9e9f0ac.zip.zip, period.
+
+    The archive may contain identical file names with different capitalization (which fails on case insensitive filesystems)
+    Unzip with unzip command failed, falling back to ZipArchive class
+    Install of google/apiclient-services failed
+    Failed to extract aws/aws-sdk-php: (9) C:\ProgramData\chocolatey\bin\unzip.EXE -qq C:\xampp\htdocs\nin\backend\backend\vendor\composer\tmp-af52abd5642a3418830ea3955afc3ce4.zip -d C:\xampp\htdocs\nin\backend\backend\vendor\composer\4b05b764
+
+[C:/xampp/htdocs/nin/backend/backend/vendor/composer/tmp-af52abd5642a3418830ea3955afc3ce4.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in C:/xampp/htdocs/nin/backend/backend/vendor/composer/tmp-af52abd5642a3418830ea3955afc3ce4.zip,
+        and cannot find C:/xampp/htdocs/nin/backend/backend/vendor/composer/tmp-af52abd5642a3418830ea3955afc3ce4.zip.zip, period.
+
+    The archive may contain identical file names with different capitalization (which fails on case insensitive filesystems)
+    Unzip with unzip command failed, falling back to ZipArchive class
+    Install of aws/aws-sdk-php failed
+
+In ZipDownloader.php line 255:
+                                                                                                                       
+  'C:\xampp\htdocs\nin\backend\backend/vendor/composer/tmp-62e6b95f41ff883d3b12ec0ae9e9f0ac.zip' is not a valid zip a  
+  rchive, got error code: 35                                                                                           
+                                                                                                                       
+
+install [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--download-only] [--dev] [--no-suggest] [--no-dev] [--no-autoloader] [--no-progress] [--no-install] [--audit] [--audit-format AUDIT-FORMAT] [-v|vv|vvv|--verbose] [-o|--optimize-autoloader] [-a|--classmap-authoritative] [--apcu-autoloader] [--apcu-autoloader-prefix APCU-AUTOLOADER-PREFIX] [--ignore-platform-req IGNORE-PLATFORM-REQ] [--ignore-platform-reqs] [--] [<packages>...]
+

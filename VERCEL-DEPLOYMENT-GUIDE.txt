@@ -1,0 +1,116 @@
+================================================================
+NINNABELLA - VERCEL DEPLOYMENT GUIDE (Next.js FRONTEND)
+================================================================
+Target : https://ninnabella.replenishworld.com.ng
+Backend: https://backend.replenishworld.com.ng/api/  (cPanel, stays)
+Repo   : https://github.com/Nedboi/Ninnabella.replenishworld.com.ng
+
+================================================================
+1. VERCEL PROJECT CREATION
+================================================================
+1. Go to https://vercel.com/new
+2. "Import Git Repository" -> select the GitHub repo
+   (ninnabella.replenishworld.com.ng).
+3. Framework Preset: Next.js (auto-detected).
+4. Root Directory: web/web   (IMPORTANT: the Next app is in web/web,
+   not the repo root).
+5. Build Command: next build   (default)
+   Install Command: npm install --legacy-peer-deps
+   (or add .npmrc with legacy-peer-deps=true - already prepared)
+6. Node.js Version: 20.x
+7. Deploy (first deploy can be a preview).
+
+================================================================
+2. ENVIRONMENT VARIABLES (Vercel -> Settings -> Environment Variables)
+================================================================
+Add these (Production + Preview):
+
+REQUIRED:
+  NEXT_PUBLIC_BASE_URL = https://backend.replenishworld.com.ng/api/
+
+GOOGLE SIGN-IN:
+  NEXT_PUBLIC_GOOGLE_CLIENT_ID = 608661241361-ldpjrgr9n3deh6iddd1el88ghjj2kolv.apps.googleusercontent.com
+
+SITE / LINKS:
+  NEXT_PUBLIC_WEBSITE_URL = https://ninnabella.replenishworld.com.ng
+  NEXT_PUBLIC_ADMIN_PANEL_URL = https://admin.replenishworld.com.ng
+  NEXT_PUBLIC_DEFAULT_COUNTRY_CODE = ng
+  NEXT_PUBLIC_DEFAULT_TOKEN_TYPE = Bearer
+
+MAPS (optional, if map features used):
+  NEXT_PUBLIC_GOOGLE_MAPS_KEY = <your maps key>
+
+FIREBASE (only if you use FCM push; otherwise leave blank):
+  NEXT_PUBLIC_API_KEY, NEXT_PUBLIC_AUTH_DOMAIN, NEXT_PUBLIC_PROJECT_ID,
+  NEXT_PUBLIC_STORAGE_BUCKET, NEXT_PUBLIC_MESSAGING_SENDER_ID,
+  NEXT_PUBLIC_APP_ID, NEXT_PUBLIC_MEASUREMENT_ID, NEXT_PUBLIC_VAPID_KEY
+
+NOTE: All NEXT_PUBLIC_* vars are PUBLIC (bundled into the browser).
+NEVER put secrets (DB password, tokens, client secret) in NEXT_PUBLIC_*.
+
+================================================================
+3. SECRETS CLEANUP (IMPORTANT - BEFORE PUSHING)
+================================================================
+The current GitHub repo contains 11 .env files with SECRETS
+(backend .env.production has DB password, Google client secret,
+WhatsApp token). These are in git history.
+
+REQUIRED ACTIONS:
+1. Rotate the exposed secrets:
+   - cPanel MySQL password (835568Io!)
+   - Google OAuth client secret
+   - WhatsApp access token
+   - Any API keys in .env files
+2. Remove .env from tracking + add to .gitignore (root .gitignore must
+   include: .env, .env.*, web/web/.env, backend/backend/.env*).
+3. Because secrets are in HISTORY, start a FRESH repo (recommended):
+     git init
+     git add .
+     git commit -m "Initial commit (no secrets)"
+     git remote add origin <repo>
+     git push -u origin main --force
+   (or use git filter-repo / BFG to purge history).
+
+================================================================
+4. CUSTOM DOMAIN (Vercel)
+================================================================
+1. Vercel -> Settings -> Domains -> add ninnabella.replenishworld.com.ng
+2. Vercel shows the DNS records (CNAME or A).
+3. In cPanel -> Zone Editor, add the record Vercel gives:
+   - CNAME ninnabella -> cname.vercel-dns.com  (or the A record shown)
+4. Wait for DNS propagation, then Vercel auto-issues SSL.
+
+================================================================
+5. BACKEND CORS (Laravel - already allow-all)
+================================================================
+The backend CORS is currently allow-all, so the Vercel frontend can
+call it. No change needed. If you later restrict CORS, allow
+https://ninnabella.replenishworld.com.ng.
+
+================================================================
+6. GOOGLE OAUTH
+================================================================
+Google Cloud Console -> Credentials -> OAuth Client:
+  Authorized JavaScript origins:
+    - https://ninnabella.replenishworld.com.ng
+    - https://ninnabella-*.vercel.app  (preview deployments, optional)
+  Authorized redirect URIs: (none needed for GIS ID-token flow)
+
+================================================================
+7. VERIFY
+================================================================
+- Vercel deployment URL loads (200).
+- Custom domain loads with SSL.
+- Homepage carousels + PWA banner render.
+- /sign-up -> Continue with Google works.
+- Backend calls succeed (check Network tab -> /api/v1/rest/... 200).
+- Images load from backend.replenishworld.com.ng.
+
+================================================================
+NOTES
+================================================================
+- server.js is ignored by Vercel (Vercel uses next build/start). Safe.
+- next.config.js has NO output:'export' (correct for Vercel).
+- middleware.ts works on Vercel.
+- sharp is optional; Vercel provides it. No action.
+================================================================

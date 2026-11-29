@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OnDemand24 Component Kit Preview</title>
+<link rel="stylesheet" href="../css/ondemand24-components.css">
+<style>
+body{margin:0;background:#faf8ff}.demo{max-width:980px;margin:auto;padding:24px 0 110px}.demo h1{font-size:26px;margin:0 16px 8px}.demo .intro{margin:0 16px 20px;color:#77748d}
+.demo-section{margin:24px 0}.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:0 16px}
+.demo-box{padding:16px;background:#fff;border:1px solid #e7e2f0;border-radius:18px;box-shadow:0 4px 14px #230f7610}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}.demo-label{font-size:12px;color:#77748d;font-weight:700;margin-bottom:10px}
+.sample-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#f3effb}
+</style></head>
+<body class="od24">
+<main class="demo od24-page-with-nav">
+<h1>OnDemand24 UI Component Kit</h1><p class="intro">Reusable visual components and interaction patterns. Use real platform data and routes in production.</p>
+<section class="demo-section"><div class="demo-section-head"><h2 class="od24-section-title">Buttons</h2></div>
+<div class="demo-grid"><div class="demo-box"><div class="demo-label">BUTTON VARIANTS</div><div class="btn-row">
+<button class="od24-btn od24-btn-primary">Search</button><button class="od24-btn od24-btn-secondary">Services</button><button class="od24-btn od24-btn-outline">Find ride</button><button class="od24-btn od24-btn-ghost">See all →</button></div></div>
+<div class="demo-box"><div class="demo-label">ICON BUTTONS</div><div class="btn-row"><button class="od24-icon-btn" aria-label="Notifications">♧<i class="od24-dot"></i></button><button class="od24-icon-btn" aria-label="Favorites">♡</button><button class="od24-icon-btn" aria-label="Profile">◎</button></div></div></div></section>
+<section class="demo-section"><div class="od24-section-head"><h2 class="od24-section-title">Booking widget controls</h2></div>
+<div class="demo-grid"><div class="demo-box"><div class="od24-mode"><button aria-pressed="true">♧ Services</button><button aria-pressed="false">▱ Taxi</button></div>
+<div class="od24-booking-grid"><label class="od24-field">⌕ <input placeholder="What service are you looking for?"></label><label class="od24-field">⌖ <input placeholder="Enter your location"></label><label class="od24-field">▦ <input type="text" placeholder="Select date"></label><label class="od24-field">◷ <input type="text" placeholder="Select time"></label></div>
+<div style="margin-top:10px"><button class="od24-btn od24-btn-primary od24-btn-block">Search</button></div></div>
+<div class="demo-box"><div class="demo-label">VALIDATION / FEEDBACK</div><div class="od24-alert od24-alert-error">Please select a pickup location.</div><p></p><div class="od24-alert od24-alert-success">Your location has been selected.</div></div></div></section>
+<section class="demo-section"><div class="od24-section-head"><h2 class="od24-section-title">Stories</h2><a class="od24-see-all" href="#">See all →</a></div>
+<div class="od24-stories"><div class="od24-story"><div class="od24-story-ring"><div class="od24-story-inner"><div class="od24-story-add">+</div></div></div><span class="od24-story-label">Add Story</span></div>
+<div class="od24-story"><div class="od24-story-ring"><div class="od24-story-inner"></div></div><span class="od24-story-label">Spa Vibes</span></div>
+<div class="od24-story"><div class="od24-story-ring seen"><div class="od24-story-inner"></div></div><span class="od24-story-label">Relax Time</span></div></div></section>
+<section class="demo-section"><div class="od24-section-head"><h2 class="od24-section-title">Listing card patterns</h2><a class="od24-see-all" href="#">See all →</a></div>
+<div class="od24-carousel"><article class="od24-card od24-spa-card"><img class="od24-card-media" src="../images/spa-treatment-room.jpg" alt=""><div class="od24-card-body"><h3 class="od24-card-title">Spa service card</h3><div class="od24-card-meta"><span class="od24-rating">★ 4.8</span><span>(reviews)</span></div><div class="od24-price">₦15,000</div></div></article>
+<article class="od24-card od24-directory-card"><img class="od24-card-media" src="../images/spa-lounge-interior.jpg" alt=""><div class="od24-card-body"><h3 class="od24-card-title">Spa directory card</h3><div class="od24-card-meta od24-location">⌖ Lekki, Lagos</div><div class="od24-card-meta"><span class="od24-rating">★ 4.8</span><span>(reviews)</span></div></div></article>
+<article class="od24-card od24-person-card"><img class="od24-card-media" src="../images/masseuse-profile-01.jpg" alt=""><div class="od24-card-body"><h3 class="od24-card-title">Masseuse profile card</h3><div class="od24-card-meta"><span class="od24-rating">★ 4.9</span><span>(reviews)</span></div><div class="od24-price">₦15,000</div></div></article>
+<article class="od24-card od24-ride-card"><img class="od24-card-media" src="../images/vehicle-sedan-black.jpg" alt=""><div class="od24-card-body"><h3 class="od24-card-title">Trending ride card</h3><div class="od24-price">₦25,000/day</div></div></article></div></section>
+<section class="demo-section"><div class="od24-section-head"><h2 class="od24-section-title">Loading and empty states</h2></div><div class="demo-grid"><div class="demo-box"><div class="od24-skeleton od24-skeleton-card"></div></div><div class="od24-state"><div style="font-size:30px;color:#741be0">✿</div><strong>No nearby spas found</strong><p>Try changing your location or search area.</p></div></div></section>
+</main>
+<nav class="od24-bottom-nav" aria-label="Main navigation"><a class="od24-nav-item" aria-current="page" href="#"><span>⌂</span>Home</a><a class="od24-nav-item" href="#"><span>▦</span>Services</a><a class="od24-nav-item" href="#"><span>▱</span>Rides</a><a class="od24-nav-item" href="#"><span>♡</span>Favorites</a><a class="od24-nav-item" href="#"><span>◎</span>Profile</a></nav>
+</body></html>

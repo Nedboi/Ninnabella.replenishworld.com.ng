@@ -1,0 +1,136 @@
+Checking composer.json: WARNING
+require.maksekeskus/maksekeskus-php : exact version constraints (v1.4.4) should be avoided if the package follows semantic versioning
+require.mpyw/compoships-eager-limit : exact version constraints (1.1) should be avoided if the package follows semantic versioning
+Checking composer.lock: FAIL
+stability-flags : Array value found, but an object is required
+platform-dev : Array value found, but an object is required
+Checking platform settings: OK
+Checking git settings: OK git version 2.51.0
+Checking http connectivity to packagist: OK
+Checking https connectivity to packagist: OK
+Checking connectivity to https://packagist.phpcomposer.com: FAIL
+[Composer\Downloader\TransportException] The "https://packagist.phpcomposer.com/packages.json" file could not be downloaded (HTTP/1.1 404 Not Found)
+Checking github.com rate limit: OK
+Checking disk free space: OK
+Checking pubkeys: 
+Tags Public Key Fingerprint: 57815BA2 7E54DC31 7ECC7CC5 573090D0  87719BA6 8F3BB723 4E5D42D0 84A14642
+Dev Public Key Fingerprint: 4AC45767 E5EC2265 2F0C1167 CBBB8A2B  0C708369 153E328C AD90147D AFE50952
+OK
+Checking Composer version: You are not running the latest stable version, run `composer self-update` to update (2.8.9 => 2.11.2)
+Checking Composer and its dependencies for vulnerabilities: WARNING
+Audit found some issues:
+Found 11 security vulnerability advisories affecting 3 packages:
++-------------------+----------------------------------------------------------------------------------+
+| Package           | composer/composer                                                                |
+| Severity          | medium                                                                           |
+| CVE               | CVE-2026-59944                                                                   |
+| Title             | Composer: GHSA-gjfg-22fp-rrxx fix bypass via symlinked package bin path          |
+| URL               | https://github.com/advisories/GHSA-96h3-5x6v-m776                                |
+| Affected versions | >=1.0,<2.2.30|>=2.3.0,<2.10.3                                                    |
+| Reported at       | 2026-10-02T19:14:34+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | composer/composer                                                                |
+| Severity          | high                                                                             |
+| CVE               | CVE-2026-84361                                                                   |
+| Title             | Composer arbitrary command execution via a malicious package's Perforce source   |
+|                   | URL                                                                              |
+| URL               | https://github.com/advisories/GHSA-rvx4-ffvw-m9q3                                |
+| Affected versions | >=1.0,<2.2.30|>=2.3.0,<2.10.3                                                    |
+| Reported at       | 2026-09-08T21:25:41+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | composer/composer                                                                |
+| Severity          | medium                                                                           |
+| CVE               | CVE-2026-59946                                                                   |
+| Title             | Composer: Path traversal in package bin field lets dependencies chmod arbitrary  |
+|                   | host files                                                                       |
+| URL               | https://github.com/advisories/GHSA-gjfg-22fp-rrxx                                |
+| Affected versions | >=1.0.0,<2.2.29|>=2.3.0,<2.10.2                                                  |
+| Reported at       | 2026-07-20T21:57:40+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | composer/composer                                                                |
+| Severity          | medium                                                                           |
+| CVE               | CVE-2026-59947                                                                   |
+| Title             | Composer: URL-embedded HTTP-Basic username leaks to verbose logs (GitHub PAT     |
+|                   | exposure)                                                                        |
+| URL               | https://github.com/advisories/GHSA-g6xq-892h-64w3                                |
+| Affected versions | >=1.0.0,<2.2.29|>=2.3.0,<2.10.2                                                  |
+| Reported at       | 2026-07-20T21:55:05+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | composer/composer                                                                |
+| Severity          | high                                                                             |
+| CVE               | CVE-2026-59948                                                                   |
+| Title             | Composer: Arbitrary file write outside vendor via malicious transitive package   |
+|                   | name                                                                             |
+| URL               | https://github.com/advisories/GHSA-499r-g7pc-vmp9                                |
+| Affected versions | >=1.0.0,<2.2.29|>=2.3.0,<2.10.2                                                  |
+| Reported at       | 2026-07-20T19:15:29+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | composer/composer                                                                |
+| Severity          | high                                                                             |
+| CVE               | CVE-2026-45793                                                                   |
+| Title             | Github Actions issued GITHUB_TOKEN disclosure in GitHub Actions logs             |
+| URL               | https://github.com/composer/composer/security/advisories/GHSA-f9f8-rm49-7jv2     |
+| Affected versions | >=2.3,<2.9.8|>=2.0.0,<2.2.28|>=1.0,<1.10.28                                      |
+| Reported at       | 2026-05-13T07:00:00+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | composer/composer                                                                |
+| Severity          | high                                                                             |
+| CVE               | CVE-2026-40261                                                                   |
+| Title             | Command injection via malicious Perforce source reference/url                    |
+| URL               | https://github.com/composer/composer/security/advisories/GHSA-gqw4-4w2p-838q     |
+| Affected versions | >=2.3,<2.9.6|>=1.0,<2.2.27                                                       |
+| Reported at       | 2026-04-14T09:42:00+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | composer/composer                                                                |
+| Severity          | high                                                                             |
+| CVE               | CVE-2026-40176                                                                   |
+| Title             | Command injection via malicious Perforce repository definition                   |
+| URL               | https://github.com/composer/composer/security/advisories/GHSA-wg36-wvj6-r67p     |
+| Affected versions | >=2.3,<2.9.6|>=1.0,<2.2.27                                                       |
+| Reported at       | 2026-04-14T09:42:00+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | composer/composer                                                                |
+| Severity          | low                                                                              |
+| CVE               | CVE-2025-67746                                                                   |
+| Title             | Composer is vulnerable to ANSI sequence injection                                |
+| URL               | https://github.com/advisories/GHSA-59pp-r3rg-353g                                |
+| Affected versions | >=2.3.0,<2.9.3|>=2.0.0,<2.2.26                                                   |
+| Reported at       | 2025-12-30T17:44:10+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | symfony/filesystem                                                               |
+| Severity          |                                                                                  |
+| CVE               | NO CVE                                                                           |
+| Title             | Filesystem Path Treats Any Prefix Before "://" as a Root, Letting Paths Escape   |
+|                   | Their Base Directory                                                             |
+| URL               | https://github.com/symfony/symfony/security/advisories/GHSA-6prc-h956-hxjq       |
+| Affected versions | >=5.4.0,<5.4.56|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6. |
+|                   | 4.0,<6.4.50|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0, |
+|                   | <7.4.23|>=8.0.0,<8.1.0|>=8.1.0,<8.1.11                                           |
+| Reported at       | 2026-11-04T00:00:00+00:00                                                        |
+| Advisory ID       | PKSA-g499-cm4q-v35y                                                              |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | symfony/process                                                                  |
+| Severity          | medium                                                                           |
+| CVE               | CVE-2026-24739                                                                   |
+| Title             | Symfony's incorrect argument escaping under MSYS2/Git Bash can lead to           |
+|                   | destructive file operations on Windows                                           |
+| URL               | https://github.com/advisories/GHSA-r39x-jcww-82v6                                |
+| Affected versions | >=8.0,<8.0.5|>=7.4,<7.4.5|>=7.3,<7.3.11|>=6.4,<6.4.33|<5.4.51                    |
+| Reported at       | 2026-01-28T21:28:10+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
+Composer version: 2.8.9
+PHP version: 8.3.0 - Package overridden via config.platform, actual: 8.4.26
+PHP binary path: C:\xampp\php\php.exe
+OpenSSL version: OpenSSL 3.0.22 25 Aug 2026
+curl version: missing, using php streams fallback, which reduces performance
+zip: extension present, unzip present, 7-Zip not available

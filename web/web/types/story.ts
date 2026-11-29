@@ -1,0 +1,21 @@
+export interface Story {
+  id?: number;
+  shop_id: number;
+  logo_img: string;
+  title: string;
+  product_uuid: string;
+  product_title: string;
+  url: string;
+  type?: "image" | "video";
+  created_at: string;
+  updated_at: string;
+  shop_slug?: string;
+  model_type: string;
+  model_uuid: number;
+}
+
+export const getStoryType = (url: string): "image" | "video" => {
+  const videoExtensions = ["mp4", "webm", "ogg", "mov", "avi"];
+  const ext = url.split(".").pop()?.toLowerCase() ?? "";
+  return videoExtensions.includes(ext) ? "video" : "image";
+};

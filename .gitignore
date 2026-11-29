@@ -1,0 +1,30 @@
+# ===== SECRETS / ENV (never commit) =====
+.env
+.env.*
+!.env.example
+*.env
+!.env.example
+
+# ===== Regenerable dependency/build folders =====
+node_modules/
+vendor/
+.next/
+out/
+build/
+dist/
+web/web/node_modules/
+web/web/.next/
+backend/backend/vendor/
+admin/admin/node_modules/
+admin/admin/build/
+
+# ===== Local duplicates / backups (not part of the project) =====
+web/web-firebase/
+web/web-backup-*/
+
+# ===== Large archives =====
+*.zip
+
+# ===== OS / editor =====
+.DS_Store
+Thumbs.dbcomposer.phar

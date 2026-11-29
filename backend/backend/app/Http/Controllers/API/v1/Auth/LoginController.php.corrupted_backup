@@ -1,0 +1,61 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Http\Controllers\API\v1\Auth;
+
+use App\Helpers\ResponseError;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\ForgetPasswordBeforeRequest;
+use App\Http\Requests\Auth\ForgetPasswordRequest;
+use App\Http\Requests\Auth\PhoneVerifyRequest;
+use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Auth\ProvideLoginRequest;
+use App\Http\Requests\Auth\ReSendVerifyRequest;
+use App\Http\Requests\FilterParamsRequest;
+use App\Http\Resources\UserResource;
+use App\Services\AuthService\AuthByMobilePhone;
+use App\Services\EmailSettingService\EmailSendService;
+use App\Services\UserServices\UserService;
+use App\Services\UserServices\UserWalletService;
+use Exception;
+use Illuminate\Http\JsonResponse;
+use Kreait\Laravel\Firebase\Facades\Firebase;
+use Laravel\Sanctum\PersonalAccessToken;
+use Lcobucci\JWT\UnencryptedToken;
+use Spatie\Permission\Models\Role;
+use App\Traits\ApiResponse;
+use App\Models\User;
+use Str;
+use Throwable;
+use DB;
+
+
+    /**
+     * Verify reCAPTCHA token with Google
+     */
+    protected function verifyRecaptcha(string ): bool
+    {
+         = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+            'secret'   => config('services.recaptcha.secret_key', ''),
+            'response' => ,
+        ]);
+
+         = ->json();
+
+        return ['success'] ?? false;
+    }
+
+    /**
+     * Verify reCAPTCHA token with Google
+     */
+    protected function verifyRecaptcha(string ): bool
+    {
+         = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+            'secret'   => config('services.recaptcha.secret_key', ''),
+            'response' => ,
+        ]);
+
+         = ->json();
+
+        return ['success'] ?? false;
+    }

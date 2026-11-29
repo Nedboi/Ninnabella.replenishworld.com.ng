@@ -1,0 +1,30 @@
+
+> ibeauty@0.1.0 dev
+> next dev --turbo -p 4002
+
+  ▲ Next.js 14.2.35 (turbo)
+  - Local:        http://localhost:4002
+  - Environments: .env
+
+ ✓ Starting...
+ ✓ Compiled in 1246ms
+ ✓ Ready in 5.4s
+ ○ Compiling / ...
+ ✓ Compiled / in 27.6s
+ GET / 200 in 30339ms
+ GET / 200 in 1928ms
+ GET / 200 in 4940ms
+ ✓ Compiled in 3.2s
+ ✓ Compiled / in 432ms
+ GET / 200 in 2584ms
+ GET / 200 in 1352ms
+ ○ Compiling /_not-found/page ...
+ ✓ Compiled /_not-found/page in 903ms
+ GET /masters/125 404 in 2083ms
+ ○ Compiling /masters/[id] ...
+ ✓ Compiled in 620ms
+ ✓ Compiled /masters/[id] in 699ms
+ GET /masters/125 200 in 3435ms
+ ✓ Compiled / in 107ms
+ GET / 200 in 1402ms
+ GET / 200 in 7228ms

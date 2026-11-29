@@ -1,0 +1,222 @@
+================================================================
+NINNABELLA - LIVE SERVER DEPLOYMENT GUIDE (cPanel SHARED HOSTING)
+================================================================
+
+DOMAIN / SUBDOMAIN
+------------------
+Frontend : https://ninnabella.replenishworld.com.ng
+Backend  : https://backend.replenishworld.com.ng
+Admin    : https://admin.replenishworld.com.ng
+
+DATABASE (cPanel MySQL)
+-----------------------
+DB name  : hsemanag_ninna
+DB user  : hsemanag_ninna
+DB pass  : 835568Io!
+DB host  : 127.0.0.1  (localhost on the server)
+
+GOOGLE OAUTH
+------------
+Client ID     : 608661241361-ldpjrgr9n3deh6iddd1el88ghjj2kolv.apps.googleusercontent.com
+Client Secret : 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
+Authorized JS origins to add:
+  - https://ninnabella.replenishworld.com.ng
+  - (dev) http://localhost:4002
+
+WHATSAPP
+--------
+Access token / Phone Number ID / Business Account ID are already in the
+backend .env (see backend/.env.production).
+
+================================================================
+STEP 1 - PREPARE THE FILES (on your local PC)
+================================================================
+The project has two parts:
+  - web/web         = Next.js FRONTEND
+  - backend/backend = Laravel BACKEND (API)
+
+Zip each part SEPARATELY. EXCLUDE these folders when zipping:
+  - node_modules
+  - vendor
+  - .next
+  - .git
+  - storage/logs/*  (keep the folders, empty the files)
+
+Create:
+  - ninnabella-web.zip   (contents of web/web)
+  - ninnabella-api.zip   (contents of backend/backend)
+
+================================================================
+STEP 2 - CREATE THE TWO SUBDOMAINS
+================================================================
+cPanel -> Domains -> Create a Subdomain (do this TWICE):
+
+A) Subdomain: ninnabella.replenishworld.com.ng
+   -> cPanel auto-creates a folder named
+      /ninnabella.replenishworld.com.ng/
+   -> leave the document root as the default (the Node app manages it)
+
+B) Subdomain: backend.replenishworld.com.ng
+   -> cPanel auto-creates a folder named
+      /backend.replenishworld.com.ng/
+   -> you will CHANGE its document root to /public (see Step 4)
+
+================================================================
+STEP 3 - UPLOAD THE FILES
+================================================================
+cPanel -> File Manager (or FTP):
+
+A) FRONTEND: open folder /ninnabella.replenishworld.com.ng/
+   - Upload ninnabella-web.zip
+   - Extract it so the files (package.json, server.js, app/, etc.)
+     sit DIRECTLY inside /ninnabella.replenishworld.com.ng/
+
+B) BACKEND: open folder /backend.replenishworld.com.ng/
+   - Upload ninnabella-api.zip
+   - Extract it so the Laravel files (artisan, app, public, ...)
+     sit DIRECTLY inside /backend.replenishworld.com.ng/
+
+================================================================
+STEP 4 - BACKEND (Laravel) SETUP
+================================================================
+1. cPanel -> Domains -> backend.replenishworld.com.ng -> EDIT:
+     Document root : /backend.replenishworld.com.ng/public
+   (MUST point to the /public subfolder - Laravel serves from there)
+
+2. Rename the env file:
+     /backend.replenishworld.com.ng/.env.production
+        ->  /backend.replenishworld.com.ng/.env
+
+3. cPanel -> Terminal (or SSH):
+     cd ~/backend.replenishworld.com.ng
+     composer install --no-dev
+     php artisan key:generate
+     php artisan config:cache
+     php artisan storage:link
+
+4. PHP settings (cPanel -> MultiPHP INI Editor):
+     - PHP version: 8.2 or 8.3
+     - Extensions: pdo_mysql, mbstring, bcmath, ctype, fileinfo,
+       openssl, tokenizer, xml, curl, gd, zip
+
+(If no Terminal/SSH, ask your host to run the 4 commands above.)
+
+================================================================
+STEP 5 - FRONTEND (Next.js) SETUP  [THE NODE.JS APP IS REQUIRED]
+================================================================
+IMPORTANT: Next.js is NOT plain HTML. You MUST create a Node.js App
+so the server runs it. Uploading + npm install alone is NOT enough.
+
+1. cPanel -> Setup Node.js App -> Create Application:
+     Node.js version : 18 or 20
+     Application root: /ninnabella.replenishworld.com.ng
+     Startup file    : server.js
+     (server.js is already in web/web)
+
+2. In the Node.js App -> Environment Variables, add:
+     Name  : NEXT_PUBLIC_BASE_URL
+     Value : https://backend.replenishworld.com.ng/api/
+
+3. Run the build (inside the Node.js App):
+     - Click "Run NPM Install" (runs npm install)
+     - In the command field at the bottom, type:
+           npm run build
+       and click Run.
+   (Or via SSH: cd ~/ninnabella.replenishworld.com.ng && npm install && npm run build)
+
+4. Click RESTART.
+
+So the full frontend sequence is:
+   create subdomain -> upload+unzip web/web -> create Node.js App ->
+   npm install + npm run build -> restart.
+
+================================================================
+STEP 6 - GOOGLE SIGN-IN
+================================================================
+Google Cloud Console -> Credentials -> your OAuth Client:
+  - Authorized JavaScript origins: add
+      https://ninnabella.replenishworld.com.ng
+  - Save.
+
+================================================================
+STEP 7 - DNS & SSL
+================================================================
+1. DNS A records:
+     ninnabella.replenishworld.com.ng  -> server IP
+     backend.replenishworld.com.ng     -> server IP
+     admin.replenishworld.com.ng       -> server IP
+2. cPanel -> SSL/TLS Status -> Run AutoSSL for all three.
+3. Force HTTPS (cPanel -> Domains -> Force HTTPS Redirect).
+
+================================================================
+STEP 8 - VERIFY
+================================================================
+Backend:
+  https://backend.replenishworld.com.ng/api/v1/rest/countries
+  -> JSON (not 404/500).
+
+Frontend:
+  https://ninnabella.replenishworld.com.ng/
+  -> site loads, carousels render, PWA banner shows.
+
+Google:
+  /sign-up -> "Continue with Google" -> signs in.
+
+================================================================
+STEP 9 - ADMIN PANEL at admin.replenishworld.com.ng (STATIC)
+================================================================
+The admin is a Create React App (static build) - NO Node.js App needed.
+
+1. Update the API URL (already done in admin/admin/src/configs/app-global.js):
+     BASE_URL = 'https://backend.replenishworld.com.ng'
+
+2. Build it LOCALLY on your PC:
+     cd admin/admin
+     npm install
+     npm run build
+   This creates a "build" folder with index.html + static assets.
+
+3. cPanel -> Domains -> Create a Subdomain:
+     Subdomain     : admin.replenishworld.com.ng
+     Document root : /admin.replenishworld.com.ng   (default)
+
+4. Upload the CONTENTS of the "build" folder into
+   /admin.replenishworld.com.ng/  (index.html must sit directly in it).
+
+5. cPanel -> SSL/TLS -> Run AutoSSL for admin.replenishworld.com.ng.
+
+(No npm/build on the server - it's just static files served by Apache.)
+
+================================================================
+COMMON GOTCHAS
+================================================================
+- Backend 500 -> document root is wrong. MUST be
+  /backend.replenishworld.com.ng/public.
+- Images 404 -> forgot `php artisan storage:link`.
+- Login broken -> forgot `php artisan key:generate`.
+- Frontend can't reach API -> NEXT_PUBLIC_BASE_URL wrong (must end /api/).
+- Frontend blank/500 -> Node.js App not created, or `npm run build`
+  not run, or wrong startup file (server.js).
+- "No countries" -> DB not imported or .env DB creds wrong.
+- Google button dead -> client ID missing or origin not whitelisted.
+- composer not found -> use cPanel Terminal/SSH or cPanel "Composer".
+
+================================================================
+QUICK COMMAND REFERENCE
+================================================================
+Backend:
+  cd ~/backend.replenishworld.com.ng
+  composer install --no-dev
+  php artisan key:generate
+  php artisan config:cache
+  php artisan storage:link
+
+Frontend (inside Node.js App or SSH):
+  cd ~/ninnabella.replenishworld.com.ng
+  npm install
+  npm run build
+  # then Restart the Node.js App
+
+================================================================
+END
+================================================================

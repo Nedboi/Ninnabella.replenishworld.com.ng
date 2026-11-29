@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "next-env.d.ts",
+    "hook/use-fcm-token.ts",
+    "types/firebase-messaging.d.ts",
+    "app/(store)/(booking)/(with-footer)/(home)/components/mobile-discovery-carousel/mobile-discovery-card.tsx",
+    "app/(store)/(booking)/(with-footer)/(home)/components/spa-services-carousel/spa-services-carousel.tsx"
+  ],
+  "exclude": ["node_modules", ".next", "firebase-config.js"]
+}

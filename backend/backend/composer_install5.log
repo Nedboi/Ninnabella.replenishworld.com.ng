@@ -1,0 +1,22 @@
+You are running Composer with SSL/TLS protection disabled.
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Warning: The lock file is not up to date with the latest changes in composer.json. You may be getting outdated dependencies. It is recommended that you run `composer update` or `composer update <package name>`.
+Package operations: 2 installs, 0 updates, 0 removals
+  - Downloading google/apiclient-services (v0.360.0)
+    Failed to download google/apiclient-services from dist: Content-Length mismatch, received 21086094 bytes out of the expected 29570774
+    Now trying to download from source
+  - Syncing google/apiclient-services (v0.360.0) into cache
+  - Downloading aws/aws-sdk-php (3.300.12)
+The following exception is caused by a process timeout
+Check https://getcomposer.org/doc/06-config.md#process-timeout for details
+
+In Process.php line 1205:
+                                                                                                                       
+  The process ""C:\Program Files\Git\cmd\git.EXE" clone --mirror -- https://github.com/googleapis/google-api-php-clie  
+  nt-services.git C:/Users/flyte/AppData/Local/Composer/vcs/https---github.com-googleapis-google-api-php-client-servi  
+  ces.git/" exceeded the timeout of 300 seconds.                                                                       
+                                                                                                                       
+
+install [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--download-only] [--dev] [--no-suggest] [--no-dev] [--no-autoloader] [--no-progress] [--no-install] [--audit] [--audit-format AUDIT-FORMAT] [-v|vv|vvv|--verbose] [-o|--optimize-autoloader] [-a|--classmap-authoritative] [--apcu-autoloader] [--apcu-autoloader-prefix APCU-AUTOLOADER-PREFIX] [--ignore-platform-req IGNORE-PLATFORM-REQ] [--ignore-platform-reqs] [--] [<packages>...]
+

@@ -1,0 +1,31 @@
+NINNA BELLA - PROVIDER TEST ACCOUNTS
+=====================================
+All passwords: 12345
+
+1) TAXI DRIVER
+--------------
+Phone:    998911902696
+Password: 12345
+Type:     taxi_driver (role: deliveryman)
+Shop:     #502 bmw-x6-facelift
+Dashboard: /provider/taxi
+
+2) INDEPENDENT MASSEUSE
+-----------------------
+Phone:    +234 800 111 0002
+Email:    chioma@example.com
+Password: 12345
+Type:     independent_masseuse (role: master)
+Shop:     #535 chioma-nwosu-125
+Dashboard: /provider/masseuse
+
+3) SPA BUSINESS (Ninna Bella)
+-----------------------------
+Phone:    +2348000000001
+Email:    ninna.bella@example.com
+Password: 12345
+Type:     spa_owner (role: seller)
+Shop:     #540 ninna-bella
+Dashboard: /provider/spa
+
+Note: Login is phone-based (OTP). Password is set for any password-based auth path.

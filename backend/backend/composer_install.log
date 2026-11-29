@@ -1,0 +1,5 @@
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Warning: The lock file is not up to date with the latest changes in composer.json. You may be getting outdated dependencies. It is recommended that you run `composer update` or `composer update <package name>`.
+Package operations: 225 installs, 0 updates, 0 removals
+  - Downloading google/apiclient-services (v0.360.0)

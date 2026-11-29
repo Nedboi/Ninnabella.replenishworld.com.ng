@@ -1,0 +1,49 @@
+<!-- OnDemand24 component snippets.
+     Replace placeholder glyphs with the provided SVG icons or the project's icon library. -->
+
+<!-- Primary button -->
+<button class="od24-btn od24-btn-primary" type="button">Search</button>
+
+<!-- Full-width CTA -->
+<button class="od24-btn od24-btn-primary od24-btn-block" type="submit">Find ride</button>
+
+<!-- Services / Taxi mode switch: control aria-pressed from application state -->
+<div class="od24-mode" role="group" aria-label="Booking type">
+  <button type="button" aria-pressed="true">Services</button>
+  <button type="button" aria-pressed="false">Taxi</button>
+</div>
+
+<!-- Booking field -->
+<label class="od24-field">
+  <input type="search" placeholder="What service are you looking for?" />
+</label>
+
+<!-- Section header -->
+<div class="od24-section-head">
+  <h2 class="od24-section-title">Spa Services</h2>
+  <a class="od24-see-all" href="/services">See all →</a>
+</div>
+
+<!-- Horizontal carousel -->
+<div class="od24-carousel" aria-label="Spa services">
+  <article class="od24-card od24-spa-card">
+    <img class="od24-card-media" src="/assets/spa.jpg" alt="Spa treatment room" />
+    <div class="od24-card-body">
+      <h3 class="od24-card-title">Service name</h3>
+      <div class="od24-card-meta"><span class="od24-rating">★ 4.8</span><span>(review count)</span></div>
+      <div class="od24-price">₦15,000</div>
+    </div>
+  </article>
+</div>
+
+<!-- Story avatar -->
+<div class="od24-story">
+  <div class="od24-story-ring"><div class="od24-story-inner"><img src="/assets/story.jpg" alt="" /></div></div>
+  <span class="od24-story-label">Spa Vibes</span>
+</div>
+
+<!-- Empty state -->
+<div class="od24-state" role="status">
+  <strong>No nearby spas found</strong>
+  <p>Try changing your location or search area.</p>
+</div>
