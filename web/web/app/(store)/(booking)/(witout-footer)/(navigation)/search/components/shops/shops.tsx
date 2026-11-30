@@ -3,11 +3,13 @@
 import { useTranslation } from "react-i18next";
 import { Translate } from "@/components/translate";
 import { useSettings } from "@/hook/use-settings";
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { shopService } from "@/services/shop";
+import { serviceService } from "@/services/service";
 import { extractDataFromPagination } from "@/utils/extract-data";
 import { PremiumServiceCard } from "@/components/design-system/premium-service-card";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { InfiniteLoader } from "@/components/infinite-loader";
 import { IconButton } from "@/components/icon-button";
 import FilterLineIcon from "remixicon-react/FilterLineIcon";
@@ -53,10 +55,12 @@ export const Shops = ({ onFilterButtonClick, onMapButtonClick }: FilterShopProps
       searchParams.get("has_discount"),
       searchParams.get("service_type"),
       searchParams.get("gender"),
+      searchParams.get("search"),
     ],
     ({ pageParam }) =>
       shopService.getAll({
         lang: language?.locale,
+        search: searchParams.get("search") || undefined,
         location_type: "2",
         column: searchParams.has("column") ? searchParams.get("column") : "distance",
         sort: searchParams.has("sort") ? searchParams.get("sort") : "asc",
@@ -83,7 +87,23 @@ export const Shops = ({ onFilterButtonClick, onMapButtonClick }: FilterShopProps
 
   const shopList = extractDataFromPagination(shops?.pages);
 
-  if (shopList && shopList.length === 0) {
+  const search = searchParams.get("search");
+  const { data: serviceData } = useQuery({
+    queryKey: ["search-services", language?.locale, search],
+    queryFn: () =>
+      serviceService.massageServicesList({
+        lang: language?.locale,
+        perPage: 20,
+        search: search || undefined,
+      }),
+    enabled: !!search,
+  });
+  const servicePayload: any = (serviceData as any)?.data;
+  const serviceList: any[] = Array.isArray(servicePayload)
+    ? servicePayload
+    : servicePayload?.data || [];
+
+  if (shopList && shopList.length === 0 && serviceList.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 px-4 text-center">
         <div className="w-24 h-24 rounded-full flex items-center justify-center text-primary mb-4">
@@ -128,6 +148,26 @@ export const Shops = ({ onFilterButtonClick, onMapButtonClick }: FilterShopProps
         </div>
       </div>
       <div className="overflow-y-auto flex-1 lg:pt-4 pt-4 gap-6 flex flex-col h-full">
+        {serviceList.length > 0 && (
+          <div className="flex flex-col gap-3">
+            <h2 className="text-sm font-semibold text-brand-ink">Services</h2>
+            {serviceList.map((svc: any) => (
+              <Link
+                key={svc.id}
+                href={`/massage/book/${svc.id}`}
+                className="flex items-center justify-between rounded-2xl border border-border-soft bg-white p-4 shadow-soft"
+              >
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-text-heading">{svc.title}</p>
+                  <p className="text-xs text-text-muted">{svc.shop?.translation?.title || ""}</p>
+                </div>
+                <span className="shrink-0 text-sm font-bold text-text-heading">
+                  ₦{Number(svc.price).toLocaleString()}
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
         <InfiniteLoader hasMore={hasNextPage} loadMore={fetchNextPage} loading={isFetchingNextPage}>
           {shopList?.map((shop) => (
             <PremiumServiceCard
