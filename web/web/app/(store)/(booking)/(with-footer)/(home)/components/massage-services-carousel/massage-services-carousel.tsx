@@ -26,7 +26,8 @@ export const MassageServicesCarousel = () => {
         country_id: city?.id ? undefined : country?.id,
       })
       .then((res) => {
-        setServices(res?.data || []);
+        const payload: any = (res as any)?.data;
+        setServices(Array.isArray(payload) ? payload : payload?.data || []);
       })
       .catch(() => setServices([]))
       .finally(() => setLoading(false));
