@@ -6,6 +6,7 @@ import { Button } from "@/components/button";
 import { useTranslation } from "react-i18next";
 import { useSettings } from "@/hook/use-settings";
 import { serviceService } from "@/services/service";
+import { checkoutService } from "@/services/checkout";
 import Image from "next/image";
 import Link from "next/link";
 import { Service } from "@/types/service";
@@ -50,9 +51,24 @@ export const MassageBookingPage = ({ params }: { params: { id: string } }) => {
 
   const effectivePrice = service.promotional_price ?? service.price;
 
-  const handleBook = () => {
-    if (!date || !time) return;
-    // Proceed to checkout/payment
+  const handleBook = async () => {
+    if (!date || !time) {
+      // eslint-disable-next-line no-alert
+      alert("Please select a date and time.");
+      return;
+    }
+    try {
+      const url = await checkoutService.initiate({
+        amount: effectivePrice,
+        model_type: "service",
+        model_id: service.id,
+        title: service.translation?.title || "Massage booking",
+      });
+      window.location.href = url;
+    } catch (e: any) {
+      // eslint-disable-next-line no-alert
+      alert(e?.message || "Unable to start payment.");
+    }
   };
 
   return (

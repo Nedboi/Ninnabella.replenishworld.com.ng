@@ -212,6 +212,9 @@ Route::group(['prefix' => 'v1', 'middleware' => ['block.ip']], function () {
         /* Banks (Nigerian banks for vendor payouts) */
         Route::get('banks',                         [Rest\BankController::class, 'index']);
 
+        /* Unified checkout (Flutterwave payment link for any service) */
+        Route::post('checkout',                      [Rest\CheckoutController::class, 'initiate']);
+
         /* Order Statuses */
         Route::get('order-statuses',                [Rest\OrderStatusController::class, 'index']);
         Route::get('order-statuses/select',         [Rest\OrderStatusController::class, 'select']);

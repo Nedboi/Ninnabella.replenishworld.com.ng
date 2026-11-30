@@ -114,7 +114,7 @@ const SingleShop = async ({ params }: { params: { id: string } }) => {
       <div className="fixed bottom-20 right-1 lg:bottom-1 lg:right-1 z-[1]">
         <SellerChat receiverId={shop?.data.user_id} />
       </div>
-      <div className="fixed bottom-0 w-full rounded-t-2xl px-4 py-5 lg:hidden bg-white z-[8] shadow-fixedBooking">
+      <div className="fixed bottom-0 w-full rounded-t-2xl px-4 py-5 bg-white z-[8] shadow-fixedBooking">
         <Button color="black" fullWidth as={Link} href={`/shops/${params.id}/booking`}>
           <Translate value="book.now" />
         </Button>
