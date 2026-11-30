@@ -24,22 +24,23 @@ class MassageServiceController extends RestBaseController
         $query = Service::with(['translation', 'shop.translation', 'prices'])
             ->where('status', 'accepted');
 
-        if ($category) {
-            $query->where('category_id', $category->id);
-        }
+        $search = $request->query('search');
 
-        // Free-text search by service title (match ANY word)
-        if ($search = $request->query('search')) {
+        if ($search) {
+            // Searching: cover ALL services (spa, taxi, shortlet, massage) by title (ANY word)
             $words = preg_split('/\s+/', trim($search), -1, PREG_SPLIT_NO_EMPTY);
             $query->whereHas('translation', function ($q) use ($words) {
                 foreach ($words as $word) {
                     $q->where('title', 'like', "%{$word}%");
                 }
             });
+        } elseif ($category) {
+            // No search: only massage services (for the carousel)
+            $query->where('category_id', $category->id);
         }
 
-        // Only services that have a price for the selected city
-        if ($cityId) {
+        // Only services that have a price for the selected city (carousel mode, not search)
+        if ($cityId && !$search) {
             $query->whereHas('prices', fn ($q) => $q->where('city_id', $cityId));
         }
 
