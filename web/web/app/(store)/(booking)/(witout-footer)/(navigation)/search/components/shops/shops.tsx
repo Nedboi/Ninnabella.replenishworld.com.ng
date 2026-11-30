@@ -6,6 +6,7 @@ import { useSettings } from "@/hook/use-settings";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { shopService } from "@/services/shop";
 import { serviceService } from "@/services/service";
+import useAddressStore from "@/global-store/address";
 import { extractDataFromPagination } from "@/utils/extract-data";
 import { PremiumServiceCard } from "@/components/design-system/premium-service-card";
 import { useSearchParams } from "next/navigation";
@@ -31,6 +32,7 @@ export const Shops = ({ onFilterButtonClick, onMapButtonClick }: FilterShopProps
   const { language, settings } = useSettings();
   const searchParams = useSearchParams();
   const search = searchParams.get("search");
+  const selectedCity = useAddressStore((s) => s.city);
   const hasQuery =
     !!search ||
     searchParams.has("category_id") ||
@@ -62,11 +64,13 @@ export const Shops = ({ onFilterButtonClick, onMapButtonClick }: FilterShopProps
       searchParams.get("service_type"),
       searchParams.get("gender"),
       searchParams.get("search"),
+      selectedCity?.id,
     ],
     ({ pageParam }) =>
       shopService.getAll({
         lang: language?.locale,
         search: searchParams.get("search") || undefined,
+        city_id: selectedCity?.id,
         location_type: "2",
         column: searchParams.has("column") ? searchParams.get("column") : "distance",
         sort: searchParams.has("sort") ? searchParams.get("sort") : "asc",

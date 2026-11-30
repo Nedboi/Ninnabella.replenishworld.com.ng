@@ -1,4 +1,6 @@
-import { useMemo, useState } from "react";
+"use client";
+
+import { useState } from "react";
 import { useCombobox } from "downshift";
 import ArrowLeftLineIcon from "remixicon-react/ArrowLeftLineIcon";
 import { useTranslation } from "react-i18next";
@@ -8,11 +10,12 @@ import { Types } from "@/context/search/search.reducer";
 import { Button } from "@/components/button";
 import LocationIcon from "@/assets/icons/location";
 import SearchIcon from "@/assets/icons/search";
-import { error } from "@/components/alert";
 import clsx from "clsx";
 import { SearchErrorMessage } from "./place-search-error-message";
-import { BoldUserText } from "./bold-user-text";
 import { NearbySearch } from "./nearby-search";
+import useAddressStore from "@/global-store/address";
+import { cityService } from "@/services/city";
+import { City } from "@/types/global";
 
 interface PlaceSelectProps {
   closeModal?: () => void;
@@ -22,109 +25,58 @@ interface PlaceSelectProps {
 export const PlaceSelect = ({ closeModal, onSelect }: PlaceSelectProps) => {
   const { t } = useTranslation();
   const { dispatch, state } = useSearch();
+  const updateCity = useAddressStore((s) => s.updateCity);
   const [value, setValue] = useState(state.location.query || "");
+  const [selectedCity, setSelectedCity] = useState<City | null>(null);
 
-  const service = new google.maps.places.AutocompleteService();
-  const sessionToken = useMemo(
-    () => new google.maps.places.AutocompleteSessionToken(),
-    [google.maps.places.AutocompleteSessionToken]
-  );
-  const geocoder = new google.maps.Geocoder();
-
-  const handlePredictions = (
-    predictions: google.maps.places.AutocompletePrediction[] | null,
-    status: string
-  ) => {
-    if (status === "OK") {
-      const autocompleteSuggestions = predictions?.map((prediction) => ({
-        id: prediction.place_id,
-        name: {
-          string: prediction.structured_formatting.main_text,
-          length: prediction.structured_formatting.main_text_matched_substrings[0].length,
-          offset: prediction.structured_formatting.main_text_matched_substrings[0].offset,
-        },
-        address: {
-          string: prediction.structured_formatting.secondary_text,
-        },
-      }));
-      dispatch({
-        type: Types.SetSearchPredictions,
-        payload: {
-          predictions: autocompleteSuggestions,
-          status: "OK",
-        },
-      });
-    } else {
-      dispatch({
-        type: Types.SetSearchPredictions,
-        payload: {
-          predictions: [],
-          status,
-        },
-      });
+  const handleInput = (inputValue: string) => {
+    setValue(inputValue);
+    const q = inputValue.trim();
+    if (!q) {
+      dispatch({ type: Types.SetSearchPredictions, payload: { predictions: [], status: "" } });
+      return;
     }
-  };
-  const { getInputProps, getItemProps, getMenuProps } = useCombobox({
-    items: state.location.predictions || [],
-    onInputValueChange: ({ inputValue }) => {
-      setValue(inputValue || "");
-      if (!inputValue) {
+    cityService
+      .getAll({ search: q, perPage: 10 })
+      .then((res) => {
+        const predictions = (res?.data || []).map((c: any) => ({
+          id: String(c.id),
+          name: { string: c.translation?.title || "" },
+          address: { string: c.translation?.title || "" },
+          city: c as City,
+        }));
         dispatch({
           type: Types.SetSearchPredictions,
-          payload: {
-            predictions: [],
-            status: "",
-          },
+          payload: { predictions, status: "OK" },
         });
-        return;
+      })
+      .catch(() => {
+        dispatch({
+          type: Types.SetSearchPredictions,
+          payload: { predictions: [], status: "ERROR" },
+        });
+      });
+  };
+
+  const { getInputProps, getItemProps, getMenuProps } = useCombobox({
+    items: state.location.predictions || [],
+    onInputValueChange: ({ inputValue }) => handleInput(inputValue || ""),
+    itemToString: (item) => item?.name?.string || "",
+    onSelectedItemChange: ({ selectedItem }) => {
+      if (selectedItem) {
+        setValue(selectedItem.name.string);
+        setSelectedCity(selectedCity || (selectedItem as any).city);
       }
-      service.getPlacePredictions(
-        {
-          input: inputValue || "",
-          sessionToken,
-        },
-        handlePredictions
-      );
-    },
-    itemToString: (item) => item?.name.string || "",
-    onSelectedItemChange: (currentState) => {
-      setValue(currentState.selectedItem?.name.string || "");
-      dispatch({ type: Types.SetLocationPLaceId, payload: currentState.selectedItem?.id });
     },
     inputValue: value,
   });
 
   const handleSelectLocation = () => {
-    if (value.length !== 0) {
-      dispatch({
-        type: Types.SetLocation,
-        payload: { query: value || "" },
-      });
-      if (state.location.placeId) {
-        geocoder
-          .geocode({ placeId: state.location.placeId })
-          .then(({ results }) => {
-            const actualResult = results?.[0];
-            dispatch({
-              type: Types.SetLocation,
-              payload: {
-                geolocation: {
-                  longitude: actualResult?.geometry.location.lng().toString(),
-                  latitude: actualResult?.geometry.location.lat().toString(),
-                },
-                query: value,
-              },
-            });
-          })
-          .catch(() => {
-            error(t("cant.get.place.detail"));
-          });
-      }
-    }
-    if (closeModal) {
-      closeModal();
-    }
+    if (selectedCity) updateCity(selectedCity);
+    dispatch({ type: Types.SetLocation, payload: { query: value || "" } });
+    closeModal?.();
   };
+
   return (
     <div
       className={clsx(
@@ -163,10 +115,7 @@ export const PlaceSelect = ({ closeModal, onSelect }: PlaceSelectProps) => {
                     <SearchIcon />
                   </div>
                   <div>
-                    <p
-                      className="text-sm font-medium"
-                      dangerouslySetInnerHTML={{ __html: BoldUserText(item.name) }}
-                    />
+                    <p className="text-sm font-medium">{item?.name?.string}</p>
                     <p className="text-xs">{item?.address?.string}</p>
                   </div>
                 </li>
