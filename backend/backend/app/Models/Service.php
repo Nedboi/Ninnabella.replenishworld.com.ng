@@ -196,6 +196,11 @@ class Service extends Model
         return $this->hasMany(ServiceTranslation::class);
     }
 
+    public function prices(): HasMany
+    {
+        return $this->hasMany(ServicePrice::class);
+    }
+
     public function translation(): HasOne
     {
         return $this->hasOne(ServiceTranslation::class);

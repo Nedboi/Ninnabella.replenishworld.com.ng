@@ -254,6 +254,8 @@ Route::group(['prefix' => 'v1', 'middleware' => ['block.ip']], function () {
 
         /* Massage Services (provider offerings with filters) */
         Route::get('massage-services',    [Rest\ServiceController::class, 'massageServices']);
+        /* Massage Services (city-aware pricing) */
+        Route::get('massage-services/list', [Rest\MassageServiceController::class, 'index']);
 
         /* Service Extra */
         Route::apiResource('service-extras',    Rest\ServiceExtraController::class)->only(['index', 'show']);

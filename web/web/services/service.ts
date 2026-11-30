@@ -1,8 +1,7 @@
 import { DefaultResponse, Paginate, ParamsType } from "@/types/global";
 import fetcher from "@/lib/fetcher";
 import { buildUrlQueryParams } from "@/utils/build-url-query-params";
-import { Service, ServiceMasterInfo } from "@/types/service";
-import { MassageType } from "@/types/service";
+import { Service, ServiceMasterInfo, MassageType } from "@/types/service";
 
 export const serviceService = {
   list: (params?: ParamsType) =>
@@ -15,6 +14,8 @@ export const serviceService = {
     fetcher<Paginate<MassageType>>(buildUrlQueryParams("v1/rest/massage-types", params)),
   massageServices: (params?: ParamsType) =>
     fetcher<Paginate<Service>>(buildUrlQueryParams("v1/rest/massage-services", params)),
+  massageServicesList: (params?: ParamsType) =>
+    fetcher<Paginate<Service>>(buildUrlQueryParams("v1/rest/massage-services/list", params)),
 };
 
 export const providerServiceService = {

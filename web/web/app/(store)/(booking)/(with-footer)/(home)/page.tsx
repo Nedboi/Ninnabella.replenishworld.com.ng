@@ -12,6 +12,7 @@ import Stories from "@/app/(store)/(booking)/components/stories";
 import { Hero } from "./components/hero/hero";
 import { ServiceBookingWidget } from "./components/service-booking-widget";
 import { SpaServicesCarousel } from "./components/spa-services-carousel";
+import { MassageServicesCarousel } from "./components/massage-services-carousel/massage-services-carousel";
 import { SpaDirectoryCarousel } from "./components/spa-directory-carousel";
 import { MasseusesCarousel } from "./components/masseuses-carousel";
 import { TrendingRides } from "./components/trending-rides";
@@ -73,6 +74,9 @@ const HomePage = async () => {
 
       {/* 4. Spa Services */}
       <SpaServicesCarousel />
+
+      {/* 4b. Massage Services */}
+      <MassageServicesCarousel />
 
       {/* 5. Spa directory */}
       <SpaDirectoryCarousel />
