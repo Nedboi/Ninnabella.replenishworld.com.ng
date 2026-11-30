@@ -41,7 +41,11 @@ export const PlaceSelect = ({ closeModal, onSelect }: PlaceSelectProps) => {
       .then((res) => {
         const predictions = (res?.data || []).map((c: any) => ({
           id: String(c.id),
-          name: { string: c.translation?.title || "" },
+          name: {
+            string: c.translation?.title || "",
+            offset: 0,
+            length: (c.translation?.title || "").length,
+          },
           address: { string: c.translation?.title || "" },
           city: c as City,
         }));
