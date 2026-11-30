@@ -35,6 +35,7 @@ export const Shops = ({ onFilterButtonClick, onMapButtonClick }: FilterShopProps
   const selectedCity = useAddressStore((s) => s.city);
   const hasQuery =
     !!search ||
+    !!selectedCity?.id ||
     searchParams.has("category_id") ||
     searchParams.has("shop_type") ||
     searchParams.has("service_type");
