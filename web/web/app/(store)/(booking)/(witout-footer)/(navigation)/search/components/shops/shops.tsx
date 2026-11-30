@@ -30,6 +30,12 @@ export const Shops = ({ onFilterButtonClick, onMapButtonClick }: FilterShopProps
   const { t } = useTranslation();
   const { language, settings } = useSettings();
   const searchParams = useSearchParams();
+  const search = searchParams.get("search");
+  const hasQuery =
+    !!search ||
+    searchParams.has("category_id") ||
+    searchParams.has("shop_type") ||
+    searchParams.has("service_type");
   const debouncePriceFrom = useDebounce(searchParams.get("priceFrom") || undefined, 500);
   const debouncePriceTo = useDebounce(searchParams.get("priceTo") || undefined, 500);
 
@@ -81,13 +87,13 @@ export const Shops = ({ onFilterButtonClick, onMapButtonClick }: FilterShopProps
       }),
     {
       keepPreviousData: true,
+      enabled: hasQuery,
       getNextPageParam: (lastPage) => lastPage.links.next && lastPage.meta.current_page + 1,
     }
   );
 
   const shopList = extractDataFromPagination(shops?.pages);
 
-  const search = searchParams.get("search");
   const { data: serviceData } = useQuery({
     queryKey: ["search-services", language?.locale, search],
     queryFn: () =>
@@ -113,6 +119,20 @@ export const Shops = ({ onFilterButtonClick, onMapButtonClick }: FilterShopProps
           {t("no.results")}
         </h3>
         <p className="text-body-sm text-text-muted mb-8">{t("try.adjusting.filters")}</p>
+      </div>
+    );
+  }
+
+  if (!hasQuery) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 px-4 text-center">
+        <div className="w-24 h-24 rounded-full flex items-center justify-center text-primary mb-4">
+          <SearchIcon />
+        </div>
+        <h3 className="text-head-md font-serif font-bold text-text-heading mb-2">Search</h3>
+        <p className="text-body-sm text-text-muted">
+          Type to search for services, spas, rides and more.
+        </p>
       </div>
     );
   }
@@ -174,7 +194,13 @@ export const Shops = ({ onFilterButtonClick, onMapButtonClick }: FilterShopProps
               key={shop.id}
               id={String(shop.id)}
               name={shop.translation?.title || "Spa"}
-              type="spa"
+              type={
+                (shop as any).shop_type === "taxi"
+                  ? "taxi"
+                  : (shop as any).shop_type === "spa"
+                  ? "spa"
+                  : "masseuse"
+              }
               image={shop.background_img || "/img/providers/default.jpg"}
               location={(shop as any).address?.city?.translation?.title || "Lagos"}
               rating={shop.r_avg || 0}
