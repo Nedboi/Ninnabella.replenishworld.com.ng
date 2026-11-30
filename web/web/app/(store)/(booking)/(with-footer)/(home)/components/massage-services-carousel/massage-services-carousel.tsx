@@ -51,7 +51,6 @@ export const MassageServicesCarousel = () => {
       subtitleField={(item: any) => item.shop?.translation?.title || ""}
       priceField={(item: any) => naira(item.price)}
       hrefField={(item: any) => `/massage/book/${item.id}`}
-      renderCondition={(item) => item.status === "accepted"}
       LoadingSkeleton={LoadingSkeleton}
       EmptyState={EmptyState}
       ErrorState={ErrorState}
