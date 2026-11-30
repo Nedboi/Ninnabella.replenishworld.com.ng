@@ -49,7 +49,9 @@ const fetcher = async <T>(input: string | string[], init?: CustomRequestInit): P
 
 export default fetcher;
 
-export const IMAGE_BASE_URL = "http://localhost:8000";
+export const IMAGE_BASE_URL = (
+  process.env.NEXT_PUBLIC_BASE_URL || "https://backend.replenishworld.com.ng/api/"
+).replace(/\/api\/$/, "");
 
 interface MutationRequestInit extends Omit<RequestInit, "body" | "method"> {
   body: unknown;

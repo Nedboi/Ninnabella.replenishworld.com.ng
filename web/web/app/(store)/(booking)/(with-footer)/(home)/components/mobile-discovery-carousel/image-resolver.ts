@@ -24,7 +24,7 @@ import { BASE_URL } from "@/config/global";
 /** Backend host (without /api/ prefix) for serving images */
 const BACKEND_HOST = process.env.NEXT_PUBLIC_BASE_URL
   ? process.env.NEXT_PUBLIC_BASE_URL.replace(/\/api\/$/, "/").replace(/\/api$/, "/")
-  : "http://localhost:8000/";
+  : "https://backend.replenishworld.com.ng/";
 
 /** Default placeholder image (stored in public/img/) */
 export const DEFAULT_IMAGE_FALLBACK = "/img/services/spa.jpg";
