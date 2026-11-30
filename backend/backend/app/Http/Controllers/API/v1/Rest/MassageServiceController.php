@@ -28,9 +28,14 @@ class MassageServiceController extends RestBaseController
             $query->where('category_id', $category->id);
         }
 
-        // Free-text search by service title
+        // Free-text search by service title (match ANY word)
         if ($search = $request->query('search')) {
-            $query->whereHas('translation', fn ($q) => $q->where('title', 'like', "%{$search}%"));
+            $words = preg_split('/\s+/', trim($search), -1, PREG_SPLIT_NO_EMPTY);
+            $query->whereHas('translation', function ($q) use ($words) {
+                foreach ($words as $word) {
+                    $q->where('title', 'like', "%{$word}%");
+                }
+            });
         }
 
         // Only services that have a price for the selected city
