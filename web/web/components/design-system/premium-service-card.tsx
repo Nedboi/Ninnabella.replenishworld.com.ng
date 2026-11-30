@@ -21,7 +21,6 @@ interface PremiumServiceCardProps {
 }
 
 export const PremiumServiceCard = ({
-  id,
   name,
   type,
   image,
@@ -48,8 +47,8 @@ export const PremiumServiceCard = ({
 
   return (
     <Link href={href} className="group block">
-      <div className="relative overflow-hidden rounded-3xl border border-border-soft bg-white shadow-soft hover:shadow-medium hover:-translate-y-1 hover:border-warm-800/50 transition-all duration-300">
-        <div className="aspect-[4/5] bg-surface-muted">
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-border-soft bg-white shadow-soft hover:shadow-medium hover:-translate-y-1 hover:border-warm-800/50 transition-all duration-300">
+        <div className="aspect-[16/10] sm:aspect-[4/5] bg-surface-muted">
           <Image
             src={image}
             alt={name}
@@ -79,7 +78,7 @@ export const PremiumServiceCard = ({
             </span>
           </div>
         </div>
-        <div className="p-5">
+        <div className="p-4 sm:p-5">
           <div className="flex items-start gap-2 mb-3">
             <span className={`text-[10px] font-bold uppercase tracking-wider ${config.color}`}>
               {config.label}
@@ -117,9 +116,9 @@ export const PremiumServiceCard = ({
               </>
             )}
           </div>
-          <button className="w-full py-3 rounded-xl border border-warm-800 text-warm-800 font-semibold text-sm hover:bg-warm-800 hover:text-white transition-colors">
+          <span className="block w-full py-3 rounded-xl border border-warm-800 text-warm-800 font-semibold text-sm text-center hover:bg-warm-800 hover:text-white transition-colors">
             <Translate value="book.now" />
-          </button>
+          </span>
         </div>
       </div>
     </Link>
