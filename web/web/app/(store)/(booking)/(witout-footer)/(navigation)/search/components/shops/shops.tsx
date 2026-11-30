@@ -14,7 +14,6 @@ import Link from "next/link";
 import { InfiniteLoader } from "@/components/infinite-loader";
 import { IconButton } from "@/components/icon-button";
 import FilterLineIcon from "remixicon-react/FilterLineIcon";
-import Map2LineIcon from "remixicon-react/Map2LineIcon";
 import dynamic from "next/dynamic";
 import SearchIcon from "@/assets/icons/search";
 import { useDebounce } from "@/hook/use-debounce";
@@ -27,9 +26,9 @@ interface FilterShopProps {
   onMapButtonClick: () => void;
 }
 
-export const Shops = ({ onFilterButtonClick, onMapButtonClick }: FilterShopProps) => {
+export const Shops = ({ onFilterButtonClick }: FilterShopProps) => {
   const { t } = useTranslation();
-  const { language, settings } = useSettings();
+  const { language } = useSettings();
   const searchParams = useSearchParams();
   const search = searchParams.get("search");
   const selectedCity = useAddressStore((s) => s.city);
@@ -72,11 +71,8 @@ export const Shops = ({ onFilterButtonClick, onMapButtonClick }: FilterShopProps
         lang: language?.locale,
         search: searchParams.get("search") || undefined,
         city_id: selectedCity?.id,
-        location_type: "2",
-        column: searchParams.has("column") ? searchParams.get("column") : "distance",
+        column: searchParams.has("column") ? searchParams.get("column") : "id",
         sort: searchParams.has("sort") ? searchParams.get("sort") : "asc",
-        "address[latitude]": searchParams.get("latitude") || settings?.latitude,
-        "address[longitude]": searchParams.get("longitude") || settings?.longitude,
         page: pageParam,
         order_by: searchParams.get("order_by"),
         "service_prices[0]": debouncePriceFrom,
@@ -164,9 +160,6 @@ export const Shops = ({ onFilterButtonClick, onMapButtonClick }: FilterShopProps
       <div className="flex items-center justify-between mb-6">
         <SectionHeader title={<Translate value="results" />} viewAllHref="/search" />
         <div className="flex items-center gap-2.5 xl:hidden">
-          <IconButton color="grayOutlined" size="medium" onClick={onMapButtonClick}>
-            <Map2LineIcon />
-          </IconButton>
           <IconButton color="grayOutlined" onClick={onFilterButtonClick} size="medium">
             <FilterLineIcon />
           </IconButton>
