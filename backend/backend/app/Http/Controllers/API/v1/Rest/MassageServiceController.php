@@ -25,6 +25,7 @@ class MassageServiceController extends RestBaseController
             ->where('status', 'accepted');
 
         $search = $request->query('search');
+        $all = $request->query('all');
 
         if ($search) {
             // Searching: cover ALL services (spa, taxi, shortlet, massage) by title (ANY word)
@@ -34,8 +35,8 @@ class MassageServiceController extends RestBaseController
                     $q->where('title', 'like', "%{$word}%");
                 }
             });
-        } elseif ($category) {
-            // No search: only massage services (for the carousel)
+        } elseif (!$all && $category) {
+            // No search, not "all": only massage services (for the carousel)
             $query->where('category_id', $category->id);
         }
 

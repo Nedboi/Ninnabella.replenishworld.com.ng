@@ -95,14 +95,16 @@ export const Shops = ({ onFilterButtonClick }: FilterShopProps) => {
   const shopList = extractDataFromPagination(shops?.pages);
 
   const { data: serviceData } = useQuery({
-    queryKey: ["search-services", language?.locale, search],
+    queryKey: ["search-services", language?.locale, search, selectedCity?.id],
     queryFn: () =>
       serviceService.massageServicesList({
         lang: language?.locale,
         perPage: 20,
         search: search || undefined,
+        all: true,
+        city_id: selectedCity?.id,
       }),
-    enabled: !!search,
+    enabled: hasQuery,
   });
   const servicePayload: any = (serviceData as any)?.data;
   const serviceList: any[] = Array.isArray(servicePayload)
