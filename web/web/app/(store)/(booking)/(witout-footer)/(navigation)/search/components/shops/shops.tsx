@@ -109,7 +109,7 @@ export const Shops = ({ onFilterButtonClick, onMapButtonClick }: FilterShopProps
     ? servicePayload
     : servicePayload?.data || [];
 
-  if (shopList && shopList.length === 0 && serviceList.length === 0) {
+  if (!isLoading && shopList && shopList.length === 0 && serviceList.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 px-4 text-center">
         <div className="w-24 h-24 rounded-full flex items-center justify-center text-primary mb-4">
@@ -137,7 +137,7 @@ export const Shops = ({ onFilterButtonClick, onMapButtonClick }: FilterShopProps
     );
   }
 
-  if (isLoading) {
+  if (isLoading && serviceList.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 px-4 text-center">
         {Array.from(Array(3).keys()).map((item) => (
