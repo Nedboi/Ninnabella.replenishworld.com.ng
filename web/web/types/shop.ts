@@ -113,6 +113,7 @@ export interface CreateShopCredentials {
     latitude: number;
     longitude: number;
   };
+  city_id?: string | number;
   phone: string;
   title: {
     [key: string]: string;

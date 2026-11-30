@@ -4,41 +4,32 @@
 import { Button } from "@/components/button";
 import { Input } from "@/components/input";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Autocomplete, MarkerF } from "@react-google-maps/api";
 import { getCookie } from "cookies-next";
 import Image from "next/image";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import * as yup from "yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import Pin from "@/assets/img/pin.png";
 import { CreateShopBody, CreateShopCredentials } from "@/types/shop";
-import { ImageTypes } from "@/types/global";
+import { ImageTypes, City } from "@/types/global";
 import { ImageUpload } from "@/components/image-upload";
 import LoadingIcon from "@/assets/icons/loading-icon";
 import { IconButton } from "@/components/icon-button";
 import { shopService } from "@/services/shop";
-import { useSearchAddress } from "@/hook/use-search-address";
+import { cityService } from "@/services/city";
 import { TextArea } from "@/components/text-area";
 import UploadLineIcon from "remixicon-react/UploadLineIcon";
 import TrashIcon from "@/assets/icons/trash";
-import { defaultLocation } from "@/config/global";
 import { PhoneInput } from "@/components/phone-input";
 import useAddressStore from "@/global-store/address";
 import { error, success } from "@/components/alert";
 import NetworkError from "@/utils/network-error";
-import dynamic from "next/dynamic";
-import { useSettings } from "@/hook/use-settings";
 import { FileUpload } from "@/components/file-upload";
 import DeleteBin4LineIcon from "remixicon-react/DeleteBin4LineIcon";
 import Link from "next/link";
 
 const lang = (getCookie("locale") as string) || "en";
-
-const Map = dynamic(() =>
-  import("@/components/map").then((component) => ({ default: component.Map }))
-);
 
 const shopSchema = yup.object({
   logo_image: yup.string().required("Logo image is required"),
@@ -63,10 +54,15 @@ const BecomeSellerForm = () => {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const country = useAddressStore((state) => state.country);
-  const autoComplete = useRef<google.maps.places.Autocomplete>(null);
-  const { mutate: search } = useSearchAddress();
-  const [map, setMap] = useState<google.maps.Map | null>(null);
-  const { settings } = useSettings();
+  const [cities, setCities] = useState<City[]>([]);
+
+  useEffect(() => {
+    cityService
+      .getAll({ perPage: 100, country_id: country?.id })
+      .then((res) => setCities(res?.data || []))
+      .catch(() => setCities([]));
+  }, [country?.id]);
+
   const { mutate: createStore, isLoading: createStoreLoading } = useMutation({
     mutationFn: (body: CreateShopCredentials) => shopService.create(body),
     onError: (err: NetworkError) => error(err.message),
@@ -85,9 +81,10 @@ const BecomeSellerForm = () => {
     mode: "onSubmit",
     defaultValues: {
       location: {
-        lat: Number(settings?.latitude) || defaultLocation.lat,
-        lng: Number(settings?.longitude) || defaultLocation.lng,
+        lat: 0,
+        lng: 0,
       },
+      city_id: "",
       documents: [],
     },
   });
@@ -107,17 +104,6 @@ const BecomeSellerForm = () => {
         },
       }
     );
-  };
-
-  const onPlaceChanged = () => {
-    if (autoComplete.current !== null) {
-      const position = autoComplete.current.getPlace();
-      setValue("location", {
-        lat: position?.geometry?.location?.lat() || 0,
-        lng: position?.geometry?.location?.lng() || 0,
-      });
-      setValue("address", { [lang]: position?.formatted_address || "" });
-    }
   };
 
   return (
@@ -295,58 +281,31 @@ const BecomeSellerForm = () => {
             <div className="flex flex-col gap-5">
               <h5 className="text-lg font-medium">{t("address")}</h5>
 
-              {map && (
-                <Autocomplete
-                  onLoad={(autocomplete) => {
-                    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                    // @ts-expect-error
-                    autoComplete.current = autocomplete;
-                  }}
-                  onPlaceChanged={onPlaceChanged}
+              <div>
+                <span className="block text-xs font-medium text-text-muted mb-1">City</span>
+                <select
+                  aria-label="City"
+                  className="w-full px-3 py-2 rounded-lg border border-border-soft bg-surface focus:outline-none focus:border-primary"
+                  value={watch("city_id") || ""}
+                  onChange={(e) => setValue("city_id", e.target.value)}
                 >
-                  <Input
-                    label={t("address").toString()}
-                    value={watch("address") ? watch("address")[lang] : ""}
-                    onChange={(e) => setValue("address", { [lang]: e.target.value })}
-                    error={errors?.address && errors?.address[lang]?.message}
-                    fullWidth
-                    required
-                  />
-                </Autocomplete>
-              )}
-              <Map
-                onLoad={(loadedMap) => {
-                  setMap(loadedMap);
-                }}
-                onClick={(e) => {
-                  setValue("location", { lat: e.latLng?.lat() || 0, lng: e.latLng?.lng() || 0 });
-                  search(
-                    { lat: e.latLng?.lat(), lng: e.latLng?.lng() },
-                    {
-                      onSuccess: (res) => {
-                        setValue("address", { [lang]: res?.results[0]?.formatted_address });
-                      },
-                    }
-                  );
-                }}
-                containerStyles={{ height: "400px", borderRadius: "15px" }}
-                options={{
-                  zoomControl: false,
-                  mapTypeControl: false,
-                  streetViewControl: false,
-                  minZoom: 3,
-                  center: watch("location")
-                    ? { lat: watch("location")?.lat || 0, lng: watch("location")?.lng || 0 }
-                    : undefined,
-                }}
-              >
-                {watch("location") && (
-                  <MarkerF
-                    icon={Pin.src}
-                    position={{ lat: watch("location").lat || 0, lng: watch("location").lng || 0 }}
-                  />
-                )}
-              </Map>
+                  <option value="">Select your city</option>
+                  {cities.map((c) => (
+                    <option key={c.id} value={String(c.id)}>
+                      {c.translation?.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <Input
+                label={t("address").toString()}
+                value={watch("address") ? watch("address")[lang] : ""}
+                onChange={(e) => setValue("address", { [lang]: e.target.value })}
+                error={errors?.address && errors?.address[lang]?.message}
+                fullWidth
+                placeholder="Street address"
+              />
             </div>
           </div>
         </div>
