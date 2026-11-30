@@ -2,9 +2,21 @@ import { Story, getStoryType } from "@/types/story";
 import { ImageWithFallBack } from "@/components/image";
 import { memo, useEffect, useRef } from "react";
 
+/** Backend host (no /api/) for rewriting stale localhost story URLs. */
+const BACKEND_HOST = (
+  process.env.NEXT_PUBLIC_BASE_URL || "https://backend.replenishworld.com.ng/api/"
+).replace(/\/api\/$/, "");
+
+/** Rewrite localhost/127.0.0.1 story URLs to the live backend host. */
+const resolveStoryUrl = (url?: string): string | undefined => {
+  if (!url) return url;
+  return url.replace(/^https?:\/\/(127\.0\.0\.1|localhost):\d+/, BACKEND_HOST);
+};
+
 export const SingleStory = memo(({ data, onLoad }: { data: Story; onLoad: () => void }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const type = getStoryType(data.url);
+  const resolvedUrl = resolveStoryUrl(data.url);
 
   useEffect(() => {
     if (type === "video" && videoRef.current) {
@@ -28,7 +40,7 @@ export const SingleStory = memo(({ data, onLoad }: { data: Story; onLoad: () => 
         {type === "video" ? (
           <video
             ref={videoRef}
-            src={data.url}
+            src={resolvedUrl}
             autoPlay
             loop
             muted
@@ -37,7 +49,7 @@ export const SingleStory = memo(({ data, onLoad }: { data: Story; onLoad: () => 
           />
         ) : (
           <ImageWithFallBack
-            src={data.url}
+            src={resolvedUrl}
             fill
             className="w-auto object-contain"
             alt={data.product_title}
