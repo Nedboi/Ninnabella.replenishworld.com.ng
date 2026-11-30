@@ -30,7 +30,7 @@ export const Shops = ({ onFilterButtonClick }: FilterShopProps) => {
   const { t } = useTranslation();
   const { language } = useSettings();
   const searchParams = useSearchParams();
-  const search = searchParams.get("search");
+  const search = searchParams.get("revenue") || searchParams.get("search");
   const selectedCity = useAddressStore((s) => s.city);
   const hasQuery =
     !!search ||
@@ -63,13 +63,13 @@ export const Shops = ({ onFilterButtonClick }: FilterShopProps) => {
       searchParams.get("has_discount"),
       searchParams.get("service_type"),
       searchParams.get("gender"),
-      searchParams.get("search"),
+      search,
       selectedCity?.id,
     ],
     ({ pageParam }) =>
       shopService.getAll({
         lang: language?.locale,
-        search: searchParams.get("search") || undefined,
+        search: search || undefined,
         city_id: selectedCity?.id,
         column: searchParams.has("column") ? searchParams.get("column") : "id",
         sort: searchParams.has("sort") ? searchParams.get("sort") : "asc",
