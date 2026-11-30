@@ -10,7 +10,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Service } from "@/types/service";
 
-export const MassageBookingPage = async ({ params }: { params: { id: string } }) => {
+export const MassageBookingPage = ({ params }: { params: { id: string } }) => {
   const { t } = useTranslation();
   const { language } = useSettings();
   const [service, setService] = useState<Service | null>(null);
