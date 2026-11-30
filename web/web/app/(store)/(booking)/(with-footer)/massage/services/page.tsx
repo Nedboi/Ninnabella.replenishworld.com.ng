@@ -52,14 +52,15 @@ export const MassageServicesPage = () => {
   async function loadServices() {
     setLoading(true);
     try {
-      const res = await serviceService.massageServices({
+      const res = await serviceService.massageServicesList({
         lang: language?.locale,
         perPage: 20,
         region_id: country?.region_id,
         country_id: country?.id,
         city_id: city?.id,
       });
-      const data = res?.data || [];
+      const payload: any = (res as any)?.data;
+      const data: Service[] = Array.isArray(payload) ? payload : payload?.data || [];
       setServices(
         data.map((s: Service) => ({
           id: s.id,
