@@ -16,7 +16,7 @@ const resolveStoryUrl = (url?: string): string | undefined => {
 export const SingleStory = memo(({ data, onLoad }: { data: Story; onLoad: () => void }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const type = getStoryType(data.url);
-  const resolvedUrl = resolveStoryUrl(data.url);
+  const resolvedUrl = resolveStoryUrl(data.url) || "/img/image-load-failed.png";
 
   useEffect(() => {
     if (type === "video" && videoRef.current) {
