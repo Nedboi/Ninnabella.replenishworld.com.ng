@@ -77,7 +77,6 @@ export const Shops = ({ onFilterButtonClick }: FilterShopProps) => {
         order_by: searchParams.get("order_by"),
         "service_prices[0]": debouncePriceFrom,
         "service_prices[1]": debouncePriceTo,
-        category_id: searchParams.get("category_id"),
         ...Object.assign(
           {},
           ...searchParams.getAll("take").map((take, index) => ({ [`take[${index}]`]: take }))
