@@ -47,6 +47,22 @@ export const BecomeProvider = () => (
           </div>
         </div>
 
+        <div className="relative z-10 mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/80">
+          <span className="font-semibold text-white">Register as:</span>
+          <Link
+            href="/sign-up?provider=independent_masseuse"
+            className="underline hover:text-white"
+          >
+            Independent Masseuse
+          </Link>
+          <Link href="/sign-up?provider=taxi_driver" className="underline hover:text-white">
+            Taxi Driver
+          </Link>
+          <Link href="/sign-up?provider=agent" className="underline hover:text-white">
+            Agent (Shortlets)
+          </Link>
+        </div>
+
         <div className="relative z-10 mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-white/15 pt-6 text-center">
           {STATS.map((stat) => (
             <div key={stat.label}>
