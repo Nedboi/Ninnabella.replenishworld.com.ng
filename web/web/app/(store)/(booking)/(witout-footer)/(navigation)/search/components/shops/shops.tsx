@@ -23,7 +23,6 @@ const ErrorFallback = dynamic(() => import("@/components/error-fallback"));
 
 interface FilterShopProps {
   onFilterButtonClick: () => void;
-  onMapButtonClick: () => void;
 }
 
 export const Shops = ({ onFilterButtonClick }: FilterShopProps) => {
