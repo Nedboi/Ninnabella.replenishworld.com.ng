@@ -274,4 +274,70 @@ class AuthByMobilePhone extends CoreService
         return $shop;
     }
 
+    /**
+     * Password-based registration (no OTP) for customers and providers.
+     * Accepts { email|phone, password, provider_type }.
+     */
+    public function passwordRegister(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'email'         => 'nullable|email',
+            'phone'         => 'nullable',
+            'password'      => 'required|string|min:4',
+            'provider_type' => 'nullable|string|in:customer,independent_masseuse,spa_masseuse,taxi_driver,spa_owner,agent',
+        ]);
+
+        $email = $validated['email'] ?? null;
+        $phone = $validated['phone'] ?? null;
+
+        if (!$email && !$phone) {
+            return $this->onErrorResponse(['code' => ResponseError::ERROR_400, 'message' => 'Email or phone is required']);
+        }
+
+        $user = User::where('email', $email)->orWhere('phone', $phone)->first();
+
+        if ($user) {
+            return $this->onErrorResponse(['code' => ResponseError::ERROR_102, 'message' => __('errors.ERROR_102')]);
+        }
+
+        $providerType = $validated['provider_type'] ?? User::PROVIDER_CUSTOMER;
+
+        $user = User::create([
+            'uuid'          => Str::uuid()->toString(),
+            'firstname'     => 'New',
+            'lastname'      => 'User',
+            'email'         => $email,
+            'phone'         => $phone,
+            'password'      => bcrypt($validated['password']),
+            'provider_type' => $providerType,
+            'active'        => true,
+        ]);
+
+        // Role + shop (reuse the same logic as OTP registration)
+        $roleByProvider = [
+            User::PROVIDER_CUSTOMER         => 'user',
+            User::PROVIDER_INDEPENDENT_MASSEUSE => 'master',
+            User::PROVIDER_SPAS_MASSEUSE    => 'master',
+            User::PROVIDER_TAXI_DRIVER      => 'deliveryman',
+            User::PROVIDER_SPA_OWNER        => 'seller',
+            User::PROVIDER_AGENT            => 'seller',
+        ];
+        $role = $roleByProvider[$providerType] ?? 'user';
+        if (!$user->hasAnyRole(Role::query()->pluck('name')->toArray())) {
+            $user->syncRoles($role);
+        }
+        if ($providerType !== User::PROVIDER_CUSTOMER) {
+            if (!$user->shop) $this->createProviderShop($user);
+            if (!$user->hasRole('seller')) $user->assignRole('seller');
+        }
+
+        $token = $user->createToken('api_token')->plainTextToken;
+
+        return $this->successResponse(__('errors.' . ResponseError::NO_ERROR, locale: $this->language), [
+            'access_token' => $token,
+            'token_type'   => 'Bearer',
+            'user'         => UserResource::make($user->load('shop')),
+        ]);
+    }
+
 }

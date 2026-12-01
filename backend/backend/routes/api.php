@@ -21,6 +21,8 @@ Route::group(['prefix' => 'v1', 'middleware' => ['block.ip']], function () {
     Route::post('/auth/register',                       [RegisterController::class, 'register'])
         ->middleware('sessions');
 
+    Route::post('/auth/register/password',               [AuthByMobilePhone::class, 'passwordRegister']);
+
     Route::post('/auth/google',                         [GoogleAuthController::class, 'google']);
 
     Route::post('/auth/login',                          [LoginController::class, 'login'])

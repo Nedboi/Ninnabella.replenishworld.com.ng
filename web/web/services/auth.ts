@@ -15,6 +15,13 @@ export const authService = {
     ),
   login: async (body: SignInCredentials) =>
     fetcher.post<DefaultResponse<SignInResponse>>("v1/auth/login", { body }),
+  passwordRegister: async (body: {
+    email?: string;
+    phone?: string;
+    password: string;
+    provider_type?: string;
+  }) =>
+    fetcher.post<DefaultResponse<SignInResponse>>("v1/auth/register/password", { body }),
   signUp: async (body: { email: string }) =>
     fetcher.post<DefaultResponse<any>>("v1/auth/register", { body }),
   signUpVerifyEmail: async (body: { otp: string }) =>

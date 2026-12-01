@@ -35,6 +35,7 @@ const SignUpForm = ({ onSuccess: _onSuccess }: SignUpFormProps) => {
     email: currentType === "email" ? yup.string().email().required() : yup.string().optional(),
     phone: currentType === "phone" ? yup.string().required(t("required")) : yup.string().optional(),
     password: yup.string().required(),
+    provider_type: yup.string().required(),
     agreed: yup.boolean().required(),
   });
   type FormData = yup.InferType<typeof schema>;
@@ -47,22 +48,26 @@ const SignUpForm = ({ onSuccess: _onSuccess }: SignUpFormProps) => {
     setValue,
   } = useForm<FormData>({
     resolver: yupResolver(schema),
+    defaultValues: { provider_type: "customer" },
   });
 
   const onSubmit = async (values: FormData) => {
     setIsSubmitting(true);
     try {
-      const body: any = { password: values.password };
+      const body: any = {
+        password: values.password,
+        provider_type: values.provider_type,
+      };
       if (currentType === "email") body.email = values.email;
       else body.phone = values.phone;
-      const { data } = await authService.login(body);
+      const { data } = await authService.passwordRegister(body);
       if (data?.access_token) {
         setCookie("token", data.access_token, { maxAge: 60 * 60 * 24 * 30 });
         router.push("/");
         router.refresh();
       }
     } catch (e: any) {
-      error(e?.message || "Login failed");
+      error(e?.message || "Registration failed");
     } finally {
       setIsSubmitting(false);
     }
@@ -102,6 +107,22 @@ const SignUpForm = ({ onSuccess: _onSuccess }: SignUpFormProps) => {
         error={errors.password?.message}
         placeholder="Enter your password"
       />
+      <div>
+        <label className="mb-1.5 block text-sm font-medium text-brand-ink">
+          I am registering as
+        </label>
+        <select
+          {...register("provider_type")}
+          className="w-full rounded-2xl border border-gray-inputBorder bg-white px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-primary"
+        >
+          <option value="customer">Customer</option>
+          <option value="independent_masseuse">Independent Masseuse</option>
+          <option value="spa_masseuse">Spa Masseuse</option>
+          <option value="spa_owner">Spa Owner</option>
+          <option value="taxi_driver">Taxi Driver</option>
+          <option value="agent">Agent (Shortlets)</option>
+        </select>
+      </div>
       <label className="flex items-start gap-2 text-xs text-text-muted">
         <input type="checkbox" {...register("agreed")} className="mt-0.5" />
         <span>
