@@ -23,7 +23,7 @@ trait OnResponse
 
         $data = $result['data'] ?? [];
 
-        $locale = property_exists($this, 'language') ? $this->language : 'en';
+        $locale = property_exists($this, 'language') ? ($this->language ?? 'en') : 'en';
 
         return $this->errorResponse(
             (string)$code,

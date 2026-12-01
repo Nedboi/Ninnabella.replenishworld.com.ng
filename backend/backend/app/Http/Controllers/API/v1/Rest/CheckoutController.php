@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\API\v1\Rest;
 
-use App\Helpers\ResponseError;
 use App\Models\Payment;
 use App\Models\PaymentPayload;
 use App\Services\PaymentService\FlutterWaveService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Throwable;
 
 class CheckoutController extends RestBaseController
 {
@@ -17,8 +17,7 @@ class CheckoutController extends RestBaseController
     }
 
     /**
-     * Initiate a Flutterwave payment for any service (spa, taxi, shortlet, massage).
-     * Returns the hosted payment link to redirect the customer to.
+     * Initiate a Flutterwave payment link for any service (spa, taxi, shortlet, massage).
      */
     public function initiate(Request $request): JsonResponse
     {
@@ -34,7 +33,10 @@ class CheckoutController extends RestBaseController
         $secret  = data_get($payload, 'flw_sk');
 
         if (empty($secret)) {
-            return $this->onErrorResponse(['code' => ResponseError::ERROR_400, 'message' => 'Payment gateway is not configured']);
+            return response()->json([
+                'status'  => false,
+                'message' => 'Payment gateway is not configured',
+            ], 400);
         }
 
         $frontend = rtrim((string) config('app.frontend_url', 'https://ninnabella.replenishworld.com.ng'), '/');
@@ -49,15 +51,22 @@ class CheckoutController extends RestBaseController
             'payment_type' => 'payment',
         ];
 
+        try {
             $process = $this->service->makePayment($before, [
-            'flw_sk'      => $secret,
-            'success_url' => $frontend . '/?payment=success',
-            'fail_url'    => $frontend . '/payment/error',
-        ]);
+                'flw_sk'      => $secret,
+                'success_url' => $frontend . '/?payment=success',
+                'fail_url'    => $frontend . '/payment/error',
+            ]);
 
-        return $this->successResponse(
-            __('errors.' . ResponseError::NO_ERROR, locale: $this->language),
-            ['url' => data_get($process, 'data.url')]
-        );
+            return response()->json([
+                'status' => true,
+                'data'   => ['url' => data_get($process, 'data.url')],
+            ]);
+        } catch (Throwable $e) {
+            return response()->json([
+                'status'  => false,
+                'message' => $e->getMessage(),
+            ], 400);
+        }
     }
 }

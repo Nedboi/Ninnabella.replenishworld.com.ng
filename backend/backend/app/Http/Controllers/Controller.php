@@ -14,13 +14,17 @@ class Controller extends BaseController
 {
     use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
 
+    /** Initialized with defaults so child controllers that skip parent::__construct() are safe. */
+    protected ?string $language = null;
+    protected string|int|null $currency = null;
+
     /**
      * @param string|null $language
      * @param string|int|null $currency
      */
     public function __construct(
-        protected ?string $language = null,
-        protected string|int|null $currency = null
+        ?string $language = null,
+        string|int|null $currency = null
     )
     {
         $this->language = $this->setLanguage();
