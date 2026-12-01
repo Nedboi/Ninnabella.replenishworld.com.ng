@@ -30,7 +30,8 @@ export const Shops = ({ onFilterButtonClick }: FilterShopProps) => {
   const { t } = useTranslation();
   const { language } = useSettings();
   const searchParams = useSearchParams();
-  const search = searchParams.get("revenue") || searchParams.get("search");
+  const search =
+    searchParams.get("revenue") || searchParams.get("search") || searchParams.get("location");
   const selectedCity = useAddressStore((s) => s.city);
   const hasQuery =
     !!search ||
