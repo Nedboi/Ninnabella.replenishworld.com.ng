@@ -59,8 +59,7 @@ export const TrendingRides = () => {
       priceSuffix="/day"
       ratingField="r_avg"
       reviewCountField="r_count"
-      hrefField="slug"
-      hrefPrefix="/shops/"
+      hrefField={() => "/taxi"}
       LoadingSkeleton={LoadingSkeleton}
       EmptyState={EmptyState}
       ErrorState={ErrorState}
