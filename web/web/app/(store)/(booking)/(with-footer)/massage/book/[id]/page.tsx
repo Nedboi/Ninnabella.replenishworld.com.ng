@@ -15,6 +15,7 @@ export const MassageBookingPage = ({ params }: { params: { id: string } }) => {
   const { t } = useTranslation();
   const { language } = useSettings();
   const [service, setService] = useState<Service | null>(null);
+  const [selectedMaster, setSelectedMaster] = useState<number | null>(null);
   const [date, setDate] = useState<string>("");
   const [time, setTime] = useState<string>("");
   const [loading, setLoading] = useState(true);
@@ -63,6 +64,8 @@ export const MassageBookingPage = ({ params }: { params: { id: string } }) => {
         model_type: "service",
         model_id: service.id,
         title: service.translation?.title || "Massage booking",
+        service_master_id: selectedMaster ?? undefined,
+        service_master_id: selectedMaster ?? undefined,
       });
       window.location.href = url;
     } catch (e: any) {
@@ -196,6 +199,27 @@ export const MassageBookingPage = ({ params }: { params: { id: string } }) => {
             )}
           </div>
         </div>
+
+        {/* Select Masseuse */}
+        {(service as any).service_masters?.length > 0 && (
+          <div className="mt-4">
+            <label className="mb-1.5 block text-sm font-medium text-brand-ink">
+              Select your masseuse
+            </label>
+            <select
+              value={selectedMaster ?? ""}
+              onChange={(e) => setSelectedMaster(Number(e.target.value))}
+              className="w-full rounded-2xl border border-gray-inputBorder bg-white px-4 py-3.5 text-sm"
+            >
+              <option value="">Choose a masseuse</option>
+              {(service as any).service_masters.map((sm: any) => (
+                <option key={sm.id} value={sm.master_id}>
+                  {sm.master?.full_name || `Masseuse ${sm.master_id}`}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
         {/* Booking Button */}
         <div className="mt-6">
