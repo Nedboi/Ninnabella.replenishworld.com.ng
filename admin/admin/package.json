@@ -60,7 +60,7 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
-  "buildDate": 1794506751227,
+  "buildDate": 1796217600374,
   "eslintConfig": {
     "extends": [
       "react-app",
