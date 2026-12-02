@@ -59,7 +59,11 @@ export const TrendingRides = () => {
       priceSuffix="/day"
       ratingField="r_avg"
       reviewCountField="r_count"
-      hrefField={() => "/taxi"}
+      hrefField={(item: any) =>
+        `/taxi?car=${item.id}&title=${encodeURIComponent(item.translation?.title || "")}&price=${
+          item.min_price || 0
+        }`
+      }
       LoadingSkeleton={LoadingSkeleton}
       EmptyState={EmptyState}
       ErrorState={ErrorState}

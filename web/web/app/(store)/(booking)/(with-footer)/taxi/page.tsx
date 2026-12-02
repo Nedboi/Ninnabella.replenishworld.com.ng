@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/button";
 import { useTranslation } from "react-i18next";
 import { useSettings } from "@/hook/use-settings";
@@ -62,6 +63,9 @@ const vehicleCategories: VehicleCategory[] = [
 export const TaxiBookingPage = () => {
   const { t } = useTranslation();
   const { settings } = useSettings();
+  const searchParams = useSearchParams();
+  const carTitle = searchParams.get("title");
+  const carPrice = searchParams.get("price");
   const [pickup, setPickup] = useState("");
   const [destination, setDestination] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>("standard");
@@ -190,6 +194,20 @@ export const TaxiBookingPage = () => {
                 <span className={getStepLabelClass(step, "confirm")}>{t("confirm.booking")}</span>
               </div>
             </div>
+
+            {carTitle && (
+              <div className="flex items-center justify-between rounded-2xl border border-primary/30 bg-primary/5 px-4 py-3">
+                <div className="min-w-0">
+                  <p className="text-xs text-text-muted">Selected ride</p>
+                  <p className="truncate text-sm font-semibold text-text-heading">{carTitle}</p>
+                </div>
+                {carPrice && (
+                  <span className="shrink-0 text-sm font-bold text-primary">
+                    ?{Number(carPrice).toLocaleString()}/day
+                  </span>
+                )}
+              </div>
+            )}
 
             {/* Search form */}
             <div className="rounded-2xl p-4 border border-border-soft bg-surface space-y-4">
