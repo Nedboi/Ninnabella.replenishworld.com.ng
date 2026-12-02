@@ -20,6 +20,11 @@ class CheckoutController extends RestBaseController
 
     public function initiate(Request $request): JsonResponse
     {
+        $gateway = Illuminate\Support\Facades\DB::table("settings")->where("key", "payment_gateway")->value("value");
+        if ($gateway === "paystack" || !$gateway) {
+            return $this->paystack($request);
+        }
+
         $validated = $request->validate([
             'amount'      => 'required|numeric|min:1',
             'model_type'  => 'nullable|string|max:191',
