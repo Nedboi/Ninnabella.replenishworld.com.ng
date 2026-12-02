@@ -9,6 +9,7 @@ import { useJsApiLoader } from "@react-google-maps/api";
 import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
+import { checkoutService } from "@/services/checkout";
 
 const libraries: "places"[] = ["places"];
 
@@ -81,6 +82,25 @@ export const TaxiBookingPage = () => {
 
   const handleBook = () => {
     setStep("select");
+  };
+
+  const handlePayment = async () => {
+    if (!pickup || !destination) {
+      alert("Please enter pickup and destination.");
+      return;
+    }
+    try {
+      const amount = carPrice ? Number(carPrice) : 500;
+      const url = await checkoutService.initiate({
+        amount,
+        model_type: "shop",
+        model_id: 540,
+        title: carTitle || "Taxi ride",
+      });
+      window.location.href = url;
+    } catch (e: any) {
+      alert(e?.message || "Unable to start payment.");
+    }
   };
 
   if (step === "confirm") {
@@ -301,7 +321,7 @@ export const TaxiBookingPage = () => {
               fullWidth
               className="py-4 text-base mt-6"
               disabled={!pickup || !destination || !selectedCategory}
-              onClick={handleBook}
+              onClick={handlePayment}
             >
               {t("find.taxi")}
             </Button>
