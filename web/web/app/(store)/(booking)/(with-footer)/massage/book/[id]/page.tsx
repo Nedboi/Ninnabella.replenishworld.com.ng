@@ -65,7 +65,6 @@ export const MassageBookingPage = ({ params }: { params: { id: string } }) => {
         model_id: service.id,
         title: service.translation?.title || "Massage booking",
         service_master_id: selectedMaster ?? undefined,
-        service_master_id: selectedMaster ?? undefined,
       });
       window.location.href = url;
     } catch (e: any) {

@@ -6,6 +6,7 @@ export interface CheckoutParams {
   model_type?: string;
   model_id?: string | number;
   title?: string;
+  service_master_id?: number;
 }
 
 export const checkoutService = {
