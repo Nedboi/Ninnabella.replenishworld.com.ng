@@ -60,6 +60,8 @@ const vehicleCategories: VehicleCategory[] = [
   },
 ];
 
+export const dynamic = "force-dynamic";
+
 export const TaxiBookingPage = () => {
   const { t } = useTranslation();
   const { settings } = useSettings();
