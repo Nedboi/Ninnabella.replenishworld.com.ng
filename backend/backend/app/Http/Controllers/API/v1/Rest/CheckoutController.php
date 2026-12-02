@@ -8,6 +8,7 @@ use App\Models\PaymentPayload;
 use App\Services\PaymentService\FlutterWaveService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Throwable;
@@ -20,7 +21,7 @@ class CheckoutController extends RestBaseController
 
     public function initiate(Request $request): JsonResponse
     {
-        $gateway = Illuminate\Support\Facades\DB::table("settings")->where("key", "payment_gateway")->value("value");
+        $gateway = DB::table("settings")->where("key", "payment_gateway")->value("value");
         if ($gateway === "paystack" || !$gateway) {
             return $this->paystack($request);
         }
@@ -80,7 +81,7 @@ class CheckoutController extends RestBaseController
             'title'  => 'nullable|string|max:191',
         ]);
 
-        $secret = Illuminate\Support\Facades\DB::table("settings")->where("key","paystack_secret_key")->value("value") ?: config("services.paystack.secret_key");
+        $secret = DB::table("settings")->where("key","paystack_secret_key")->value("value") ?: config("services.paystack.secret_key");
         if (empty($secret)) {
             return response()->json(['status' => false, 'message' => 'Paystack not configured'], 400);
         }
