@@ -215,7 +215,8 @@ Route::group(['prefix' => 'v1', 'middleware' => ['block.ip']], function () {
         Route::get('banks',                         [Rest\BankController::class, 'index']);
 
         /* Unified checkout (Flutterwave payment link for any service) */
-        Route::post('checkout',                      [Rest\CheckoutController::class, 'initiate']);
+        Route::post('checkout', [Rest\CheckoutController::class, 'initiate']);
+        Route::post('checkout/paystack', [Rest\CheckoutController::class, 'paystack']);
 
         /* Order Statuses */
         Route::get('order-statuses',                [Rest\OrderStatusController::class, 'index']);
