@@ -75,6 +75,9 @@ class CheckoutController extends RestBaseController
      */
     public function paystack(Request $request): JsonResponse
     {
+        if (!auth("sanctum")->id()) {
+            return response()->json(["status" => false, "message" => "Login required to book"], 401);
+        }
         $validated = $request->validate([
             'amount' => 'required|numeric|min:1',
             'email'  => 'nullable|email',
