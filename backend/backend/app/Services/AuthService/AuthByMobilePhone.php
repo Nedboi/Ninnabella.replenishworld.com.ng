@@ -297,6 +297,20 @@ class AuthByMobilePhone extends CoreService
 
         $user = User::where('email', $email)->orWhere('phone', $phone)->first();
 
+        // If the account exists but has no password (e.g. created via Google),
+        // complete it by setting the password instead of rejecting.
+        if ($user && empty($user->password)) {
+            $user->password = bcrypt($validated['password']);
+            $user->save();
+            $user = (new AccountProvisioningService())->provision($user, $providerType);
+            $token = $user->createToken('api_token')->plainTextToken;
+            return $this->successResponse(__('errors.' . ResponseError::NO_ERROR, locale: $this->language), [
+                'access_token' => $token,
+                'token_type'   => 'Bearer',
+                'user'         => UserResource::make($user->load('shop')),
+            ]);
+        }
+
         if ($user) {
             return $this->onErrorResponse(['code' => ResponseError::ERROR_102, 'message' => __('errors.ERROR_102')]);
         }
