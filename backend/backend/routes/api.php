@@ -4,6 +4,7 @@ use App\Models\Page;
 use App\Http\Controllers\API\v1\{GalleryController, LikeController, PushNotificationController, Rest};
 use App\Http\Controllers\API\v1\Auth\{LoginController, RegisterController, VerifyAuthController, GoogleAuthController};
 use App\Http\Controllers\API\v1\Dashboard\{Admin, Deliveryman, Payment, Provider, Seller, TaxiDriver, User, Master};
+use App\Services\AuthService\AuthByMobilePhone;
 use Illuminate\Support\Facades\Route;
 
 /*
