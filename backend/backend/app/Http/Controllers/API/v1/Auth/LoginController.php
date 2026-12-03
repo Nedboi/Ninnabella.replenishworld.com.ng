@@ -8,16 +8,19 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Services\AuthService\AccountProvisioningService;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Validator;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 class LoginController extends Controller
 {
     use ApiResponse;
 
-    /** @param LoginRequest $request @return JsonResponse */
     public function login(LoginRequest $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
@@ -60,7 +63,6 @@ class LoginController extends Controller
         }
 
         $token = $user->createToken('api_token')->plainTextToken;
-
         $user->load('shop');
 
         return $this->successResponse('User successfully login', [
@@ -68,6 +70,76 @@ class LoginController extends Controller
             'token_type'   => 'Bearer',
             'user'         => UserResource::make($user),
         ]);
+    }
+
+    public function redirectToProvider($provider = 'google')
+    {
+        $clientId = config('services.google.client_id');
+        $redirectUri = config('services.google.redirect_uri');
+        $state = Str::random(40);
+        session(['google_state' => $state]);
+
+        $url = 'https://accounts.google.com/o/oauth2/v2/auth?' . http_build_query([
+            'client_id'     => $clientId,
+            'redirect_uri'  => $redirectUri,
+            'response_type' => 'code',
+            'scope'         => 'openid email profile',
+            'state'         => $state,
+        ]);
+
+        return redirect($url);
+    }
+
+    public function handleProviderCallback(Request $request)
+    {
+        $state = $request->query('state');
+        if (!$state || $state !== session('google_state')) {
+            return redirect(rtrim(config('app.frontend_url'), '/') . '/sign-up?error=invalid_state');
+        }
+        $request->session()->forget('google_state');
+
+        $code = $request->query('code');
+        $tokenRes = Http::post('https://oauth2.googleapis.com/token', [
+            'client_id'     => config('services.google.client_id'),
+            'client_secret' => config('services.google.client_secret'),
+            'code'          => $code,
+            'grant_type'    => 'authorization_code',
+            'redirect_uri'  => config('services.google.redirect_uri'),
+        ]);
+        $tokens = json_decode($tokenRes->body(), true);
+        $idToken = $tokens['id_token'] ?? null;
+
+        if (!$idToken) {
+            return redirect(rtrim(config('app.frontend_url'), '/') . '/sign-up?error=no_token');
+        }
+
+        $info = json_decode(Http::get('https://oauth2.googleapis.com/tokeninfo', ['id_token' => $idToken])->body(), true);
+        $email = $info['email'] ?? null;
+
+        if (!$email) {
+            return redirect(rtrim(config('app.frontend_url'), '/') . '/sign-up?error=no_email');
+        }
+
+        $user = User::where('email', $email)->first();
+
+        if (!$user) {
+            $name = trim($info['name'] ?? 'User');
+            $parts = explode(' ', $name, 2);
+            $user = User::create([
+                'uuid'              => Str::uuid()->toString(),
+                'firstname'         => $parts[0] ?: 'User',
+                'lastname'          => $parts[1] ?? '',
+                'email'             => $email,
+                'provider_type'     => User::PROVIDER_CUSTOMER,
+                'active'            => true,
+                'email_verified_at' => now(),
+            ]);
+        }
+
+        $user = (new AccountProvisioningService())->provision($user, User::PROVIDER_CUSTOMER);
+        $token = $user->createToken('api_token')->plainTextToken;
+
+        return redirect(rtrim(config('app.frontend_url'), '/') . '/?token=' . $token);
     }
 
     public function checkPhone()
