@@ -290,12 +290,20 @@ class AuthByMobilePhone extends CoreService
 
         $email = $validated['email'] ?? null;
         $phone = $validated['phone'] ?? null;
+        $providerType = $validated['provider_type'] ?? User::PROVIDER_CUSTOMER;
 
         if (!$email && !$phone) {
             return $this->onErrorResponse(['code' => ResponseError::ERROR_400, 'message' => 'Email or phone is required']);
         }
 
-        $user = User::where('email', $email)->orWhere('phone', $phone)->first();
+        $query = User::query();
+        if ($email) {
+            $query->where('email', $email);
+        }
+        if ($phone) {
+            $query->orWhere('phone', $phone);
+        }
+        $user = $query->first();
 
         // If the account already exists, update its password (idempotent registration).
         if ($user) {
@@ -309,8 +317,6 @@ class AuthByMobilePhone extends CoreService
                 'user'         => UserResource::make($user->load('shop')),
             ]);
         }
-
-        $providerType = $validated['provider_type'] ?? User::PROVIDER_CUSTOMER;
 
         $user = User::create([
             'uuid'          => Str::uuid()->toString(),
