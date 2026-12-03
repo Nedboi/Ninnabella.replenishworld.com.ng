@@ -314,23 +314,8 @@ class AuthByMobilePhone extends CoreService
             'active'        => true,
         ]);
 
-        // Role + shop (reuse the same logic as OTP registration)
-        $roleByProvider = [
-            User::PROVIDER_CUSTOMER         => 'user',
-            User::PROVIDER_INDEPENDENT_MASSEUSE => 'master',
-            User::PROVIDER_SPAS_MASSEUSE    => 'master',
-            User::PROVIDER_TAXI_DRIVER      => 'deliveryman',
-            User::PROVIDER_SPA_OWNER        => 'seller',
-            User::PROVIDER_AGENT            => 'seller',
-        ];
-        $role = $roleByProvider[$providerType] ?? 'user';
-        if (!$user->hasAnyRole(Role::query()->pluck('name')->toArray())) {
-            $user->syncRoles($role);
-        }
-        if ($providerType !== User::PROVIDER_CUSTOMER) {
-            if (!$user->shop) $this->createProviderShop($user);
-            if (!$user->hasRole('seller')) $user->assignRole('seller');
-        }
+        // Unified provisioning (role, shop, wallet, preferences)
+        $user = (new AccountProvisioningService())->provision($user, $providerType);
 
         $token = $user->createToken('api_token')->plainTextToken;
 

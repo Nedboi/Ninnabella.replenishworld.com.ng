@@ -6,6 +6,7 @@ namespace App\Http\Controllers\API\v1\Auth;
 use App\Helpers\ResponseError;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Services\AuthService\AccountProvisioningService;
 use App\Services\AuthService\AuthByMobilePhone;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -65,13 +66,13 @@ class GoogleAuthController extends AuthByMobilePhone
                 'active'            => true,
                 'email_verified_at' => $emailVerified ? now() : null,
             ]);
-            if (!$user->hasRole('user')) {
-                $user->assignRole('user');
-            }
         } elseif (empty($user->email_verified_at) && $emailVerified) {
             $user->email_verified_at = now();
             $user->save();
         }
+
+        // Unified provisioning (role, wallet, preferences)
+        $user = (new AccountProvisioningService())->provision($user, User::PROVIDER_CUSTOMER);
 
         $token = $user->createToken('api_token')->plainTextToken;
 
