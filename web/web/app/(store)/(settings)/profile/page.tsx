@@ -3,6 +3,8 @@
 import React, { useCallback, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { userService } from "@/services/user";
+import useUserStore from "@/global-store/address";
+import Link from "next/link";
 import { UpdateProfileBody, UpdateProfileFormValues } from "@/types/user";
 import { Button } from "@/components/button";
 import { useTranslation } from "react-i18next";
@@ -18,6 +20,16 @@ const Profile = () => {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+  const user = useUserStore((state) => state.user);
+  const dashboardByProvider: Record<string, string> = {
+    spa_owner: "/provider/spa",
+    spa_masseuse: "/provider/spa",
+    independent_masseuse: "/provider/masseuse",
+    taxi_driver: "/provider/taxi",
+    agent: "/provider/agent",
+  };
+  const dashboardHref = user?.provider_type ? dashboardByProvider[user.provider_type] : null;
+
   const { data: profile, isLoading } = useQuery({
     queryKey: ["profile"],
     queryFn: () => userService.profile(),
@@ -46,6 +58,15 @@ const Profile = () => {
 
   return (
     <div className="flex-1 relative">
+      {dashboardHref && (
+        <Link
+          href={dashboardHref}
+          className="mb-4 flex items-center justify-between rounded-2xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-semibold text-primary"
+        >
+          Go to Dashboard
+          <span aria-hidden="true">→</span>
+        </Link>
+      )}
       {isLoading ? (
         <FormLoading />
       ) : (

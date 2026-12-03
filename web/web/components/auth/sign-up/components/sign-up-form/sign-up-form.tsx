@@ -63,7 +63,14 @@ const SignUpForm = ({ onSuccess: _onSuccess }: SignUpFormProps) => {
       const { data } = await authService.passwordRegister(body);
       if (data?.access_token) {
         setCookie("token", data.access_token, { maxAge: 60 * 60 * 24 * 30 });
-        router.push("/");
+        const dashboardByProvider: Record<string, string> = {
+          spa_owner: "/provider/spa",
+          spa_masseuse: "/provider/spa",
+          independent_masseuse: "/provider/masseuse",
+          taxi_driver: "/provider/taxi",
+          agent: "/provider/agent",
+        };
+        router.push(dashboardByProvider[values.provider_type] || "/");
         router.refresh();
       }
     } catch (e: any) {
