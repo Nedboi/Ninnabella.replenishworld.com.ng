@@ -14,6 +14,7 @@ use App\Services\UserServices\UserService;
 use App\Services\UserServices\UserWalletService;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Spatie\Permission\Models\Role;
