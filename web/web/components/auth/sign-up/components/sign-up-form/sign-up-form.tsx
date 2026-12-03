@@ -17,6 +17,7 @@ import { PhoneInput } from "@/components/phone-input";
 import useAddressStore from "@/global-store/address";
 import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
 import { setCookie } from "cookies-next";
+import { userActionOutsideOfComponent } from "@/hook/use-auth";
 import { useRouter } from "next/navigation";
 
 interface SignUpFormProps {
@@ -63,6 +64,7 @@ const SignUpForm = ({ onSuccess: _onSuccess }: SignUpFormProps) => {
       const { data } = await authService.passwordRegister(body);
       if (data?.access_token) {
         setCookie("token", data.access_token, { maxAge: 60 * 60 * 24 * 30 });
+        userActionOutsideOfComponent({ user: data.user });
         const dashboardByProvider: Record<string, string> = {
           spa_owner: "/provider/spa",
           spa_masseuse: "/provider/spa",
