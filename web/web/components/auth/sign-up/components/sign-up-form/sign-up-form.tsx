@@ -17,7 +17,7 @@ import { PhoneInput } from "@/components/phone-input";
 import useAddressStore from "@/global-store/address";
 import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
 import { setCookie } from "cookies-next";
-import { userActionOutsideOfComponent } from "@/hook/use-auth";
+import { userActionOutsideOfComponent } from "@/global-store/user";
 import { useRouter } from "next/navigation";
 
 interface SignUpFormProps {
