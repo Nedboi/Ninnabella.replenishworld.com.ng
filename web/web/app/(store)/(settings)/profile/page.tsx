@@ -3,7 +3,7 @@
 import React, { useCallback, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { userService } from "@/services/user";
-import useUserStore from "@/global-store/address";
+import useUserStore from "@/global-store/user";
 import Link from "next/link";
 import { UpdateProfileBody, UpdateProfileFormValues } from "@/types/user";
 import { Button } from "@/components/button";
