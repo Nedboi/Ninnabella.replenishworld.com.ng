@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { setCookie } from "cookies-next";
+import { userActionOutsideOfComponent } from "@/global-store/user";
 import { BASE_URL } from "@/config/global";
 
 declare global {
@@ -23,7 +24,16 @@ export const GoogleSignInButton = () => {
       const data = await res.json();
       if (data?.access_token) {
         setCookie("token", data.access_token, { maxAge: 60 * 60 * 24 * 30 });
-        window.location.href = "/";
+        userActionOutsideOfComponent({ user: data.user });
+        const dashboardByProvider: Record<string, string> = {
+          spa_owner: "/provider/spa",
+          spa_masseuse: "/provider/spa",
+          independent_masseuse: "/provider/masseuse",
+          taxi_driver: "/provider/taxi",
+          agent: "/provider/agent",
+        };
+        const providerType = data?.user?.provider_type || "customer";
+        window.location.href = dashboardByProvider[providerType] || "/";
       } else {
         // eslint-disable-next-line no-alert
         alert(data?.message || "Google sign-in failed. Please try again.");
