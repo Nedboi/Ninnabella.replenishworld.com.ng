@@ -36,6 +36,7 @@ class DatabaseSeeder extends Seeder
         $this->call(ImportTaxiCarsFromBookingCoreSeeder::class);
         $this->call(SpaShopsSeeder::class);
         $this->call(MasseuseSeeder::class);
+        $this->call(MoveSpaMassageServicesToNinnabellaSeeder::class);
         $this->call(OrderSeeder::class);
 //        $this->call(RegionSeeder::class);
 

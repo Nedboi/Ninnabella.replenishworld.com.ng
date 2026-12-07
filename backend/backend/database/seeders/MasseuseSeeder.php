@@ -90,7 +90,7 @@ class MasseuseSeeder extends Seeder
                     $user->assignRole('master');
                 }
 
-                // Create Invitation record with ACCEPTED status
+                // Create Invitation record with ACCEPTED status (independent - no shop)
                 Invitation::create([
                     'user_id' => $user->id,
                     'shop_id' => null,
@@ -98,7 +98,7 @@ class MasseuseSeeder extends Seeder
                 ]);
             }
 
-            // Create ServiceMaster record linking to a random service
+            // Create ServiceMaster record linking to a random service (independent - no shop)
             $service = $services->isEmpty() ? null : $services->random();
             if ($service) {
                 $existingSm = ServiceMaster::where('master_id', $user->id)->first();
