@@ -65,7 +65,7 @@ const Login = ({ onViewChange, redirectOnSuccess }: AuthScreenProps) => {
       body.phone = data.phone?.replace(/[^0-9]/g, "");
     }
     signIn(body, {
-      onSuccess: (res) => {
+        onSuccess: (res) => {
         success(t("successfully.logged.in"));
         setCookie("token", `${res.data.token_type} ${res.data.access_token}`);
         if (fcmToken) {
@@ -76,6 +76,8 @@ const Login = ({ onViewChange, redirectOnSuccess }: AuthScreenProps) => {
         if (!redirectOnSuccess) return;
         if (searchParams.has("redirect")) {
           router.replace(searchParams.get("redirect") as string);
+        } else if (res.data.redirect_url) {
+          router.replace(res.data.redirect_url);
         } else {
           router.replace("/");
         }

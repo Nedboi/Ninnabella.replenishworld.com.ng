@@ -45,6 +45,7 @@ class UserResource extends JsonResource
             'active'            => (boolean)$this->active,
             'empty_p'           => empty($this->password),
             'role'              => $this->when($role, $role),
+            'provider_type'     => $this->when($this->provider_type, $this->provider_type),
             'email_verified_at' => $this->when($this->email_verified_at,
                 $this->email_verified_at?->format('Y-m-d H:i:s') . 'Z'
             ),

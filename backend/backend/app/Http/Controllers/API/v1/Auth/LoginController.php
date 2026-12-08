@@ -65,9 +65,18 @@ class LoginController extends Controller
         $token = $user->createToken('api_token')->plainTextToken;
         $user->load('shop');
 
+        $redirectUrl = match ($user->provider_type) {
+            User::PROVIDER_SPA_OWNER, User::PROVIDER_SPAS_MASSEUSE => '/provider/spa',
+            User::PROVIDER_INDEPENDENT_MASSEUSE => '/provider/masseuse',
+            User::PROVIDER_TAXI_DRIVER => '/provider/taxi',
+            User::PROVIDER_AGENT => '/provider/agent',
+            default => '/',
+        };
+
         return $this->successResponse('User successfully login', [
             'access_token' => $token,
             'token_type'   => 'Bearer',
+            'redirect_url' => $redirectUrl,
             'user'         => UserResource::make($user),
         ]);
     }

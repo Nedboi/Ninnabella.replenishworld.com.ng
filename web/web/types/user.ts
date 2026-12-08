@@ -82,6 +82,7 @@ export interface SignUpCredentials {
 export interface SignInResponse {
   access_token: string;
   token_type: string;
+  redirect_url?: string;
   user: UserDetail;
 }
 
