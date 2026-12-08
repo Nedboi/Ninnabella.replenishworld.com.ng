@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { StatCard } from "@/components/design-system/stat-card";
 import { providerService } from "@/services/provider";
 import { useSettings } from "@/hook/use-settings";
+import { error } from "@/components/alert";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -36,13 +37,41 @@ export const SpaDashboard = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    providerService.statistics({ lang: language?.locale }).then((res) => {
-      setStats(res?.data?.statistics || {});
-      setLoading(false);
-    });
-    providerService.profile().then((res) => {
-      setProfile(res?.data || null);
-    });
+    let cancelled = false;
+
+    const loadData = async () => {
+      try {
+        const statsRes = await providerService.statistics({ lang: language?.locale });
+        if (!cancelled) {
+          setStats(statsRes?.data?.statistics || {});
+        }
+      } catch (statsErr) {
+        if (!cancelled) {
+          error(statsErr instanceof Error ? statsErr.message : "Failed to load statistics");
+        }
+      }
+
+      try {
+        const profileRes = await providerService.profile();
+        if (!cancelled) {
+          setProfile(profileRes?.data || null);
+        }
+      } catch (profileErr) {
+        if (!cancelled) {
+          error(profileErr instanceof Error ? profileErr.message : "Failed to load profile");
+        }
+      }
+
+      if (!cancelled) {
+        setLoading(false);
+      }
+    };
+
+    loadData();
+
+    return () => {
+      cancelled = true;
+    };
   }, [language?.locale]);
 
   const statCards = [
