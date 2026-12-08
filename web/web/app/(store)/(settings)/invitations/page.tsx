@@ -148,14 +148,14 @@ export const UserInvitations = () => {
           <Button
             onClick={() => handleRespond(invite.id, "accepted")}
             size="small"
-            variant="outline"
+            color="whiteOutlined"
           >
             {t("accept")}
           </Button>
           <Button
             onClick={() => handleRespond(invite.id, "rejected")}
             size="small"
-            variant="outline"
+            color="whiteOutlined"
             className="text-red-600 border-red-100 bg-red-50"
           >
             {t("decline")}

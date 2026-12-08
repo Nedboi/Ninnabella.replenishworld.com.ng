@@ -255,7 +255,7 @@ export const StaffManagement = () => {
                     <div className="flex justify-end gap-2 mt-4">
                       <Button
                         onClick={() => setInviteModalOpen(false)}
-                        variant="outline"
+                        color="whiteOutlined"
                       >
                         {t("cancel")}
                       </Button>
@@ -307,7 +307,7 @@ export const StaffManagement = () => {
                         handleAcceptReject(invite.id, "accepted")
                       }
                       size="sm"
-                      variant="outline"
+                      color="whiteOutlined"
                     >
                       {t("accept")}
                     </Button>
@@ -316,7 +316,7 @@ export const StaffManagement = () => {
                         handleAcceptReject(invite.id, "rejected")
                       }
                       size="sm"
-                      variant="outline"
+                      color="whiteOutlined"
                       className="text-red-600 border-red-100 bg-red-50"
                     >
                       {t("decline")}
@@ -376,7 +376,7 @@ export const StaffManagement = () => {
                   <Button
                     onClick={() => handleRemoveStaff(invite.id)}
                     size="sm"
-                    variant="outline"
+                    color="whiteOutlined"
                     className="w-full text-red-600 border-red-100 bg-red-50 hover:bg-red-100"
                     disabled={deletingId === invite.id}
                   >
