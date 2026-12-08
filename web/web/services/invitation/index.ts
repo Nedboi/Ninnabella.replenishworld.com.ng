@@ -17,9 +17,9 @@ export const invitationService = {
    * POST v1/dashboard/seller/shop/invitation/link
    */
   inviteStaff: (data: InviteStaffRequest) =>
-    fetcher<InviteStaffResponse>(
+    fetcher.post<InviteStaffResponse>(
       "v1/dashboard/seller/shop/invitation/link",
-      { method: "POST", body: data }
+      { body: data as unknown }
     ),
 
   /**
