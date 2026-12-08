@@ -61,6 +61,12 @@ export const BecomeProvider = () => (
           <Link href="/sign-up?provider=agent" className="underline hover:text-white">
             Agent (Shortlets)
           </Link>
+          <Link
+            href="/be-seller"
+            className="underline hover:text-white"
+          >
+            <Translate value="spa.owner" />
+          </Link>
         </div>
 
         <div className="relative z-10 mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-white/15 pt-6 text-center">

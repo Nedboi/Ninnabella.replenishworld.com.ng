@@ -180,6 +180,17 @@ export const ShopDashboard = () => {
                 )}
               </div>
               <p className="text-caption text-text-muted">{shop?.translation?.description || ""}</p>
+              {shop?.slug && (
+                <div className="mt-3 flex items-center gap-2 px-3 py-2 rounded-xl border border-primary/20 bg-primary/5 text-xs text-primary">
+                  <span className="font-medium">{t("shop.public.url")}</span>
+                  <Link
+                    href={`/shops/${shop.slug}`}
+                    className="text-primary underline underline-offset-4 hover:text-primary/80"
+                  >
+                    /shops/{shop.slug}
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         </div>

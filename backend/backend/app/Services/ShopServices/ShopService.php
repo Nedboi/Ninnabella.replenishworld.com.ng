@@ -6,6 +6,8 @@ namespace App\Services\ShopServices;
 use DB;
 use Exception;
 use Throwable;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 use App\Models\Shop;
 use App\Models\User;
 use App\Models\Order;
@@ -61,6 +63,8 @@ class ShopService extends CoreService
                 $shop = $this->model()->create($this->setShopParams($data));
 
                 $this->setTranslations($shop, $data);
+
+                $this->generateShopSlug($shop, $data);
 
                 if (data_get($data, 'images.0')) {
                     $shop->update([
@@ -138,6 +142,11 @@ class ShopService extends CoreService
             }
 
             $this->setTranslations($shop, $data);
+
+            // Backfill slug for shops created before slug generation was introduced.
+            if (!$shop->slug && data_get($data, 'title')) {
+                $this->generateShopSlug($shop, $data);
+            }
 
             if (data_get($data, 'images.0')) {
                 $shop->galleries()->delete();
@@ -341,5 +350,47 @@ class ShopService extends CoreService
             'status' => true,
             'data'   => $shop,
         ];
+    }
+
+    /**
+     * Generate a unique public slug for the shop from its title.
+     *
+     * The slug is used for the public shop URL (e.g. /shops/slug/{slug}) and
+     * to identify the shop being viewed/managed. It is derived from the shop
+     * title and suffixed with an incrementing number when a duplicate exists.
+     *
+     * @param Shop $shop
+     * @param array $data
+     * @return void
+     */
+    private function generateShopSlug(Shop $shop, array $data): void
+    {
+        if (!Schema::hasColumn('shops', 'slug')) {
+            return;
+        }
+
+        $titles = data_get($data, 'title', []);
+        $title  = is_array($titles) ? (array_values($titles)[0] ?? null) : null;
+
+        if (! $title) {
+            return;
+        }
+
+        $base = Str::slug((string) $title);
+
+        if (empty($base)) {
+            $base = 'shop';
+        }
+
+        $slug = $base;
+        $counter = 2;
+
+        while (Shop::where('slug', $slug)->where('id', '!=', $shop->id)->exists()) {
+            $slug = $base . '-' . $counter++;
+        }
+
+        if ($shop->slug !== $slug) {
+            $shop->update(['slug' => $slug]);
+        }
     }
 }

@@ -6,6 +6,7 @@ import { Input } from "@/components/input";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { getCookie } from "cookies-next";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -53,6 +54,7 @@ const shopSchema = yup.object({
 const BecomeSellerForm = () => {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const router = useRouter();
   const country = useAddressStore((state) => state.country);
   const [cities, setCities] = useState<City[]>([]);
 
@@ -98,9 +100,17 @@ const BecomeSellerForm = () => {
         lat_long: { latitude: location.lat, longitude: location.lng },
       },
       {
-        onSuccess: () => {
+        onSuccess: (res: any) => {
+          const shop = res?.data;
+          const slug = shop?.slug;
+          const uuid = shop?.uuid;
           queryClient.invalidateQueries(["profile"]);
           success(t("successfully.created"));
+          // Expose the shop's public URL and redirect to the universal Shop Owner Dashboard.
+          // The dashboard displays the public shop URL (/shops/{slug}) so the owner can share it.
+          if (slug || uuid) {
+            router.push("/shop/dashboard");
+          }
         },
       }
     );

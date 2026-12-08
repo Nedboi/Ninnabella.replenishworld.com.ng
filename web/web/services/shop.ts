@@ -1,12 +1,21 @@
 import { DefaultResponse, Paginate, ParamsType } from "@/types/global";
 import fetcher from "@/lib/fetcher";
 import { buildUrlQueryParams } from "@/utils/build-url-query-params";
-import { CreateShopCredentials, Shop, ShopGallery, ShopTag, ShopFilter } from "@/types/shop";
+import {
+  CreateShopCredentials,
+  Shop,
+  ShopGallery,
+  ShopTag,
+  ShopFilter,
+  UpdateShopCredentials,
+} from "@/types/shop";
 
 export const shopService = {
   getAll: (params?: ParamsType) =>
     fetcher<Paginate<Shop>>(buildUrlQueryParams("v1/rest/shops/paginate", params)),
   create: (data: CreateShopCredentials) => fetcher.post("v1/dashboard/user/shops", { body: data }),
+  update: (data: UpdateShopCredentials) =>
+    fetcher.put("v1/dashboard/user/shops", { body: data }),
   getById: (id?: number | string, params?: ParamsType) =>
     fetcher<DefaultResponse<Shop>>(buildUrlQueryParams(`v1/rest/shops/${id}`, params), {
       cache: "no-cache",

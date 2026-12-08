@@ -53,6 +53,12 @@ const links = [
         requireAuth: true,
       },
       {
+        title: "invitations",
+        path: "/settings/invitations",
+        icon: <TeamLineIcon />,
+        requireAuth: true,
+      },
+      {
         title: "parcel.checkout",
         path: "/parcel-checkout",
         icon: <Store3LineIcon size={20} />,

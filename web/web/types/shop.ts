@@ -127,6 +127,19 @@ export interface CreateShopCredentials {
   images: string[];
 }
 
+export interface UpdateShopCredentials {
+  phone?: string;
+  title?: { [key: string]: string };
+  description?: { [key: string]: string };
+  address?: { [key: string]: string };
+  background_img?: string;
+  logo_img?: string;
+  status?: string;
+  open?: boolean;
+  visibility?: boolean;
+  delivery_time?: { from: string; to: string; type: string };
+}
+
 export interface CreateShopBody
   extends Omit<
     CreateShopCredentials,
