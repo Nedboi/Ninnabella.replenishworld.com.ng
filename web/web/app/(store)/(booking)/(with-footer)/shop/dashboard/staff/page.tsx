@@ -350,7 +350,7 @@ export const StaffManagement = () => {
                     {invite.user?.img ? (
                       <img
                         src={invite.user.img}
-                        alt={invite.user?.firstname}
+                        alt={invite.user?.firstname ?? ""}
                         className="w-8 h-8 rounded-full object-cover"
                       />
                     ) : (
