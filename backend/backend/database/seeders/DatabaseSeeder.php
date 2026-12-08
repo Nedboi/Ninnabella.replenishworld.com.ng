@@ -21,6 +21,8 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(LanguageSeeder::class);
         $this->call(CurrencySeeder::class);
+        // Backfill slugs for existing shops (idempotent — safe in production).
+        $this->call(BackfillShopSlugsSeeder::class);
         $this->call(NotificationSeeder::class);
         $this->call(RoleSeeder::class);
         $this->call(CategorySeeder::class);
