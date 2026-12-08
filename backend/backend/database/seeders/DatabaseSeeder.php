@@ -38,6 +38,13 @@ class DatabaseSeeder extends Seeder
         $this->call(MasseuseSeeder::class);
         $this->call(MoveSpaMassageServicesToNinnabellaSeeder::class);
         $this->call(OrderSeeder::class);
+
+        // Test shop owner — only runs in local or when explicitly enabled via env var.
+        // Never runs automatically in production.
+        if (app()->environment() === 'local' || env('NINNABELLA_SEED_TEST_OWNER', false)) {
+            $this->call(TestShopOwnerSeeder::class);
+        }
+
 //        $this->call(RegionSeeder::class);
 
 //        if (app()->environment() == 'local') {

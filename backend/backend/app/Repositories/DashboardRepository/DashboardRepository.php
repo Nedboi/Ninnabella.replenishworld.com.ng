@@ -468,8 +468,10 @@ class DashboardRepository extends CoreRepository
             }
         }
 
-        $base['reviews_count'] = \App\Models\Review::where('shop_id', $shopId)->count();
-        $base['average_rating'] = \App\Models\Review::where('shop_id', $shopId)->avg('rating') ?? 0.0;
+        $base['reviews_count'] = Review::where('assignable_id', $shopId)
+            ->where('assignable_type', Shop::class)->count();
+        $base['average_rating'] = Review::where('assignable_id', $shopId)
+            ->where('assignable_type', Shop::class)->avg('rating') ?? 0.0;
     }
 
     /**
