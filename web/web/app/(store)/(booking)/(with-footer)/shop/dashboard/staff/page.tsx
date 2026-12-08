@@ -306,7 +306,7 @@ export const StaffManagement = () => {
                       onClick={() =>
                         handleAcceptReject(invite.id, "accepted")
                       }
-                      size="sm"
+                      size="small"
                       color="whiteOutlined"
                     >
                       {t("accept")}
@@ -315,7 +315,7 @@ export const StaffManagement = () => {
                       onClick={() =>
                         handleAcceptReject(invite.id, "rejected")
                       }
-                      size="sm"
+                      size="small"
                       color="whiteOutlined"
                       className="text-red-600 border-red-100 bg-red-50"
                     >
@@ -375,7 +375,7 @@ export const StaffManagement = () => {
                   </p>
                   <Button
                     onClick={() => handleRemoveStaff(invite.id)}
-                    size="sm"
+                    size="small"
                     color="whiteOutlined"
                     className="w-full text-red-600 border-red-100 bg-red-50 hover:bg-red-100"
                     disabled={deletingId === invite.id}
