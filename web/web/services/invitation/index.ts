@@ -36,9 +36,9 @@ export const invitationService = {
    * POST v1/dashboard/seller/shops/invites/{id}/status/change
    */
   changeShopInviteStatus: (id: number, data: InviteStatusRequest) =>
-    fetcher<InviteStatusResponse>(
+    fetcher.post<InviteStatusResponse>(
       `v1/dashboard/seller/shops/invites/${id}/status/change`,
-      { method: "POST", body: data }
+      { body: data as unknown }
     ),
 
   /**
@@ -64,9 +64,9 @@ export const invitationService = {
    * POST v1/dashboard/user/shop/invitation/{id}/status/change
    */
   changeUserInviteStatus: (id: number, data: InviteStatusRequest) =>
-    fetcher<InviteStatusResponse>(
+    fetcher.post<InviteStatusResponse>(
       `v1/dashboard/user/shop/invitation/${id}/status/change`,
-      { method: "POST", body: data }
+      { body: data as unknown }
     ),
 
   /**
