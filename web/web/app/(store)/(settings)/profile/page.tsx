@@ -24,14 +24,14 @@ const Profile = () => {
 
   const dashboardLabelByProvider: Record<string, string> = {
     spa_owner: "Shop Owner Dashboard",
-    spa_masseuse: "Spa Dashboard",
+    spa_masseuse: "Masseuse Dashboard",
     independent_masseuse: "Masseuse Dashboard",
     taxi_driver: "Taxi Driver Dashboard",
     agent: "Agent Dashboard",
   };
   const dashboardByProvider: Record<string, string> = {
-    spa_owner: "/provider/spa",
-    spa_masseuse: "/provider/spa",
+    spa_owner: "/shop/dashboard",
+    spa_masseuse: "/provider/masseuse",
     independent_masseuse: "/provider/masseuse",
     taxi_driver: "/provider/taxi",
     agent: "/provider/agent",

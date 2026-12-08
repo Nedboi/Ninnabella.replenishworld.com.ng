@@ -66,7 +66,8 @@ class LoginController extends Controller
         $user->load('shop');
 
         $redirectUrl = match ($user->provider_type) {
-            User::PROVIDER_SPA_OWNER, User::PROVIDER_SPAS_MASSEUSE => '/provider/spa',
+            User::PROVIDER_SPA_OWNER => '/shop/dashboard',
+            User::PROVIDER_SPAS_MASSEUSE => '/provider/masseuse',
             User::PROVIDER_INDEPENDENT_MASSEUSE => '/provider/masseuse',
             User::PROVIDER_TAXI_DRIVER => '/provider/taxi',
             User::PROVIDER_AGENT => '/provider/agent',
