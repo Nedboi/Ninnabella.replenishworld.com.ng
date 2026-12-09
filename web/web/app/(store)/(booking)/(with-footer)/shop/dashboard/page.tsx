@@ -151,10 +151,16 @@ export const ShopDashboard = () => {
             <h1 className="text-head-md font-serif font-bold text-text-heading">{t("shop.dashboard")}</h1>
           </div>
           <div className="flex items-center gap-2">
-            <Link href="/shop/services" className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-warm-800 text-warm-800 text-xs font-medium hover:bg-warm-800 hover:text-white transition-colors">
+            <Link href="/provider/services" className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-warm-800 text-warm-800 text-xs font-medium hover:bg-warm-800 hover:text-white transition-colors">
               <span>{t("manage.services")}</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ml-0.5">
                 <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+              </svg>
+            </Link>
+            <Link href="/shop/dashboard/staff" className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-warm-800 text-warm-800 text-xs font-medium hover:bg-warm-800 hover:text-white transition-colors">
+              <span>{t("manage.staff")}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ml-0.5">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
               </svg>
             </Link>
             <Link href="/vendor/stories" className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-medium hover:opacity-90 transition-opacity">

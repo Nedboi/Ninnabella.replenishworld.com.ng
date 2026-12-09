@@ -3,10 +3,7 @@
 import React, { useCallback, useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { invitationService } from "@/services/invitation";
-import { shopService } from "@/services/shop";
-import { userService } from "@/services/user";
 import { error, success } from "@/components/alert";
 import { Button } from "@/components/button";
 import { useSettings } from "@/hook/use-settings";
@@ -27,7 +24,6 @@ interface StaffPageProps {
 export const StaffManagement = () => {
   const { t } = useTranslation();
   const { language } = useSettings();
-  const router = useRouter();
 
   const [invites, setInvites] = useState<Invitation[]>([]);
   const [searchResults, setSearchResults] = useState<SearchUserResult[]>([]);
