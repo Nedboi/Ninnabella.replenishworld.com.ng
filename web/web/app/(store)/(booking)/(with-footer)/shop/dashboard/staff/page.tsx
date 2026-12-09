@@ -13,6 +13,7 @@ import {
   InviteStatusRequest,
   StaffDesignation,
   STAFF_DESIGNATIONS,
+  PROFESSIONAL_DESIGNATIONS,
   SearchUserResult,
 } from "@/types/invitation";
 import { UserDetail } from "@/types/user";
@@ -29,6 +30,7 @@ export const StaffManagement = () => {
   const [searchResults, setSearchResults] = useState<SearchUserResult[]>([]);
   const [selectedUser, setSelectedUser] = useState<SearchUserResult | null>(null);
   const [selectedDesignation, setSelectedDesignation] = useState<StaffDesignation | null>(null);
+  const [selectedProfession, setSelectedProfession] = useState<StaffDesignation | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [inviting, setInviting] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -89,12 +91,14 @@ export const StaffManagement = () => {
       const data: InviteStaffRequest = {
         user_id: selectedUser.id,
         role: selectedDesignation.value,
+        designation: selectedProfession?.value || undefined,
       };
       await invitationService.inviteStaff(data);
       success("Invitation sent");
       setInviteModalOpen(false);
       setSelectedUser(null);
       setSelectedDesignation(null);
+      setSelectedProfession(null);
       await fetchInvites();
     } catch (err) {
       error(err instanceof Error ? err.message : "Failed to send invitation");
@@ -248,6 +252,24 @@ export const StaffManagement = () => {
                         </button>
                       ))}
                     </div>
+                    <div className='mt-3'>
+                      <label className='block text-xs font-medium text-text-muted mb-2'>
+                        Professional Designation
+                      </label>
+                      <div className='grid grid-cols-2 gap-2'>
+                        {PROFESSIONAL_DESIGNATIONS.map((d) => (
+                          <button
+                            key={d.value}
+                            type='button'
+                            onClick={() => setSelectedProfession(d)}
+                            className={`px-3 py-2 rounded-xl border text-xs font-medium transition-colors ${selectedProfession?.value === d.value ? 'bg-primary text-white border-primary' : 'border-border-soft bg-white text-text-body'}`}
+                          >
+                            {d.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
                     <div className="flex justify-end gap-2 mt-4">
                       <Button
                         onClick={() => setInviteModalOpen(false)}
@@ -295,7 +317,7 @@ export const StaffManagement = () => {
                     {invite.user?.email || invite.user?.phone}
                   </p>
                   <p className="text-xs text-text-muted mb-4">
-                    {t("staff.designation")}: {invite.role || "—"}
+                    {t("staff.designation")}: {invite.role || "�"}{invite.designation ? ` (${invite.designation.replace(/_/g, " ").replace(/\b\w/g, (c: string) => c.toUpperCase())})` : ""}
                   </p>
                   <div className="flex gap-2">
                     <Button
@@ -367,7 +389,7 @@ export const StaffManagement = () => {
                     </span>
                   </div>
                   <p className="text-xs text-text-muted mb-4">
-                    {t("staff.designation")}: {invite.role || "—"}
+                    {t("staff.designation")}: {invite.role || "�"}{invite.designation ? ` (${invite.designation.replace(/_/g, " ").replace(/\b\w/g, (c: string) => c.toUpperCase())})` : ""}
                   </p>
                   <Button
                     onClick={() => handleRemoveStaff(invite.id)}
@@ -389,3 +411,5 @@ export const StaffManagement = () => {
 };
 
 export default StaffManagement;
+
+

@@ -23,6 +23,7 @@ class InviteResource extends JsonResource
             'shop_id'    => $this->shop_id,
             'user_id'    => $this->user_id,
             'role'       => $this->role,
+            'designation' => $this->designation,
             'created_by' => $this->created_by,
             'status'     => Invitation::getStatusKey($this->status),
             'created_at' => $this->when($this->created_at, $this->created_at?->format('Y-m-d H:i:s') . 'Z'),

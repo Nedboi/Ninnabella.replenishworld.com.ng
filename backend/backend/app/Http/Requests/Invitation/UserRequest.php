@@ -20,6 +20,11 @@ class UserRequest extends BaseRequest
                 'string',
                 Rule::in(['manager', 'master', 'deliveryman'])
             ],
+            'designation' => [
+                'nullable',
+                'string',
+                'max:100',
+            ],
         ];
     }
 }

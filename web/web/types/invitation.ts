@@ -3,6 +3,7 @@ export interface Invitation {
   shop_id: number;
   user_id: number;
   role: string | null;
+  designation: string | null;
   created_by: number | null;
   status: string;
   created_at: string | null;
@@ -35,6 +36,7 @@ export interface InvitedUserSummary {
 export interface InviteStaffRequest {
   user_id: number;
   role: string;
+  designation?: string;
 }
 
 export interface InviteStaffResponse {
@@ -66,6 +68,22 @@ export const STAFF_DESIGNATIONS: StaffDesignation[] = [
   { value: "master", label: "Masseuse" },
   { value: "manager", label: "Shop Manager" },
   { value: "deliveryman", label: "Delivery Staff" },
+];
+
+export const PROFESSIONAL_DESIGNATIONS: StaffDesignation[] = [
+  { value: "barber", label: "Barber" },
+  { value: "hair_stylist", label: "Hair Stylist" },
+  { value: "nail_technician", label: "Nail Technician" },
+  { value: "pedicurist", label: "Pedicurist" },
+  { value: "manicurist", label: "Manicurist" },
+  { value: "masseuse", label: "Masseuse" },
+  { value: "massage_therapist", label: "Massage Therapist" },
+  { value: "spa_therapist", label: "Spa Therapist" },
+  { value: "esthetician", label: "Esthetician / Skincare Specialist" },
+  { value: "makeup_artist", label: "Makeup Artist" },
+  { value: "receptionist", label: "Receptionist / Front Desk" },
+  { value: "shop_manager", label: "Shop Manager" },
+  { value: "other", label: "Other / Custom" },
 ];
 
 export interface SearchUserResult {
