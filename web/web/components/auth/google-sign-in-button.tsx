@@ -22,17 +22,18 @@ export const GoogleSignInButton = () => {
         body: JSON.stringify({ id_token: response.credential }),
       });
       const data = await res.json();
-      if (data?.access_token) {
-        setCookie("token", data.access_token, { maxAge: 60 * 60 * 24 * 30 });
-        userActionOutsideOfComponent({ user: data.user });
+      const payload = data?.data || data;
+      if (payload?.access_token) {
+        setCookie("token", payload.access_token, { maxAge: 60 * 60 * 24 * 30 });
+        userActionOutsideOfComponent({ user: payload.user });
         const dashboardByProvider: Record<string, string> = {
-          spa_owner: "/provider/spa",
-          spa_masseuse: "/provider/spa",
+          spa_owner: "/shop/dashboard",
+          spa_masseuse: "/provider/masseuse",
           independent_masseuse: "/provider/masseuse",
           taxi_driver: "/provider/taxi",
           agent: "/provider/agent",
         };
-        const providerType = data?.user?.provider_type || "customer";
+        const providerType = payload?.user?.provider_type || "customer";
         window.location.href = dashboardByProvider[providerType] || "/";
       } else {
         // eslint-disable-next-line no-alert
