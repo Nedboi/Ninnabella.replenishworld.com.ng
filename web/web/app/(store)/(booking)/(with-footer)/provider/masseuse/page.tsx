@@ -238,6 +238,39 @@ export const MasseuseDashboard = () => {
             />
           ))}
         </div>
+        {/* Quick Navigation */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+          <Link href="/provider/stories" className="flex flex-col items-center gap-2 p-4 rounded-xl border border-border-soft bg-white hover:bg-surface-muted transition-colors">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+            <span className="text-xs font-medium text-text-body">Stories</span>
+          </Link>
+          <Link href="/provider/bookings" className="flex flex-col items-center gap-2 p-4 rounded-xl border border-border-soft bg-white hover:bg-surface-muted transition-colors">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span className="text-xs font-medium text-text-body">Bookings</span>
+          </Link>
+          <Link href="/provider/earnings" className="flex flex-col items-center gap-2 p-4 rounded-xl border border-border-soft bg-white hover:bg-surface-muted transition-colors">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 010 7h5a3.5 3.5 0 010 7H6" />
+            </svg>
+            <span className="text-xs font-medium text-text-body">Earnings</span>
+          </Link>
+          <Link href="/settings/profile" className="flex flex-col items-center gap-2 p-4 rounded-xl border border-border-soft bg-white hover:bg-surface-muted transition-colors">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span className="text-xs font-medium text-text-body">Profile</span>
+          </Link>
+        </div>
       </main>
     </div>
   );

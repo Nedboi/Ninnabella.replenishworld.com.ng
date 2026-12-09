@@ -518,6 +518,11 @@ Route::group(['prefix' => 'v1', 'middleware' => ['block.ip']], function () {
             Route::get('galleries',  [Master\GalleryController::class, 'index']);
             Route::post('galleries', [Master\GalleryController::class, 'store']);
 
+            /* Stories */
+            Route::post('stories/upload',       [Master\StoryController::class, 'uploadFiles']);
+            Route::apiResource('stories',        Master\StoryController::class);
+            Route::delete('stories/delete',     [Master\StoryController::class, 'destroy']);
+
             /* User Working Days */
             Route::apiResource('user-working-days', Master\UserWorkingDayController::class);
             Route::delete('user-working-days/delete', [Master\UserWorkingDayController::class, 'destroy']);

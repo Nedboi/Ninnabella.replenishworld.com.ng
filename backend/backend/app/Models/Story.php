@@ -50,7 +50,8 @@ class Story extends Model
     public const TYPES = [
         'shop'    => Shop::class,
         'product' => Product::class,
-        'service' => Service::class
+        'service' => Service::class,
+        'staff'   => User::class,
     ];
 
     public function model(): BelongsTo

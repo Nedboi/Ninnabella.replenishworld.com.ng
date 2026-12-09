@@ -59,10 +59,11 @@ class StoryService extends CoreService
         ];
     }
 
-    public function delete(?array $ids = [], ?int $shopId = null): array
+    public function delete(?array $ids = [], ?int $shopId = null, ?int $userId = null): array
     {
         $stories = Story::whereIn('id', is_array($ids) ? $ids : [])
             ->when($shopId, fn($q) => $q->where('shop_id', $shopId))
+            ->when($userId, fn($q) => $q->where('model_id', $userId)->where('model_type', 'staff'))
             ->get();
 
         foreach ($stories as $story) {

@@ -12,6 +12,8 @@ export interface Story {
   shop_slug?: string;
   model_type: string;
   model_uuid: number;
+  file_urls?: string[];
+  active?: boolean;
 }
 
 export const getStoryType = (url: string): "image" | "video" => {

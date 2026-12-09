@@ -90,6 +90,8 @@ export interface Booking {
   master: Master | null;
   service_master: ServiceMaster | null;
   shop: Shop | null;
+  user?: { firstname?: string; lastname?: string; img?: string } | null;
+  service?: { translation?: { title: string } } | null;
   canceled_all: boolean;
   review: Review | null;
   data?: Record<string, any>;
