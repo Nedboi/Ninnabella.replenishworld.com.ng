@@ -9,9 +9,14 @@ import { Button } from "@/components/button";
 import Link from "next/link";
 import Image from "next/image";
 import { error, success } from "@/components/alert";
-import { useUploadImage } from "@/hook/use-upload-image";
 import { BASE_URL } from "@/config/global";
-import { ImageTypes } from "@/types/global";
+import { getCookie } from "cookies-next";
+
+const getToken = (): string | undefined => {
+  const token = getCookie("token") as string | undefined;
+  if (!token) return undefined;
+  return token.startsWith("Bearer ") ? token : `Bearer ${token}`;
+};
 
 export default function ShopSettingsPage() {
   const { t } = useTranslation();
@@ -19,10 +24,28 @@ export default function ShopSettingsPage() {
   const [shop, setShop] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+
+  // Basic info
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [address, setAddress] = useState("");
   const [phone, setPhone] = useState("");
+
+  // Pricing & tax
+  const [tax, setTax] = useState("");
+  const [percentage, setPercentage] = useState("");
+  const [minAmount, setMinAmount] = useState("");
+
+  // Status
+  const [isOpen, setIsOpen] = useState(true);
+  const [isVisible, setIsVisible] = useState(true);
+
+  // Delivery time
+  const [deliveryFrom, setDeliveryFrom] = useState("09:00");
+  const [deliveryTo, setDeliveryTo] = useState("18:00");
+  const [deliveryType, setDeliveryType] = useState("hour");
+
+  // Images
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
   const [bannerPreview, setBannerPreview] = useState<string | null>(null);
   const [logoFile, setLogoFile] = useState<File | null>(null);
@@ -39,8 +62,18 @@ export default function ShopSettingsPage() {
         setDescription(shopData.translation?.description || "");
         setAddress(shopData.translation?.address || "");
         setPhone(shopData.phone || "");
+        setTax(String(shopData.tax ?? ""));
+        setPercentage(String(shopData.percentage ?? ""));
+        setMinAmount(String(shopData.min_amount ?? ""));
+        setIsOpen(shopData.open !== false);
+        setIsVisible(shopData.visibility !== false);
         setLogoPreview(shopData.logo_img || null);
         setBannerPreview(shopData.background_img || null);
+        if (shopData.delivery_time) {
+          setDeliveryFrom(shopData.delivery_time.from || "09:00");
+          setDeliveryTo(shopData.delivery_time.to || "18:00");
+          setDeliveryType(shopData.delivery_time.type || "hour");
+        }
       }
     } catch (err: any) {
       error(err.message || "Failed to load shop");
@@ -69,43 +102,36 @@ export default function ShopSettingsPage() {
     }
   };
 
+  const uploadFile = async (file: File, type: string): Promise<string | null> => {
+    const formData = new FormData();
+    formData.append("image", file);
+    formData.append("type", type);
+    const uploadRes = await fetch(`${BASE_URL}v1/dashboard/galleries`, {
+      method: "POST",
+      headers: {
+        ...(getToken() ? { Authorization: getToken()! } : {}),
+      },
+      body: formData,
+    });
+    const uploadData = await uploadRes.json();
+    return uploadData?.data?.title || null;
+  };
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!shop) return;
     setSaving(true);
     try {
-      // Upload logo if changed
       let logoUrl = shop.logo_img;
       if (logoFile) {
-        const formData = new FormData();
-        formData.append("image", logoFile);
-        formData.append("type", "shops/logo");
-        const uploadRes = await fetch(`${BASE_URL}v1/dashboard/galleries`, {
-          method: "POST",
-          headers: { Authorization: (document.cookie.match(/token=([^;]+)/)?.[1] || "") },
-          body: formData,
-        });
-        const uploadData = await uploadRes.json();
-        if (uploadData?.data?.title) {
-          logoUrl = uploadData.data.title;
-        }
+        const url = await uploadFile(logoFile, "shops/logo");
+        if (url) logoUrl = url;
       }
 
-      // Upload banner if changed
       let bannerUrl = shop.background_img;
       if (bannerFile) {
-        const formData = new FormData();
-        formData.append("image", bannerFile);
-        formData.append("type", "shops/background");
-        const uploadRes = await fetch(`${BASE_URL}v1/dashboard/galleries`, {
-          method: "POST",
-          headers: { Authorization: (document.cookie.match(/token=([^;]+)/)?.[1] || "") },
-          body: formData,
-        });
-        const uploadData = await uploadRes.json();
-        if (uploadData?.data?.title) {
-          bannerUrl = uploadData.data.title;
-        }
+        const url = await uploadFile(bannerFile, "shops/background");
+        if (url) bannerUrl = url;
       }
 
       await shopService.update({
@@ -115,12 +141,22 @@ export default function ShopSettingsPage() {
         address: { en: address },
         logo_img: logoUrl,
         background_img: bannerUrl,
+        tax: tax ? parseFloat(tax) : undefined,
+        percentage: percentage ? parseFloat(percentage) : undefined,
+        min_amount: minAmount ? parseFloat(minAmount) : undefined,
+        open: isOpen,
+        visibility: isVisible,
+        delivery_time: {
+          from: deliveryFrom,
+          to: deliveryTo,
+          type: deliveryType,
+        },
       });
 
-      success("Shop profile updated");
+      success("Shop settings updated successfully");
       await loadShop();
     } catch (err: any) {
-      error(err.message || "Failed to update shop profile");
+      error(err.message || "Failed to update shop settings");
     } finally {
       setSaving(false);
     }
@@ -231,6 +267,105 @@ export default function ShopSettingsPage() {
                 onChange={(e) => setPhone(e.target.value)}
                 className="w-full px-3 py-2 rounded-xl border border-border-soft bg-surface focus:outline-none focus:border-primary"
               />
+            </div>
+          </div>
+
+          {/* Pricing & Tax */}
+          <div className="bg-white rounded-xl p-6 shadow-sm border border-border-soft space-y-4">
+            <h3 className="text-lg font-semibold mb-4">Pricing & Tax</h3>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-text-muted mb-2">Tax Rate (%)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={tax}
+                  onChange={(e) => setTax(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-border-soft bg-surface focus:outline-none focus:border-primary"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-text-muted mb-2">Commission (%)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={percentage}
+                  onChange={(e) => setPercentage(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-border-soft bg-surface focus:outline-none focus:border-primary"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-text-muted mb-2">Minimum Order Amount</label>
+              <input
+                type="number"
+                step="0.01"
+                value={minAmount}
+                onChange={(e) => setMinAmount(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-border-soft bg-surface focus:outline-none focus:border-primary"
+              />
+            </div>
+          </div>
+
+          {/* Status & Visibility */}
+          <div className="bg-white rounded-xl p-6 shadow-sm border border-border-soft space-y-4">
+            <h3 className="text-lg font-semibold mb-4">Status & Visibility</h3>
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium text-text-body">Shop Open</span>
+              <button
+                type="button"
+                onClick={() => setIsOpen(!isOpen)}
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${isOpen ? "bg-primary" : "bg-gray-300"}`}
+              >
+                <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${isOpen ? "translate-x-6" : "translate-x-1"}`} />
+              </button>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium text-text-body">Shop Visible</span>
+              <button
+                type="button"
+                onClick={() => setIsVisible(!isVisible)}
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${isVisible ? "bg-primary" : "bg-gray-300"}`}
+              >
+                <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${isVisible ? "translate-x-6" : "translate-x-1"}`} />
+              </button>
+            </div>
+          </div>
+
+          {/* Delivery Time */}
+          <div className="bg-white rounded-xl p-6 shadow-sm border border-border-soft space-y-4">
+            <h3 className="text-lg font-semibold mb-4">Delivery / Working Hours</h3>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-text-muted mb-2">From</label>
+                <input
+                  type="time"
+                  value={deliveryFrom}
+                  onChange={(e) => setDeliveryFrom(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-border-soft bg-surface focus:outline-none focus:border-primary"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-text-muted mb-2">To</label>
+                <input
+                  type="time"
+                  value={deliveryTo}
+                  onChange={(e) => setDeliveryTo(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-border-soft bg-surface focus:outline-none focus:border-primary"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-text-muted mb-2">Delivery Type</label>
+              <select
+                value={deliveryType}
+                onChange={(e) => setDeliveryType(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-border-soft bg-surface focus:outline-none focus:border-primary"
+              >
+                <option value="hour">Hourly</option>
+                <option value="day">Daily</option>
+                <option value="trip">Per Trip</option>
+              </select>
             </div>
           </div>
 

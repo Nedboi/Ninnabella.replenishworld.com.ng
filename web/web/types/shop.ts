@@ -36,6 +36,7 @@ export interface Shop {
   lat_long: Location;
   logo_img: string;
   min_price?: number;
+  min_amount?: number;
   open: boolean;
   percentage: number;
   service_min_price?: number;
@@ -137,7 +138,18 @@ export interface UpdateShopCredentials {
   status?: string;
   open?: boolean;
   visibility?: boolean;
+  tax?: number;
+  percentage?: number;
+  min_amount?: number;
+  delivery_type?: number;
   delivery_time?: { from: string; to: string; type: string };
+  delivery_time_from?: number;
+  delivery_time_to?: number;
+  delivery_time_type?: string;
+  tags?: number[];
+  lat_long?: { latitude: number; longitude: number };
+  email_statuses?: string[];
+  verify?: boolean;
 }
 
 export interface CreateShopBody
