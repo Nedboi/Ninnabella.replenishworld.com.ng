@@ -10,14 +10,22 @@ interface CustomRequestInit extends RequestInit {
   redirectOnError?: boolean;
 }
 
+const getToken = (): string | undefined => {
+  const token = getCookie("token") as string | undefined;
+  if (!token) return undefined;
+  return token.startsWith("Bearer ") ? token : `Bearer ${token}`;
+};
+
 const fetcher = async <T>(input: string | string[], init?: CustomRequestInit): Promise<T> => {
   const url = `${BASE_URL}${Array.isArray(input) ? input[0] : input}`;
+  const token = getToken();
+  const headers: Record<string, string> = {
+    ...(token ? { Authorization: token } : {}),
+    ...((init?.headers as Record<string, string>) || {}),
+  };
   const res = await fetch(url, {
     ...init,
-    headers: {
-      Authorization: getCookie("token") as string,
-      ...init?.headers,
-    },
+    headers,
   });
   if (!res.ok) {
     const errorResponse = (await res.json()) as ErrorResponse;

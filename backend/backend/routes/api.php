@@ -312,6 +312,10 @@ Route::group(['prefix' => 'v1', 'middleware' => ['block.ip']], function () {
         Route::put('{type}/{id}/transactions',  [Payment\TransactionController::class, 'updateStatus']);
     });
 
+    /* Public gallery upload (for seller registration before auth) */
+    Route::post('dashboard/galleries',                       [GalleryController::class, 'store']);
+    Route::post('dashboard/galleries/store-many',            [GalleryController::class, 'storeMany']);
+
     Route::group(['prefix' => 'dashboard', 'middleware' => ['sanctum.check']], function () {
 
         /* Galleries */
@@ -319,8 +323,6 @@ Route::group(['prefix' => 'v1', 'middleware' => ['block.ip']], function () {
         Route::get('/galleries/types',                  [GalleryController::class, 'types']);
         Route::get('/galleries/storage/files',          [GalleryController::class, 'getStorageFiles']);
         Route::post('/galleries/storage/files/delete',  [GalleryController::class, 'deleteStorageFile']);
-        Route::post('/galleries',                       [GalleryController::class, 'store']);
-        Route::post('/galleries/store-many',            [GalleryController::class, 'storeMany']);
 
         // Likes
         Route::post('like/store-many',          [LikeController::class, 'storeMany']);

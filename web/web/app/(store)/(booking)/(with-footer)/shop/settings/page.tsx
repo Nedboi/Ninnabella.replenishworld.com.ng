@@ -9,7 +9,9 @@ import { Button } from "@/components/button";
 import Link from "next/link";
 import Image from "next/image";
 import { error, success } from "@/components/alert";
-import { LoadingCard } from "@/components/loading";
+import { useUploadImage } from "@/hook/use-upload-image";
+import { BASE_URL } from "@/config/global";
+import { ImageTypes } from "@/types/global";
 
 export default function ShopSettingsPage() {
   const { t } = useTranslation();
@@ -77,8 +79,8 @@ export default function ShopSettingsPage() {
       if (logoFile) {
         const formData = new FormData();
         formData.append("image", logoFile);
-        formData.append("type", "shop_logo");
-        const uploadRes = await fetch("/api/v1/dashboard/galleries", {
+        formData.append("type", "shops/logo");
+        const uploadRes = await fetch(`${BASE_URL}v1/dashboard/galleries`, {
           method: "POST",
           headers: { Authorization: (document.cookie.match(/token=([^;]+)/)?.[1] || "") },
           body: formData,
@@ -94,8 +96,8 @@ export default function ShopSettingsPage() {
       if (bannerFile) {
         const formData = new FormData();
         formData.append("image", bannerFile);
-        formData.append("type", "shop_banner");
-        const uploadRes = await fetch("/api/v1/dashboard/galleries", {
+        formData.append("type", "shops/background");
+        const uploadRes = await fetch(`${BASE_URL}v1/dashboard/galleries`, {
           method: "POST",
           headers: { Authorization: (document.cookie.match(/token=([^;]+)/)?.[1] || "") },
           body: formData,
