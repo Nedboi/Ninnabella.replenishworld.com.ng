@@ -2,10 +2,13 @@ import { BASE_URL } from "@/config/global";
 import { getCookie } from "cookies-next";
 import { Story } from "@/types/story";
 
+const getToken = (): string | undefined => {
+  const token = getCookie("token") as string | undefined;
+  if (!token) return undefined;
+  return token.startsWith("Bearer ") ? token : `Bearer ${token}`;
+};
+
 export const vendorStoryService = {
-  /**
-   * Upload story files (images/videos) and returns file URLs
-   */
   uploadFiles: async (files: FileList | File[]): Promise<string[]> => {
     const formData = new FormData();
     Array.from(files).forEach((file, index) => {
@@ -15,7 +18,7 @@ export const vendorStoryService = {
     const res = await fetch(`${BASE_URL}v1/dashboard/seller/stories/upload`, {
       method: "POST",
       headers: {
-        Authorization: getCookie("token") as string,
+        ...(getToken() ? { Authorization: getToken()! } : {}),
       },
       body: formData,
     });
@@ -25,12 +28,9 @@ export const vendorStoryService = {
     }
 
     const data = await res.json();
-    return data.data || [];
+    return data?.data || [];
   },
 
-  /**
-   * Create a story with uploaded file URLs
-   */
   create: async (payload: {
     model_id: number;
     model_type: "shop" | "product" | "service";
@@ -40,7 +40,7 @@ export const vendorStoryService = {
     const res = await fetch(`${BASE_URL}v1/dashboard/seller/stories`, {
       method: "POST",
       headers: {
-        Authorization: getCookie("token") as string,
+        ...(getToken() ? { Authorization: getToken()! } : {}),
         "Content-Type": "application/json",
       },
       body: JSON.stringify(payload),
@@ -50,19 +50,17 @@ export const vendorStoryService = {
       throw new Error("Failed to create story");
     }
 
-    return res.json();
+    const data = await res.json();
+    return data?.data || data;
   },
 
-  /**
-   * Get all stories for the current seller's shop
-   */
   index: async (params?: Record<string, unknown>): Promise<Story[]> => {
     const query = new URLSearchParams(params as Record<string, string>).toString();
     const res = await fetch(
       `${BASE_URL}v1/dashboard/seller/stories${query ? `?${query}` : ""}`,
       {
         headers: {
-          Authorization: getCookie("token") as string,
+          ...(getToken() ? { Authorization: getToken()! } : {}),
         },
       },
     );
@@ -71,17 +69,15 @@ export const vendorStoryService = {
       throw new Error("Failed to fetch stories");
     }
 
-    return res.json();
+    const data = await res.json();
+    return data?.data || [];
   },
 
-  /**
-   * Delete a story by ID
-   */
   destroy: async (id: number): Promise<void> => {
     const res = await fetch(`${BASE_URL}v1/dashboard/seller/stories/delete`, {
       method: "DELETE",
       headers: {
-        Authorization: getCookie("token") as string,
+        ...(getToken() ? { Authorization: getToken()! } : {}),
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ ids: [id] }),

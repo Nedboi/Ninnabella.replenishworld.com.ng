@@ -522,8 +522,8 @@ Route::group(['prefix' => 'v1', 'middleware' => ['block.ip']], function () {
 
             /* Stories */
             Route::post('stories/upload',       [Master\StoryController::class, 'uploadFiles']);
-            Route::apiResource('stories',        Master\StoryController::class);
             Route::delete('stories/delete',     [Master\StoryController::class, 'destroy']);
+            Route::apiResource('stories',        Master\StoryController::class)->except(['destroy']);
 
             /* User Working Days */
             Route::apiResource('user-working-days', Master\UserWorkingDayController::class);
@@ -725,9 +725,8 @@ Route::group(['prefix' => 'v1', 'middleware' => ['block.ip']], function () {
 
             /* Stories */
             Route::post('stories/upload',       [Seller\StoryController::class, 'uploadFiles']);
-
-            Route::apiResource('stories',     Seller\StoryController::class);
             Route::delete('stories/delete',     [Seller\StoryController::class, 'destroy']);
+            Route::apiResource('stories',     Seller\StoryController::class)->except(['destroy']);
 
             /* Tags */
             Route::apiResource('tags',        Seller\TagController::class);
