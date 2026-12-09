@@ -62,8 +62,8 @@ export const FileUpload = ({
             inputRef.current.value = "";
           }
         },
-        onError: () => {
-          error(t("failed.to.upload"));
+        onError: (err: any) => {
+          error(err?.message || t("failed.to.upload"));
           // Reset the input value in case of error
           if (inputRef.current) {
             inputRef.current.value = "";

@@ -54,8 +54,8 @@ export const ImageUpload = ({
           onChange(res.data.title);
           setPreview(res.data.title);
         },
-        onError: () => {
-          error(t("failed.to.upload"));
+        onError: (err: any) => {
+          error(err?.message || t("failed.to.upload"));
         },
         onSettled: () => {
           if (setIsImageUploading) {
