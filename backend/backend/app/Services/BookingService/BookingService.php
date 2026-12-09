@@ -212,6 +212,16 @@ class BookingService extends CoreService
 
                 $this->sendAllBooking($models);
 
+                // Send WhatsApp notifications for new bookings
+                foreach ($models as $model) {
+                    try {
+                        (new \App\Services\WhatsappNotification\WhatsappNotificationService(new \App\Services\WhatsappService\WhatsappService()))
+                            ->sendBookingCreated($model);
+                    } catch (\Throwable $e) {
+                        \Illuminate\Support\Facades\Log::warning('WhatsApp booking notification failed: ' . $e->getMessage());
+                    }
+                }
+
                 return $models;
             });
 

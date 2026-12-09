@@ -482,7 +482,6 @@ trait Notification
     public function sendAllBooking(array $bookings): void
     {
         $this->bookingUserMaster($bookings);
-        $this->bookingUserMaster($bookings);
         $this->bookingSeller($bookings);
     }
 

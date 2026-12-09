@@ -91,7 +91,42 @@ class WhatsappTemplateRegistry
                 'description' => 'Notify buyer of vendor quotation',
             ],
 
-            // Vendor notifications
+            // Booking notifications
+            'staff_new_booking' => [
+                'meta_template_name' => 'staff_new_booking',
+                'category' => self::CATEGORY_TRANSACTIONAL,
+                'language' => 'en',
+                'variables' => ['booking_id', 'service_name', 'customer_name', 'booking_date', 'shop_name'],
+                'description' => 'Notify staff of a new booking assignment',
+            ],
+            'vendor_new_booking' => [
+                'meta_template_name' => 'vendor_new_booking',
+                'category' => self::CATEGORY_TRANSACTIONAL,
+                'language' => 'en',
+                'variables' => ['booking_id', 'service_name', 'customer_name', 'booking_date', 'staff_name'],
+                'description' => 'Notify shop owner of a new booking',
+            ],
+            'customer_booking_confirmation' => [
+                'meta_template_name' => 'customer_booking_confirmation',
+                'category' => self::CATEGORY_TRANSACTIONAL,
+                'language' => 'en',
+                'variables' => ['booking_id', 'service_name', 'staff_name', 'booking_date', 'shop_name'],
+                'description' => 'Confirm customer booking placement',
+            ],
+            'customer_booking_status_update' => [
+                'meta_template_name' => 'customer_booking_status_update',
+                'category' => self::CATEGORY_TRANSACTIONAL,
+                'language' => 'en',
+                'variables' => ['booking_id', 'status', 'service_name', 'shop_name'],
+                'description' => 'Notify customer of booking status change',
+            ],
+            'staff_booking_status_update' => [
+                'meta_template_name' => 'staff_booking_status_update',
+                'category' => self::CATEGORY_TRANSACTIONAL,
+                'language' => 'en',
+                'variables' => ['booking_id', 'status', 'service_name', 'customer_name'],
+                'description' => 'Notify staff of booking status change',
+            ],
             'vendor_new_message' => [
                 'meta_template_name' => 'vendor_new_message',
                 'category' => self::CATEGORY_TRANSACTIONAL,
@@ -180,3 +215,4 @@ class WhatsappTemplateRegistry
         ];
     }
 }
+

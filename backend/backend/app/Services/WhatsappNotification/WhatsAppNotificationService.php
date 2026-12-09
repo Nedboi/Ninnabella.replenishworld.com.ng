@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\WhatsappNotification;
 
+use App\Models\Booking;
 use App\Models\Order;
 use App\Models\PriceDropSubscription;
 use App\Models\Product;
@@ -156,6 +157,72 @@ class WhatsappNotificationService
                 ],
                 $order->shop->seller,
                 eventReference: "order_{$order->id}_vendor_new",
+            );
+        }
+
+        return $results;
+    }
+
+    public function sendBookingCreated(Booking $booking): array
+    {
+        $booking->load(['user', 'master', 'serviceMaster.service.translation', 'serviceMaster.shop.seller', 'serviceMaster.shop.translation']);
+
+        $results = [];
+
+        $serviceName = $booking->serviceMaster?->service?->translation?->title ?? "Service #{$booking->service_master_id}";
+        $customerName = $booking->user?->firstname . ' ' . $booking->user?->lastname;
+        $staffName = $booking->master?->firstname . ' ' . $booking->master?->lastname;
+        $shopName = $booking->serviceMaster?->shop?->translation?->title ?? $booking->serviceMaster?->shop?->id;
+        $bookingDate = $booking->start_date ?? '';
+
+        // Notify staff (master)
+        if ($booking->master) {
+            $results['staff'] = $this->send(
+                'staff_new_booking',
+                'staff_new_booking',
+                [
+                    $booking->id,
+                    $serviceName,
+                    $customerName,
+                    $bookingDate,
+                    $shopName,
+                ],
+                $booking->master,
+                eventReference: "booking_{$booking->id}_staff_new",
+            );
+        }
+
+        // Notify shop owner (seller)
+        if ($booking->serviceMaster?->shop?->seller) {
+            $results['vendor'] = $this->send(
+                'vendor_new_booking',
+                'vendor_new_booking',
+                [
+                    $booking->id,
+                    $serviceName,
+                    $customerName,
+                    $bookingDate,
+                    $staffName,
+                ],
+                $booking->serviceMaster->shop->seller,
+                eventReference: "booking_{$booking->id}_vendor_new",
+            );
+        }
+
+        // Notify customer
+        if ($booking->user) {
+            $results['customer'] = $this->send(
+                'customer_booking_confirmation',
+                'customer_booking_confirmation',
+                [
+                    $booking->id,
+                    $serviceName,
+                    $staffName,
+                    $bookingDate,
+                    $shopName,
+                ],
+                $booking->user,
+                eventReference: "booking_{$booking->id}_customer_confirmation",
             );
         }
 
