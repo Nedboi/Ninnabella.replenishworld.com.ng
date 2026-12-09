@@ -6,8 +6,12 @@ import { useTranslation } from "react-i18next";
 import { useSettings } from "@/hook/use-settings";
 import { providerServiceService } from "@/services/service";
 import { categoryService } from "@/services/category";
+import { invitationService } from "@/services/invitation";
+import { serviceMasterService } from "@/services/service-master";
+import { userService } from "@/services/user";
 import { Service } from "@/types/service";
 import { Category } from "@/types/category";
+import { Invitation } from "@/types/invitation";
 import Link from "next/link";
 
 const DELIVERY_OPTIONS = [
@@ -22,6 +26,8 @@ export const ProviderServicesPage = () => {
   const { language } = useSettings();
   const [services, setServices] = useState<Service[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
+  const [staff, setStaff] = useState<Invitation[]>([]);
+  const [selectedStaff, setSelectedStaff] = useState<number[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<Service | null>(null);
   const [form, setForm] = useState({
@@ -43,7 +49,18 @@ export const ProviderServicesPage = () => {
   useEffect(() => {
     loadServices();
     loadCategories();
+    loadStaff();
   }, [language?.locale]);
+
+  async function loadStaff() {
+    try {
+      const res = await invitationService.listShopInvites({ perPage: 50 });
+      const accepted = (res?.data || []).filter((inv: Invitation) => inv.status === "accepted");
+      setStaff(accepted);
+    } catch (e) {
+      setStaff([]);
+    }
+  }
 
   async function loadCategories() {
     try {
@@ -75,6 +92,7 @@ export const ProviderServicesPage = () => {
 
   function openCreate() {
     setEditing(null);
+    setSelectedStaff([]);
     setForm({
       category_id: "",
       title: "",
@@ -94,6 +112,7 @@ export const ProviderServicesPage = () => {
 
   function openEdit(service: Service) {
     setEditing(service);
+    setSelectedStaff(service.service_masters?.map((sm: any) => sm.master_id) || []);
     setForm({
       category_id: String(service.category_id || ""),
       title: service.translation?.title || "",
@@ -113,6 +132,7 @@ export const ProviderServicesPage = () => {
 
   async function saveService() {
     try {
+      let serviceId: number;
       if (editing) {
         await providerServiceService.update(editing.id, {
           ...form,
@@ -121,16 +141,61 @@ export const ProviderServicesPage = () => {
           interval: parseInt(form.interval) || 60,
           delivery_location: form.delivery_location,
         });
+        serviceId = editing.id;
       } else {
-        await providerServiceService.create({
+        const res = await providerServiceService.create({
           ...form,
           price: parseFloat(form.price) || 0,
           promotional_price: form.promotional_price ? parseFloat(form.promotional_price) : null,
           interval: parseInt(form.interval) || 60,
           delivery_location: form.delivery_location,
         });
+        serviceId = (res as any)?.data?.id || (res as any)?.id;
       }
+
+      // Tag/untag staff to this service via service-masters
+      if (serviceId && staff.length > 0) {
+        const existingSMs = await serviceMasterService.list({ service_id: serviceId, perPage: 50 });
+        const existingList = (existingSMs as any)?.data || [];
+        const existingMasterIds = existingList.map((sm: any) => sm.master_id);
+
+        // Remove untagged staff
+        for (const sm of existingList) {
+          if (!selectedStaff.includes(sm.master_id)) {
+            try {
+              await serviceMasterService.delete(sm.id);
+            } catch (e) {
+              // ignore
+            }
+          }
+        }
+
+        // Add newly tagged staff
+        const shopId = (await userService.profile())?.data?.shop?.id;
+        if (shopId) {
+          for (const masterId of selectedStaff) {
+            if (!existingMasterIds.includes(masterId)) {
+              try {
+                await serviceMasterService.create({
+                  service_id: serviceId,
+                  master_id: masterId,
+                  shop_id: shopId,
+                  price: parseFloat(form.price) || 0,
+                  interval: parseInt(form.interval) || 60,
+                  active: true,
+                  type: form.type,
+                  gender: parseInt(form.gender) || 3,
+                });
+              } catch (e) {
+                // ignore duplicates
+              }
+            }
+          }
+        }
+      }
+
       setEditing(null);
+      setSelectedStaff([]);
       loadServices();
     } catch (e) {
       // Error handled by fetcher
@@ -234,6 +299,22 @@ export const ProviderServicesPage = () => {
                   <span>•</span>
                   <span>{s.type === "offline_in" ? t("at.studio") : t("at.location")}</span>
                 </div>
+                {s.service_masters && s.service_masters.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mb-3">
+                    {s.service_masters.map((sm: any) => {
+                      const staffMember = staff.find((inv) => inv.user?.id === sm.master_id);
+                      return (
+                        <span
+                          key={sm.id || sm.master_id}
+                          className="text-[10px] px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium"
+                        >
+                          {staffMember?.user?.firstname || `Staff #${sm.master_id}`}
+                          {staffMember?.designation ? ` (${staffMember.designation.replace(/_/g, " ").replace(/\b\w/g, (c: string) => c.toUpperCase())})` : ""}
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
                 <div className="flex gap-2">
                   <Button
                     size="small"
@@ -353,6 +434,38 @@ export const ProviderServicesPage = () => {
                   />
                 </div>
               </div>
+              {staff.length > 0 && (
+                <div className="col-span-2">
+                  <label className="block text-xs font-medium text-text-muted mb-1">
+                    Assign Staff
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {staff.map((inv) => {
+                      const userId = inv.user?.id;
+                      const isSelected = userId ? selectedStaff.includes(userId) : false;
+                      return (
+                        <button
+                          key={inv.id}
+                          type="button"
+                          onClick={() => {
+                            if (!userId) return;
+                            setSelectedStaff((prev) =>
+                              isSelected ? prev.filter((id) => id !== userId) : [...prev, userId]
+                            );
+                          }}
+                          className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${isSelected ? "bg-primary text-white border-primary" : "bg-surface text-text-body border-border-soft hover:border-primary"}`}
+                        >
+                          {inv.user?.firstname} {inv.user?.lastname}
+                          {inv.designation ? ` (${inv.designation.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())})` : ""}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="text-[10px] text-text-muted mt-1">
+                    Click to assign staff to this service
+                  </p>
+                </div>
+              )}
               <div>
                 <label className="block text-xs font-medium text-text-muted mb-1">
                   {t("service.duration")}

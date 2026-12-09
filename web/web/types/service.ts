@@ -59,6 +59,7 @@ export interface Service {
   total_price: number;
   service_extras: ServiceExtras[] | [];
   service_faqs: ServiceFAQ[];
+  service_masters?: { master_id: number; id: number }[];
 }
 
 export interface MassageType {
