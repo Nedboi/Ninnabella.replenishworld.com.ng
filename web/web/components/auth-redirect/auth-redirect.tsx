@@ -11,10 +11,11 @@ export const AuthRedirect = () => {
   useEffect(() => {
     if (user?.provider_type) {
       const providerRoutes: Record<string, string> = {
-        spa_owner: "/provider/spa",
+        spa_owner: "/shop/dashboard",
         spa_masseuse: "/provider/masseuse",
         independent_masseuse: "/provider/masseuse",
         taxi_driver: "/provider/taxi",
+        agent: "/provider/agent",
       };
       const route = providerRoutes[user.provider_type];
       if (route && typeof window !== "undefined") {
