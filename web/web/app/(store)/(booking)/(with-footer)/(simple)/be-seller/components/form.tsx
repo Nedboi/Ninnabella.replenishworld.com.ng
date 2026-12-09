@@ -126,7 +126,7 @@ const BecomeSellerForm = () => {
               <h5 className="text-lg font-medium">{t("upload.images")}</h5>
               <div className="flex items-center gap-4">
                 <ImageUpload
-                  onChange={(value) => setValue("logo_image", value)}
+                  onChange={(value) => setValue("logo_image", value, { shouldValidate: true })}
                   type={ImageTypes.SHOP_LOGO}
                 >
                   {({ handleClick, preview, isLoading, handleDelete }) => (
@@ -171,7 +171,7 @@ const BecomeSellerForm = () => {
                   )}
                 </ImageUpload>
                 <ImageUpload
-                  onChange={(value) => setValue("bg_image", value)}
+                  onChange={(value) => setValue("bg_image", value, { shouldValidate: true })}
                   type={ImageTypes.SHOP_BG}
                 >
                   {({ handleClick, preview, isLoading, handleDelete }) => (
@@ -202,9 +202,9 @@ const BecomeSellerForm = () => {
                           </IconButton>
                         </div>
                       )}
-                      {!!errors?.logo_image && (
-                        <p role="alert" className="text-sm text-red mt-1">
-                          {t(errors.logo_image.message || "")}
+                      {!!errors?.bg_image && (
+                        <p role='alert' className='text-sm text-red mt-1'>
+                          {t(errors.bg_image.message || '')}
                         </p>
                       )}
                     </div>
@@ -216,7 +216,7 @@ const BecomeSellerForm = () => {
               <h5 className="text-lg font-medium">{t("upload.documents.for.verification")}</h5>
               <FileUpload
                 fileList={getValues("documents") || []}
-                onChange={(value) => setValue("documents", value)}
+                onChange={(value) => setValue("documents", value, { shouldValidate: true })}
               >
                 {({ handleClick, isLoading, handleDelete, preview }) => (
                   <div className="relative group flex-1 w-full h-full flex flex-col">
