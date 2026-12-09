@@ -610,10 +610,10 @@ Route::group(['prefix' => 'v1', 'middleware' => ['block.ip']], function () {
             /* Property Group & Value */
             Route::get('property/groups/types',     [Seller\PropertyGroupController::class, 'typeList']);
 
-            Route::apiResource('property/groups', Seller\PropertyGroupController::class);
+            Route::apiResource('property/groups', Seller\PropertyGroupController::class)->names('property.groups');
             Route::delete('property/groups/delete', [Seller\PropertyGroupController::class, 'destroy']);
 
-            Route::apiResource('property/values', Seller\PropertyValueController::class);
+            Route::apiResource('property/values', Seller\PropertyValueController::class)->names('property.values');
             Route::delete('property/values/delete', [Seller\PropertyValueController::class, 'destroy']);
 
             /* Units */
@@ -1033,11 +1033,11 @@ Route::group(['prefix' => 'v1', 'middleware' => ['block.ip']], function () {
 
             /* Property Group & Value */
             Route::get('property/groups/types',         [Admin\PropertyGroupController::class, 'typeList']);
-            Route::apiResource('property/groups', Admin\PropertyGroupController::class);
-            Route::delete('property/groups/delete',     [Admin\PropertyGroupController::class, 'destroy']);
+            Route::apiResource('property/groups', Admin\PropertyGroupController::class)->names('property.groups');
+            Route::delete('property/groups/delete', [Admin\PropertyGroupController::class, 'destroy']);
             Route::post('property/groups/{id}/active',  [Admin\PropertyGroupController::class, 'changeActive']);
 
-            Route::apiResource('property/values', Admin\PropertyValueController::class);
+            Route::apiResource('property/values', Admin\PropertyValueController::class)->names('property.values');
             Route::delete('property/values/delete',     [Admin\PropertyValueController::class, 'destroy']);
             Route::post('property/values/{id}/active',  [Admin\PropertyValueController::class, 'changeActive']);
 
