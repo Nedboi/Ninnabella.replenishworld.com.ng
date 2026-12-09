@@ -45,6 +45,8 @@ class ServiceResource extends JsonResource
             'status'            => $this->when($this->status,               $this->status),
             'status_note'       => $this->when($this->status_note,          $this->status_note),
             'price'             => $this->when($this->rate_price,           $this->rate_price),
+            'promotional_price' => $this->when($this->promotional_price,    $this->promotional_price),
+            'pricing_unit'      => $this->when($this->pricing_unit,         $this->pricing_unit),
             'total_price'       => $this->when($this->rate_total_price,     $this->rate_total_price),
             'min_price'         => $minPrice,
             'interval'          => $this->when($this->interval,             $this->interval),
@@ -53,7 +55,9 @@ class ServiceResource extends JsonResource
             'commission_fee'    => $this->when($this->rate_commission_fee,  $this->rate_commission_fee),
             'img'               => $this->when($this->img,                  $this->img),
             'data'              => $this->when($this->data,                 $this->data),
+            'delivery_location' => $this->when($this->data,                 data_get($this->data, 'delivery_location', [])),
             'gender'            => $this->when($this->gender,               $this->gender),
+            'active'            => $this->status === 'accepted',
             'created_at'        => $this->when($this->created_at,  $this->created_at?->format('Y-m-d H:i:s') . 'Z'),
             'updated_at'        => $this->when($this->updated_at,  $this->updated_at?->format('Y-m-d H:i:s') . 'Z'),
 

@@ -156,8 +156,8 @@ class ProviderController extends ProviderBaseController
             'delivery_location.*' => 'in:studio,branch,home,hotel',
             'equipment'           => 'nullable|string',
             'gender'              => 'nullable|integer|in:1,2,3',
-            'active'              => 'sometimes|boolean',
             'img'                 => 'nullable|string',
+            'pricing_unit'        => 'nullable|string|in:fixed,hourly',
         ]);
 
         try {
@@ -181,6 +181,7 @@ class ProviderController extends ProviderBaseController
                     'delivery_location' => $validated['delivery_location'] ?? [],
                 ]),
                 'gender'           => $validated['gender'] ?? Service::ALL_GENDERS,
+                'pricing_unit'     => $validated['pricing_unit'] ?? 'fixed',
             ]);
 
             // Create translation
@@ -257,11 +258,12 @@ class ProviderController extends ProviderBaseController
             'gender'              => 'sometimes|nullable|integer|in:1,2,3',
             'active'              => 'sometimes|boolean',
             'img'                 => 'nullable|string',
+            'pricing_unit'        => 'nullable|string|in:fixed,hourly',
         ]);
 
         try {
             $updateData = [];
-            $fields = ['category_id', 'type', 'status', 'price', 'promotional_price', 'interval', 'img', 'equipment', 'gender', 'active'];
+            $fields = ['category_id', 'type', 'status', 'price', 'promotional_price', 'interval', 'img', 'equipment', 'gender', 'pricing_unit'];
             foreach ($fields as $field) {
                 if (array_key_exists($field, $validated)) {
                     $updateData[$field] = $validated[$field];
@@ -351,3 +353,5 @@ class ProviderController extends ProviderBaseController
         );
     }
 }
+
+
