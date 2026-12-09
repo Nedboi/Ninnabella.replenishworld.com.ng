@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import firebaseApp from "@/lib/firebase";
-import { deleteCookie, hasCookie } from "cookies-next";
+import { deleteCookie, hasCookie, getCookie } from "cookies-next";
 import useUserStore from "@/global-store/user";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useSearchHistoryStore from "@/global-store/search-history";
@@ -42,17 +42,13 @@ export const useAuth = () => {
   };
   const logOut = async () => {
     router.replace("/");
-    if (fcmToken) {
-      serverLogout(
-        { token: fcmToken },
-        {
-          onSuccess: async () => {
-            router.replace("/");
-            await handleLogoutLocal();
-          },
-        }
-      );
-      return;
+    const token = getCookie("token");
+    if (token) {
+      try {
+        await authService.logout({ token: token as string });
+      } catch {
+        // Continue with local logout even if backend call fails
+      }
     }
     await handleLogoutLocal();
   };

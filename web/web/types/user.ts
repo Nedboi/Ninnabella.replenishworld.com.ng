@@ -1,3 +1,4 @@
+import { Currency } from "@/types/global";
 import { Address } from "@/types/address";
 import { Shop } from "./shop";
 import { Transaction as MoneyTransaction } from "./order";
@@ -60,6 +61,8 @@ export interface UserDetail extends IUser {
   referral_from_topup_price?: number;
   referral_from_topup_count?: number;
   my_referral?: string;
+  currency?: Currency;
+  currency_id?: number;
 }
 
 export interface SignInCredentials {

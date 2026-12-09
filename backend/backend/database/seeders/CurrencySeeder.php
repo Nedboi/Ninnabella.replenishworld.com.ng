@@ -20,13 +20,41 @@ class CurrencySeeder extends Seeder
     {
         $currencies = [
             [
+                'id' => 1,
+                'symbol' => '₦',
+                'title' => 'NGN',
+                'rate' => 1.0,
+                'position' => 'before',
+                'default' => 1,
+                'active' => 1,
+            ],
+            [
                 'id' => 2,
                 'symbol' => '$',
                 'title' => 'USD',
                 'rate' => 1.0,
-                'default' => 1,
+                'position' => 'before',
+                'default' => 0,
                 'active' => 1,
-            ]
+            ],
+            [
+                'id' => 3,
+                'symbol' => '£',
+                'title' => 'GBP',
+                'rate' => 1.0,
+                'position' => 'before',
+                'default' => 0,
+                'active' => 1,
+            ],
+            [
+                'id' => 4,
+                'symbol' => '€',
+                'title' => 'EUR',
+                'rate' => 1.0,
+                'position' => 'before',
+                'default' => 0,
+                'active' => 1,
+            ],
         ];
 
         foreach ($currencies as $currency) {

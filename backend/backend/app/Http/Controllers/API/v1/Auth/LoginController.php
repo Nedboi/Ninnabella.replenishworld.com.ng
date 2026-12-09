@@ -63,7 +63,7 @@ class LoginController extends Controller
         }
 
         $token = $user->createToken('api_token')->plainTextToken;
-        $user->load('shop');
+        $user->load('shop', 'currency');
 
         $redirectUrl = match ($user->provider_type) {
             User::PROVIDER_SPA_OWNER => '/shop/dashboard',
@@ -159,6 +159,12 @@ class LoginController extends Controller
 
     public function logout()
     {
+        $user = auth('sanctum')->user();
+
+        if ($user) {
+            $user->tokens()->delete();
+        }
+
         return $this->successResponse('Logged out', []);
     }
 

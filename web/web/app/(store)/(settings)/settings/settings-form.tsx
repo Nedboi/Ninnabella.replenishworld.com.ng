@@ -17,6 +17,7 @@ import NetworkError from "@/utils/network-error";
 import useUserStore from "@/global-store/user";
 import { Select } from "@/components/select";
 import { useSettings } from "@/hook/use-settings";
+import { useAuth } from "@/hook/use-auth";
 
 interface SettingsFormProps {
   languages?: Language[];
@@ -32,6 +33,7 @@ const SettingsForm = ({ languages, currencies }: SettingsFormProps) => {
   const [mounted, setMounted] = useState(false);
   const { updateSelectedCurrency, updateSelectedLanguage } = useSettingsStore();
   const { currency: selectedCurrency, language: selectedLanguage } = useSettings();
+  const { logOut } = useAuth();
   const { data: profile } = useQuery(["profile"], () => userService.profile(), { enabled: !!user });
   const { mutate: updateNotificationSettings } = useMutation({
     mutationFn: (body: NotificationUpdateBody) => userService.updateNotificationSettings(body),
@@ -165,6 +167,14 @@ const SettingsForm = ({ languages, currencies }: SettingsFormProps) => {
             offText="off"
           />
         </div>
+      )}
+      {user && (
+        <button
+          onClick={() => logOut()}
+          className="w-full py-3 px-4 rounded-xl border border-red-200 bg-red-50 text-red-600 font-medium text-sm hover:bg-red-100 transition-colors"
+        >
+          {t("logout")}
+        </button>
       )}
     </div>
   );
