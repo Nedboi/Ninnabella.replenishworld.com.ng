@@ -29,6 +29,8 @@ const fetcher = async <T>(input: string | string[], init?: CustomRequestInit): P
   });
   if (!res.ok) {
     const errorResponse = (await res.json()) as ErrorResponse;
+    // eslint-disable-next-line no-console
+    console.error("[NinnaBella API] " + res.status + " " + url, errorResponse);
     // eslint-disable-next-line
     let errorMessage = errorResponse.message;
     if (errorResponse?.params) {

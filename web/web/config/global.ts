@@ -1,5 +1,24 @@
-export const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+const PRODUCTION_API_URL = "https://backend.replenishworld.com.ng/api/";
+
+/**
+ * Normalize the API base URL so it always ends with a single trailing slash.
+ * Service calls append "v1/..." without a leading slash, so the trailing slash
+ * is required. Falls back to production when the env var is missing or still
+ * points at localhost (prevents dev URLs leaking into a production bundle).
+ */
+const resolveBaseUrl = (): string => {
+  const raw = (process.env.NEXT_PUBLIC_BASE_URL || "").trim();
+  const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?/i.test(raw);
+  const base = !raw || isLocal ? PRODUCTION_API_URL : raw;
+  return base.endsWith("/") ? base : `${base}/`;
+};
+
+export const BASE_URL = resolveBaseUrl();
 export const DEFAULT_TOKEN_TYPE = process.env.NEXT_PUBLIC_DEFAULT_TOKEN_TYPE;
+
+export const GOOGLE_CLIENT_ID =
+  process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ||
+  "608661241361-ldpjrgr9n3deh6iddd1el88ghjj2kolv.apps.googleusercontent.com";
 
 const envLocation = process.env.NEXT_PUBLIC_DEFAULT_LOCATION?.split(",");
 export const defaultLocation = envLocation

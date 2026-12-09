@@ -4,6 +4,8 @@
 !.env.example
 *.env
 !.env.example
+# Frontend production env holds ONLY public NEXT_PUBLIC_* values (no secrets).
+!web/web/.env.production
 
 # ===== Regenerable dependency/build folders =====
 node_modules/

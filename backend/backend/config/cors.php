@@ -20,6 +20,8 @@ return [
     'allowed_methods' => ['*'],
 
     'allowed_origins' => [
+        'https://ninnaabellaapp.com.ng',
+        'https://www.ninnaabellaapp.com.ng',
         'https://ninnabellaapp.com.ng',
         'https://www.ninnabellaapp.com.ng',
         'http://localhost:3000',

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { setCookie } from "cookies-next";
 import { userActionOutsideOfComponent } from "@/global-store/user";
-import { BASE_URL } from "@/config/global";
+import { BASE_URL, GOOGLE_CLIENT_ID } from "@/config/global";
 
 declare global {
   interface Window {
@@ -46,7 +46,7 @@ export const GoogleSignInButton = () => {
   };
 
   useEffect(() => {
-    const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+    const clientId = GOOGLE_CLIENT_ID;
     if (!clientId) return;
 
     const init = () => {
