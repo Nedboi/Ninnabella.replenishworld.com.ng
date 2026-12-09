@@ -163,8 +163,22 @@ export const StaffManagement = () => {
         {/* Invite Staff Modal */}
         {inviteModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
-            <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-xl">
-              <h2 className="text-head-md font-serif font-bold text-text-heading mb-4">
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-xl relative">
+            <button
+              onClick={() => {
+                setInviteModalOpen(false);
+                setSelectedUser(null);
+                setSelectedDesignation(null);
+                setSelectedProfession(null);
+              }}
+              className="absolute top-4 right-4 text-text-muted hover:text-text-heading transition-colors"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+            <h2 className="text-head-md font-serif font-bold text-text-heading mb-4 pr-8">
                 {t("staff.invite_staff")}
               </h2>
               <div className="space-y-4">

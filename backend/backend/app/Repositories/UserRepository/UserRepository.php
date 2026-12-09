@@ -348,19 +348,20 @@ class UserRepository extends CoreRepository
             $column = Schema::hasColumn('users', $column) ? $column : 'id';
         }
 
-        return $this->model()
-            ->filter($filter)
-            ->whereHas('wallet')
-            ->select([
-                'id',
-                'uuid',
-                'firstname',
-                'lastname',
-                'img',
-            ])
-            ->where('id', '!=', auth('sanctum')->id())
-            ->orderBy($column, $filter['sort'] ?? 'desc')
-            ->paginate($filter['perPage'] ?? 10);
+    return $this->model()
+        ->filter($filter)
+        ->select([
+            'id',
+            'uuid',
+            'firstname',
+            'lastname',
+            'img',
+            'email',
+            'phone',
+        ])
+        ->where('id', '!=', auth('sanctum')->id())
+        ->orderBy($column, $filter['sort'] ?? 'desc')
+        ->paginate($filter['perPage'] ?? 10);
     }
 
     /**
