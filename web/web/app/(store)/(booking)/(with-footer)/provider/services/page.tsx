@@ -30,6 +30,7 @@ export const ProviderServicesPage = () => {
   const [selectedStaff, setSelectedStaff] = useState<number[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<Service | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState({
     category_id: "",
     title: "",
@@ -101,6 +102,7 @@ export const ProviderServicesPage = () => {
 
   function openCreate() {
     setEditing(null);
+    setModalOpen(true);
     setSelectedStaff([]);
     setForm({
       category_id: "",
@@ -121,6 +123,7 @@ export const ProviderServicesPage = () => {
 
   function openEdit(service: Service) {
     setEditing(service);
+    setModalOpen(true);
     setSelectedStaff(service.service_masters?.map((sm: any) => sm.master_id) || []);
     setForm({
       category_id: String(service.category_id || ""),
@@ -204,6 +207,7 @@ export const ProviderServicesPage = () => {
       }
 
       setEditing(null);
+      setModalOpen(false);
       setSelectedStaff([]);
       loadServices();
     } catch (e) {
@@ -348,18 +352,27 @@ export const ProviderServicesPage = () => {
         )}
       </section>
 
-      {editing && (
+      {modalOpen && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
           <div
             className="fixed inset-0 bg-black/40 backdrop-blur-sm"
-            onClick={() => setEditing(null)}
+            onClick={() => {
+              setEditing(null);
+              setModalOpen(false);
+            }}
           />
           <div className="relative bg-white dark:bg-dark rounded-2xl p-6 max-w-md w-full max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-base font-semibold text-text-heading">
                 {editing ? t("edit.service") : t("add.service")}
               </h2>
-              <button className="text-text-muted" onClick={() => setEditing(null)}>
+              <button
+                className="text-text-muted"
+                onClick={() => {
+                  setEditing(null);
+                  setModalOpen(false);
+                }}
+              >
                 <svg
                   width="20"
                   height="20"
@@ -549,7 +562,10 @@ export const ProviderServicesPage = () => {
                   size="small"
                   color="gray"
                   className="flex-1 h-10 px-4 text-xs font-semibold"
-                  onClick={() => setEditing(null)}
+                  onClick={() => {
+                    setEditing(null);
+                    setModalOpen(false);
+                  }}
                 >
                   {t("cancel")}
                 </Button>
