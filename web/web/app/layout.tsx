@@ -13,6 +13,7 @@ import { cityService, countryService } from "@/services/country";
 import { LanguageSelect } from "@/components/language-select";
 import { CurrencySelect } from "@/components/currency-select";
 import ThemeProvider from "./theme-provider";
+import { PwaInstallBanner } from "@/components/pwa-install-banner/pwa-install-banner";
 import Providers from "./providers";
 
 // Render at request time (server-rendered) so build doesn't need the backend.
@@ -117,6 +118,7 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
             defaultCountry={defaultCountry}
           >
             {children}
+            <PwaInstallBanner />
             <CountrySelect settings={parsedSettings} />
             <LanguageSelect />
             <CurrencySelect />

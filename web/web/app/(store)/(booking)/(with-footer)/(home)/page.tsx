@@ -18,7 +18,7 @@ import { MasseusesCarousel } from "./components/masseuses-carousel";
 import { TrendingRides } from "./components/trending-rides";
 import { ShortletsCarousel } from "./components/shortlets-carousel/shortlets-carousel";
 import { BecomeProvider } from "./components/become-provider/become-provider";
-import { PwaInstallBanner } from "@/components/pwa-install-banner/pwa-install-banner";
+
 
 const HomePage = async () => {
   const lang = cookies().get("lang")?.value || "en";
@@ -110,8 +110,7 @@ const HomePage = async () => {
       {/* Spacer so the fixed bottom nav never covers the last section */}
       <div className="h-24 md:hidden" />
 
-      {/* PWA install banner (shows once) */}
-      <PwaInstallBanner />
+      {/* PWA install banner is mounted globally in the root layout */}
 
       {/* 8. Bottom navigation (mobile) */}
       <BottomNavigation className="md:hidden" />

@@ -1,6 +1,6 @@
 // Minimal service worker for PWA installability.
 // Caches the app shell; network-first for navigations, cache-first for assets.
-const CACHE = "ninnabella-v2";
+const CACHE = "ninnabella-v3";
 const SHELL = ["/", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
