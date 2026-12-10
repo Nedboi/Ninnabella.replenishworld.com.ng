@@ -11,7 +11,7 @@ import { buildUrlQueryParams } from "@/utils/build-url-query-params";
 export const authService = {
   socialLogin: async (body: SocialLoginCredentials) =>
     fetcher.post<DefaultResponse<SignInResponse>>(
-      buildUrlQueryParams(`v1/auth/${body.type}/callback`, body.data)
+      buildUrlQueryParams(`v1/auth/${body.type}`, body.data)
     ),
   login: async (body: SignInCredentials) =>
     fetcher.post<DefaultResponse<SignInResponse>>("v1/auth/login", { body }),

@@ -19,7 +19,7 @@ export const StoryBubbleUi1 = ({ stories, isPost, storyIndex }: StoryBubbleProps
     });
   };
 
-  const isVideo = getStoryType(stories?.[0]?.url ?? "") === "video";
+  const isVideo = getStoryType(stories?.[0]?.file_urls?.[0] || stories?.[0]?.url || "") === "video";
 
   return (
     <button
@@ -49,7 +49,7 @@ export const StoryBubbleUi1 = ({ stories, isPost, storyIndex }: StoryBubbleProps
         </div>
       </div>
       <Image
-        src={stories?.[0].url}
+        src={stories?.[0].file_urls?.[0] || stories?.[0].url || ""}
         alt={stories?.[0].product_title || ""}
         fill
         className="w-full h-full object-cover"

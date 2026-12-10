@@ -27,7 +27,7 @@ export const StoryBubble = ({
     });
   };
 
-  const isVideo = getStoryType(stories?.[0]?.url ?? "") === "video";
+  const isVideo = getStoryType(stories?.[0]?.file_urls?.[0] || stories?.[0]?.url || "") === "video";
 
   return (
     <button

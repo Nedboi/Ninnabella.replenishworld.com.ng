@@ -15,7 +15,7 @@ interface StoryHeaderProps {
 dayjs.extend(relativeTime);
 
 export const StoryHeader = ({ story, onClose }: StoryHeaderProps) => {
-  const isVideo = getStoryType(story.url) === "video";
+  const isVideo = getStoryType(story.file_urls?.[0] || story.url || "") === "video";
 
   return (
     <div className="p-2 absolute top-4 left-0 z-10 w-full">

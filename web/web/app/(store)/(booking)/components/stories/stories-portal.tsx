@@ -44,8 +44,8 @@ export const StoryPortal = ({ stories }: { stories?: Story[][] }) => {
             }}
             watchSlidesProgress
           >
-            {stories?.map((storiesItem) => (
-              <SwiperSlide className="h-full" key={storiesItem[0].url}>
+            {stories?.map((storiesItem, idx) => (
+              <SwiperSlide className="h-full" key={storiesItem[0].file_urls?.[0] || storiesItem[0].url || idx}>
                 {({ isActive }) =>
                   isActive &&
                   storiesItem[state.sub] &&
