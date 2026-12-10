@@ -6,6 +6,7 @@ import { StatCard } from "@/components/design-system/stat-card";
 import { providerService } from "@/services/provider";
 import { providerServiceService } from "@/services/service";
 import { useSettings } from "@/hook/use-settings";
+import { useAuth } from "@/hook/use-auth";
 import { error } from "@/components/alert";
 import Image from "next/image";
 import Link from "next/link";
@@ -87,6 +88,7 @@ const iconCards = [
 export const ShopDashboard = () => {
   const { t } = useTranslation();
   const { language } = useSettings();
+  const { logOut } = useAuth();
   const [stats, setStats] = useState<Record<string, unknown>>({});
   const [profile, setProfile] = useState<ShopProfile | null>(null);
   const [services, setServices] = useState<any[]>([]);
@@ -175,6 +177,20 @@ export const ShopDashboard = () => {
               </svg>
               <span>{t("add.story")}</span>
             </Link>
+            <button
+              type="button"
+              onClick={() => logOut()}
+              title={t("logout")}
+              aria-label={t("logout")}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-red-200 text-red-600 bg-red-50 text-xs font-medium hover:bg-red-100 transition-colors"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              <span className="hidden sm:inline">{t("logout")}</span>
+            </button>
             {shop?.logo && (
               <Image src={shop.logo} alt={shop?.translation?.title || "Shop"} width={40} height={40} className="rounded-full object-cover border-2 border-white" />
             )}
