@@ -51,7 +51,7 @@ export default function AgentDashboard() {
         </div>
         <div className="flex items-center gap-3">
           <Link
-            href="/vendor/stories"
+            href="/shop/stories"
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-medium"
           >
             <span>Add Story</span>
@@ -101,3 +101,4 @@ export default function AgentDashboard() {
     </div>
   );
 }
+

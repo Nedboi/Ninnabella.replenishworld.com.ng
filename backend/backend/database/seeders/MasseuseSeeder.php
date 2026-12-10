@@ -76,7 +76,7 @@ class MasseuseSeeder extends Seeder
                     'email' => $masseuseData['email'],
                     'phone' => $masseuseData['phone'],
                     'img' => $masseuseData['img'],
-                    'password' => '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
+                    'password' => \Illuminate\Support\Facades\Hash::make('password'),
                     'active' => 1,
                     'lang' => 'en',
                     'provider_type' => 'independent_masseuse',
