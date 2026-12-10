@@ -112,7 +112,7 @@ export default function VendorStoriesPage() {
                       id="vendor-file-input"
                       type="file"
                       multiple
-                      accept="image/*,video/*"
+                      accept="image/*,video/mp4,video/webm,video/ogg"
                       onChange={handleFileChange}
                       className="hidden"
                     />

@@ -22,9 +22,20 @@ import { PwaInstallBanner } from "@/components/pwa-install-banner/pwa-install-ba
 
 const HomePage = async () => {
   const lang = cookies().get("lang")?.value || "en";
-  const settings = await globalService.settings();
+  // Server fetches must never crash the page: if the backend is unreachable
+  // from the serverless runtime, degrade to empty settings/stories and let
+  // the client-side carousels load data in the browser instead.
+  const settings = await globalService.settings().catch((e) => {
+    // eslint-disable-next-line no-console
+    console.error("[NinnaBella API] home settings failed:", e);
+    return undefined;
+  });
   const parsedSettings = parseSettings(settings?.data);
-  const stories = await storyService.getAll({ lang });
+  const stories = await storyService.getAll({ lang }).catch((e) => {
+    // eslint-disable-next-line no-console
+    console.error("[NinnaBella API] home stories failed:", e);
+    return undefined;
+  });
 
   return (
     <div className="bg-white min-h-[100svh]">

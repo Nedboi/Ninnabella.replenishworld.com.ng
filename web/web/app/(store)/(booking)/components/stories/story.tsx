@@ -1,6 +1,6 @@
 import { Story, getStoryType } from "@/types/story";
 import { ImageWithFallBack } from "@/components/image";
-import { memo, useEffect, useRef } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 
 /** Backend host (no /api/) for rewriting stale localhost story URLs. */
 const BACKEND_HOST = (
@@ -15,6 +15,7 @@ const resolveStoryUrl = (url?: string): string | undefined => {
 
 export const SingleStory = memo(({ data, onLoad }: { data: Story; onLoad: () => void }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoFailed, setVideoFailed] = useState(false);
   const type = getStoryType(data.file_urls?.[0] || data.url || "");
   const resolvedUrl = resolveStoryUrl(data.file_urls?.[0] || data.url) || "/img/image-load-failed.png";
 
@@ -37,7 +38,7 @@ export const SingleStory = memo(({ data, onLoad }: { data: Story; onLoad: () => 
     <div className="relative h-full">
       <div className="absolute w-full z-[3] h-full bg-gradient-to-t from-transparent from-90% to-gray-darkSegment" />
       <div className="h-full sm:w-full w-screen flex items-center justify-center">
-        {type === "video" ? (
+        {type === "video" && !videoFailed ? (
           <video
             ref={videoRef}
             src={resolvedUrl}
@@ -45,6 +46,11 @@ export const SingleStory = memo(({ data, onLoad }: { data: Story; onLoad: () => 
             loop
             muted
             playsInline
+            preload="metadata"
+            onError={() => {
+              setVideoFailed(true);
+              onLoad();
+            }}
             className="w-auto object-contain max-h-full max-w-full"
           />
         ) : (

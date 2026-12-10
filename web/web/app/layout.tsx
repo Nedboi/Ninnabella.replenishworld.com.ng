@@ -18,11 +18,21 @@ import Providers from "./providers";
 // Render at request time (server-rendered) so build doesn't need the backend.
 export const dynamic = "force-dynamic";
 
+const getMetadataBase = (): URL => {
+  try {
+    return new URL(
+      process.env.NEXT_PUBLIC_WEBSITE_URL || "https://ninnaabellaapp.com.ng"
+    );
+  } catch {
+    return new URL("https://ninnaabellaapp.com.ng");
+  }
+};
+
 export const generateMetadata = async (): Promise<Metadata> => {
   const settings = await globalService.settings().catch((e) => console.log(e));
   const parsedSettings = parseSettings(settings?.data);
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_WEBSITE_URL),
+    metadataBase: getMetadataBase(),
     title: {
       template: `%s | ${parsedSettings.title}`,
       default: parsedSettings.title,

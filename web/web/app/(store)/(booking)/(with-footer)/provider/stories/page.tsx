@@ -113,7 +113,7 @@ export default function StaffStoriesPage() {
                       id="staff-file-input"
                       type="file"
                       multiple
-                      accept="image/*,video/*"
+                      accept="image/*,video/mp4,video/webm,video/ogg"
                       onChange={handleFileChange}
                       className="hidden"
                     />
