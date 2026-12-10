@@ -22,8 +22,8 @@ return [
     'allowed_origins' => [
         'https://ninnaabellaapp.com.ng',
         'https://www.ninnaabellaapp.com.ng',
-        'http://localhost:3000',
-        'http://localhost:4002',
+        'https://ninnaabellaapp.com.ng',
+        'https://www.ninnaabellaapp.com.ng',
     ],
 
     'allowed_origins_patterns' => [],
