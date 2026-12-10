@@ -7,7 +7,8 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
-const DISMISS_KEY = "pwa_banner_dismissed";
+// Versioned key: previous dismissals (old banner) don't hide the new banner.
+const DISMISS_KEY = "pwa_banner_dismissed_v2";
 
 const isiOS = () =>
   /iphone|ipad|ipod/i.test(window.navigator.userAgent) ||
@@ -16,7 +17,7 @@ const isiOS = () =>
 export const PwaInstallBanner = () => {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
   const [visible, setVisible] = useState(false);
-  const [showIOSHint, setShowIOSHint] = useState(false);
+  const [showInstructions, setShowInstructions] = useState(false);
 
   useEffect(() => {
     // Register service worker (site-wide: this component mounts in the root layout)
@@ -36,7 +37,6 @@ export const PwaInstallBanner = () => {
     const handler = (e: Event) => {
       e.preventDefault();
       setDeferred(e as BeforeInstallPromptEvent);
-      setVisible(true);
     };
     window.addEventListener("beforeinstallprompt", handler);
 
@@ -46,28 +46,29 @@ export const PwaInstallBanner = () => {
     };
     window.addEventListener("appinstalled", installedHandler);
 
-    // iOS Safari never fires beforeinstallprompt — show a gentle hint instead.
-    let fallback: ReturnType<typeof setTimeout> | undefined;
-    if (isiOS()) {
-      fallback = setTimeout(() => {
-        if (!localStorage.getItem(DISMISS_KEY)) {
-          setShowIOSHint(true);
-          setVisible(true);
-        }
-      }, 2500);
-    }
+    // Show the custom banner shortly after landing. We don't wait for
+    // beforeinstallprompt: Chrome only fires it after engagement heuristics
+    // are met, which can mean the banner never appears for new visitors.
+    // If the native prompt is available, the Install button uses it;
+    // otherwise it expands manual instructions.
+    const timer = setTimeout(() => {
+      if (!localStorage.getItem(DISMISS_KEY)) {
+        setVisible(true);
+        if (isiOS()) setShowInstructions(true);
+      }
+    }, 3000);
 
     return () => {
       window.removeEventListener("beforeinstallprompt", handler);
       window.removeEventListener("appinstalled", installedHandler);
-      if (fallback) clearTimeout(fallback);
+      clearTimeout(timer);
     };
   }, []);
 
   const handleInstall = async () => {
     if (!deferred) {
-      // No native prompt available (iOS): expand the manual instructions.
-      setShowIOSHint(true);
+      // No native prompt (yet): show manual install instructions inline.
+      setShowInstructions(true);
       return;
     }
     await deferred.prompt();
@@ -117,10 +118,11 @@ export const PwaInstallBanner = () => {
             </svg>
           </button>
         </div>
-        {showIOSHint && !deferred && (
+        {showInstructions && !deferred && (
           <p className="mt-2 rounded-lg bg-surface-muted px-3 py-2 text-xs text-text-body">
-            On iPhone: tap the <span className="font-semibold">Share</span> button, then{" "}
-            <span className="font-semibold">Add to Home Screen</span>.
+            {isiOS()
+              ? "On iPhone: tap the Share button, then Add to Home Screen."
+              : "On Android/Chrome: open the browser menu (⋮), then tap Install app or Add to Home screen."}
           </p>
         )}
       </div>
