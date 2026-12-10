@@ -60,6 +60,45 @@ class FileHelper
 
             $url = $file->storeAs("public/$dir/$path", $fileName, $options);
 
+            // Transcode phone videos (.mov/.avi/.mkv/...) to browser-playable
+            // .mp4 (H.264+AAC) when ffmpeg is available. Browsers cannot decode
+            // MOV/AVI/MKV containers (except Safari for .mov), so story videos
+            // recorded on phones would otherwise render blank. Best-effort:
+            // any failure keeps the original file untouched.
+            $convertible = ['mov', 'avi', 'mkv', 'mpg', 'mpeg', '3gp', 'm4v'];
+            if (in_array(strtolower($ext), $convertible) && !data_get($isAws, 'value')) {
+                try {
+                    $inputPath  = storage_path('app/' . $url);
+                    $outputName = pathinfo($fileName, PATHINFO_FILENAME) . '.mp4';
+                    $outputDir  = dirname($inputPath);
+                    $outputPath = $outputDir . DIRECTORY_SEPARATOR . $outputName;
+
+                    $ffmpeg = null;
+                    if (function_exists('shell_exec')) {
+                        $candidate = trim((string) shell_exec(PHP_OS_FAMILY === 'Windows' ? 'where ffmpeg 2>nul' : 'command -v ffmpeg 2>/dev/null'));
+                        if ($candidate !== '') {
+                            $ffmpeg = strtok($candidate, "\r\n");
+                        }
+                    }
+
+                    if ($ffmpeg && file_exists($inputPath)) {
+                        $cmd = sprintf(
+                            '%s -y -i %s -c:v libx264 -preset veryfast -crf 23 -c:a aac -movflags +faststart %s 2>&1',
+                            escapeshellarg($ffmpeg),
+                            escapeshellarg($inputPath),
+                            escapeshellarg($outputPath)
+                        );
+                        shell_exec($cmd);
+
+                        if (file_exists($outputPath) && filesize($outputPath) > 0) {
+                            $url = 'public/' . $dir . '/' . $path . '/' . $outputName;
+                        }
+                    }
+                } catch (Throwable) {
+                    // Keep the original file/URL on any conversion failure.
+                }
+            }
+
             return [
                 'status' => true,
                 'code'   => ResponseError::NO_ERROR,
