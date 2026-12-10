@@ -3,7 +3,11 @@
 import { Button } from "@/components/button";
 import { useTranslation } from "react-i18next";
 
-const GlobalError = () => {
+const GlobalError = ({
+  error,
+}: {
+  error: Error & { digest?: string };
+}) => {
   const { t } = useTranslation();
   return (
     <div className="container mx-auto px-4">
@@ -23,6 +27,10 @@ const GlobalError = () => {
           </div>
           <h2 className="mt-8  text-xl lg:text-5xl font-black">{t("error.message")}</h2>
           <p className="my-2  text-sm lg:text-base text-gray-900">{t("error.descriptoin")}</p>
+          {/* TEMP diagnostic: surface the real error so production crashes are reportable. Remove after verification. */}
+          {error?.message && (
+            <p className="my-2 text-xs text-red-600 break-words">{error.message}</p>
+          )}
           <Button onClick={() => window.location.reload()}>{t("reset")}</Button>
         </div>
       </section>

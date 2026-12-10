@@ -52,10 +52,19 @@ export const ProviderServicesPage = () => {
     loadStaff();
   }, [language?.locale]);
 
+  // Provider endpoints wrap the paginator in `data`, so items live at
+  // res.data.data. Resource-collection endpoints return items at res.data.
+  // Normalize both shapes to a plain array.
+  function toArray(res: any): any[] {
+    if (Array.isArray(res?.data)) return res.data;
+    if (Array.isArray(res?.data?.data)) return res.data.data;
+    return [];
+  }
+
   async function loadStaff() {
     try {
       const res = await invitationService.listShopInvites({ perPage: 50 });
-      const accepted = (res?.data || []).filter((inv: Invitation) => inv.status === "accepted");
+      const accepted = toArray(res).filter((inv: Invitation) => inv.status === "accepted");
       setStaff(accepted);
     } catch (e) {
       setStaff([]);
@@ -69,7 +78,7 @@ export const ProviderServicesPage = () => {
         perPage: 100,
         type: "service",
       });
-      setCategories(res?.data || []);
+      setCategories(toArray(res));
     } catch (e) {
       setCategories([]);
     }
@@ -82,7 +91,7 @@ export const ProviderServicesPage = () => {
         lang: language?.locale,
         perPage: 20,
       });
-      setServices(res?.data || []);
+      setServices(toArray(res));
     } catch (e) {
       setServices([]);
     } finally {
@@ -156,7 +165,7 @@ export const ProviderServicesPage = () => {
       // Tag/untag staff to this service via service-masters
       if (serviceId && staff.length > 0) {
         const existingSMs = await serviceMasterService.list({ service_id: serviceId, perPage: 50 });
-        const existingList = (existingSMs as any)?.data || [];
+        const existingList = toArray(existingSMs);
         const existingMasterIds = existingList.map((sm: any) => sm.master_id);
 
         // Remove untagged staff

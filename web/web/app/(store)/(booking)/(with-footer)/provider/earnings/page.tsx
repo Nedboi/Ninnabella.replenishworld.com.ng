@@ -17,7 +17,8 @@ export default function StaffEarningsPage() {
     try {
       setLoading(true);
       const res = await staffBookingService.list({ perPage: 50 });
-      setBookings(res?.data || []);
+      const payload: any = res as any;
+      setBookings(Array.isArray(payload?.data) ? payload.data : payload?.data?.data || []);
     } catch {
       // silently fail
     } finally {
@@ -47,7 +48,7 @@ export default function StaffEarningsPage() {
         <div className="bg-white rounded-xl p-6 shadow-sm border border-border-soft mb-6">
           <div className="text-center">
             <p className="text-sm text-text-muted mb-1">Total Earnings</p>
-            <p className="text-3xl font-bold text-text-heading">₦{totalEarnings.toLocaleString()}</p>
+            <p className="text-3xl font-bold text-text-heading">â‚¦{totalEarnings.toLocaleString()}</p>
             <p className="text-xs text-text-muted mt-1">{completedBookings.length} completed bookings</p>
           </div>
         </div>
@@ -70,11 +71,11 @@ export default function StaffEarningsPage() {
                     {booking.service?.translation?.title || "Service"}
                   </div>
                   <div className="text-xs text-text-muted">
-                    {booking.user?.firstname} {booking.user?.lastname} · {booking.start_date ? new Date(booking.start_date).toLocaleDateString() : "—"}
+                    {booking.user?.firstname} {booking.user?.lastname} Â· {booking.start_date ? new Date(booking.start_date).toLocaleDateString() : "â€”"}
                   </div>
                 </div>
                 <span className="font-bold text-text-heading">
-                  ₦{(booking.total_price || 0).toLocaleString()}
+                  â‚¦{(booking.total_price || 0).toLocaleString()}
                 </span>
               </div>
             ))}

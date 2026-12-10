@@ -19,7 +19,8 @@ export default function StaffBookingsPage() {
     try {
       setLoading(true);
       const res = await staffBookingService.list({ perPage: 20 });
-      setBookings(res?.data || []);
+      const payload: any = res as any;
+      setBookings(Array.isArray(payload?.data) ? payload.data : payload?.data?.data || []);
     } catch (err: any) {
       error(err.message || "Failed to load bookings");
     } finally {
@@ -98,10 +99,10 @@ export default function StaffBookingsPage() {
                 </div>
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-text-muted">
-                    {booking.start_date ? new Date(booking.start_date).toLocaleString() : "—"}
+                    {booking.start_date ? new Date(booking.start_date).toLocaleString() : "â€”"}
                   </span>
                   <span className="font-bold text-text-heading">
-                    {booking.total_price ? `₦${booking.total_price.toLocaleString()}` : "—"}
+                    {booking.total_price ? `â‚¦${booking.total_price.toLocaleString()}` : "â€”"}
                   </span>
                 </div>
                 {booking.status === "new" || booking.status === "booked" ? (
