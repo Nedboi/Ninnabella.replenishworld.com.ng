@@ -1,9 +1,3 @@
-# CORS headers for static files (images, videos, etc.)
-<IfModule mod_headers.c>
-    Header set Access-Control-Allow-Origin "*"
-    Header set Access-Control-Allow-Methods "GET, OPTIONS"
-    Header set Access-Control-Allow-Headers "Content-Type"
-</IfModule>
 # Increase upload file size limits (guarded so non-mod_php hosts don't 500)
 <IfModule mod_php.c>
     php_value upload_max_filesize 10M

@@ -22,11 +22,15 @@ return [
     'allowed_origins' => [
         'https://ninnaabellaapp.com.ng',
         'https://www.ninnaabellaapp.com.ng',
-        'https://ninnaabellaapp.com.ng',
-        'https://www.ninnaabellaapp.com.ng',
+        'http://localhost:3000',
+        'http://localhost:4002',
     ],
 
-    'allowed_origins_patterns' => [],
+    'allowed_origins_patterns' => [
+        // Vercel production alias + immutable preview deployments
+        '#^https://ninnabella-replenishworld-com-ng\.vercel\.app$#',
+        '#^https://ninnabella-replenishworld-com-ng-[a-z0-9-]+\.vercel\.app$#',
+    ],
 
     'allowed_headers' => ['*'],
 
@@ -37,4 +41,3 @@ return [
     'supports_credentials' => true,
 
 ];
-
