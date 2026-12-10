@@ -5,7 +5,7 @@ export interface Story {
   title: string;
   product_uuid: string;
   product_title: string;
-  url: string;
+  url?: string;
   type?: "image" | "video";
   created_at: string;
   updated_at: string;
@@ -17,7 +17,9 @@ export interface Story {
 }
 
 export const getStoryType = (url: string): "image" | "video" => {
-  const videoExtensions = ["mp4", "webm", "ogg", "mov", "avi"];
-  const ext = url.split(".").pop()?.toLowerCase() ?? "";
+  const videoExtensions = ["mp4", "webm", "ogg", "mov", "avi", "mkv", "flv"];
+  if (!url) return "image";
+  const cleanUrl = url.split("?")[0].split("#")[0];
+  const ext = cleanUrl.split(".").pop()?.toLowerCase() ?? "";
   return videoExtensions.includes(ext) ? "video" : "image";
 };
