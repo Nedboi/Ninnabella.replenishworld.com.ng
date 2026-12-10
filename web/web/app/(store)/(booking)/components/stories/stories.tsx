@@ -23,7 +23,7 @@ interface StoriesProps {
 
 /** "Add Story" bubble — links to the existing vendor story upload flow. */
 const AddStoryBubble = () => (
-  <Link href="/vendor/stories" className="flex flex-col items-center cursor-pointer">
+  <Link href="/shop/stories" className="flex flex-col items-center cursor-pointer">
     <div className="gradient rounded-full p-[2.5px] mb-1 w-[76px] h-[76px]">
       <div className="flex h-full w-full items-center justify-center rounded-full border-[3px] border-white bg-purple-50">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#390078" strokeWidth="2.2" strokeLinecap="round">
