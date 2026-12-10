@@ -112,7 +112,7 @@ class ProviderController extends ProviderBaseController
         $user = auth('sanctum')->user();
 
         $query = Service::query()
-            ->with(['category.translation', 'serviceMasters.master', 'serviceMasters.pricing'])
+            ->with(['category.translation', 'serviceMasters.master'])
             ->where('status', Service::STATUS_ACCEPTED);
 
         if ($user->isSpaOwner() && $user->shop) {
